@@ -103,6 +103,56 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-6 pb-10">
+        <h2 className="mb-4 text-xl font-bold text-slate-900">أدوات جاهزة للمعلمات</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          <a href="https://screenshot-to-interface-865.lovable.app/" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 hover:bg-emerald-100 md:col-span-2">
+            <p className="font-bold text-emerald-700">افتحي منصة تواصل: الدروس والألعاب المحضرة</p>
+            <p className="text-sm text-slate-600">موارد جاهزة للصفوف الأول والثاني والثالث، ومكتبة الألعاب التفاعلية.</p>
+          </a>
+          <a href="/tools/class-tracker.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50 md:col-span-2">
+            <p className="font-bold text-indigo-700">متابعة الفصل (بدون أسماء)</p>
+            <p className="text-sm text-slate-600">تسجيل أعداد الواجب والاختبار والدعم الإضافي لكل صف، بدون أي أسماء.</p>
+          </a>
+          <a href="/tools/experiences.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تجارب المعلمات مع الذكاء الاصطناعي</p>
+            <p className="text-sm text-slate-600">اقرئي تجارب زميلاتك وشاركي تجربتك.</p>
+          </a>
+          <a href="/tools/clock-lesson.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تعلم الساعة: الصف الثالث</p>
+            <p className="text-sm text-slate-600">درس جاهز تفاعلي.</p>
+          </a>
+          <a href="/files/week1-prep.txt" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تحضير الأسبوع الأول (أول - ثاني - ثالث)</p>
+            <p className="text-sm text-slate-600">نموذج تحضير متعدد المستويات كامل.</p>
+          </a>
+          <a href="/files/multigrade-arabic-prep.docx" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تحضير لغة عربية متعدد المستويات (Word)</p>
+            <p className="text-sm text-slate-600">ملف قابل للتعديل للصفوف الأول والثاني والثالث.</p>
+          </a>
+          <a href="/files/week3-prep.docx" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تحضير الأسبوع الثالث (Word)</p>
+            <p className="text-sm text-slate-600">خطة الأسبوع الثالث للصفوف الأول والثاني والثالث.</p>
+          </a>
+          <a href="/tools/prep-generator.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">تحضير الدرس بالبرومبت</p>
+            <p className="text-sm text-slate-600">اكتبي الدرس والصفوف، واحصلي على خطة جاهزة للتحضير.</p>
+          </a>
+          <a href="/tools/prep-form.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">نموذج تحضير فارغ للطباعة</p>
+            <p className="text-sm text-slate-600">صفحتان A4 بالعرض لأي حصة.</p>
+          </a>
+          <a href="/tools/games-guide.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">دليل الألعاب التعليمية</p>
+            <p className="text-sm text-slate-600">لعبة الأرقام الملونة: الفردي والزوجي حسب الصف.</p>
+          </a>
+          <a href="/tools/heroes-tasks.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
+            <p className="font-bold text-indigo-700">مهام الأبطال</p>
+            <p className="text-sm text-slate-600">متابعة مهام الطالبات بالنجوم، محفوظة على جهازك فقط.</p>
+          </a>
+        </div>
+      </section>
+
       {(WHATSAPP_GROUP_URL || WHATSAPP_CHANNEL_URL) && (
         <section className="mx-auto max-w-6xl px-6 pb-12">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
@@ -112,7 +162,7 @@ export default async function HomePage() {
             </div>
             <div className="flex gap-2">
               {WHATSAPP_GROUP_URL && <a href={WHATSAPP_GROUP_URL} target="_blank" rel="noreferrer" className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">انضمي للمجموعة</a>}
-              {WHATSAPP_CHANNEL_URL && <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noreferrer" className="rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 hover:bg-emerald-100">تابعي القناة</a>}
+              {WHATSAPP_CHANNEL_URL && <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noreferrer" className="rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 hover:bg-emerald-100">تابعي قناتنا على واتساب</a>}
             </div>
           </div>
         </section>
