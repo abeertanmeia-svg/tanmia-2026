@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة ملتقى معلمات التعليم المجتمعي</title>
+<style>
+:root{--main:#1f6f5c;--soft:#e8f4f1;--accent:#e9a23b;--ink:#1d2b28;--line:#d5e3df;--bg:#f7faf9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--main);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.05rem;color:var(--main);margin:0 0 10px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.95rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modes button{padding:10px 6px;border:2px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.modes button.on{border-color:var(--main);background:var(--soft);font-weight:700}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.grades label{margin:0;font-weight:500;background:var(--soft);padding:6px 10px;border-radius:8px}
+.topics{margin-top:8px}
+.btn{width:100%;padding:14px;background:var(--accent);color:#1d2b28;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;margin-top:12px}
+.btn.alt{background:var(--main);color:#fff}
+.hint{font-size:.85rem;color:#5b6d68}
+.out{display:none}
+.out.show{display:block}
+.sec{border-right:4px solid var(--main);padding:8px 12px;margin:10px 0;background:#fcfffe;border-radius:8px}
+.sec h3{margin:0 0 4px;font-size:.98rem;color:var(--main)}
+.sec p,.sec li{margin:2px 0;font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{border:1px solid var(--line);padding:6px;text-align:right;vertical-align:top}
+th{background:var(--soft)}
+.foot{text-align:center;font-size:.85rem;color:#5b6d68;margin:20px 0}
+@media print{
+  header,.form-area,.noprint{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .card{border:0;padding:0}
+  .sec{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>منصة ملتقى معلمات التعليم المجتمعي</h1>
+  <p>مدارس متعددة المستويات · تحضير الدرس في دقيقتين</p>
+</header>
+
+<main>
+  <section class="card form-area">
+    <h2>١. بيانات المدرسة والمعلمة</h2>
+    <div class="row">
+      <div><label for="school">اسم المدرسة</label><input id="school" value="مدرسة ميت الأكراد بالشيخ حسانين"></div>
+      <div><label for="teacher">اسم المعلمة</label><input id="teacher" value="الأستاذة عبير نصار"></div>
+    </div>
+  </section>
+
+  <section class="card form-area">
+    <h2>٢. نوع الفصل</h2>
+    <div class="modes">
+      <button type="button" class="on" data-mode="single">صف واحد</button>
+      <button type="button" data-mode="group" >مجموعة صفوف</button>
+      <button type="button" data-mode="three">ثلاثة دروس مختلفة</button>
+    </div>
+
+    <div id="singleBox">
+      <label for="single">الصف</label>
+      <select id="single"><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option></select>
+    </div>
+
+    <div id="groupBox" style="display:none">
+      <label>المجموعة</label>
+      <select id="group"><option value="123">1 + 2 + 3 معاً</option><option value="456">4 + 5 + 6 معاً</option></select>
+      <p class="hint">درس واحد مشترك لكل الصفوف في المجموعة، مع أدوار مختلفة حسب مستوى كل صف.</p>
+    </div>
+
+    <div id="threeBox" style="display:none">
+      <label>اختاري ثلاثة صفوف</label>
+      <div class="grades">
+        <label><input type="checkbox" value="الأول" class="g3"> الأول</label>
+        <label><input type="checkbox" value="الثاني" class="g3"> الثاني</label>
+        <label><input type="checkbox" value="الثالث" class="g3"> الثالث</label>
+        <label><input type="checkbox" value="الرابع" class="g3"> الرابع</label>
+        <label><input type="checkbox" value="الخامس" class="g3"> الخامس</label>
+        <label><input type="checkbox" value="السادس" class="g3"> السادس</label>
+      </div>
+      <div class="topics" id="topicInputs"></div>
+    </div>
+  </section>
+
+  <section class="card form-area">
+    <h2>٣. الدرس</h2>
+    <div class="row">
+      <div>
+        <label for="subject">المادة</label>
+        <select id="subject"><option>اللغة العربية</option><option>الرياضيات</option><option>التربية الدينية</option></select>
+      </div>
+      <div><label for="lessonTitle">عنوان الدرس</label><input id="lessonTitle" placeholder="مثال: الأعداد الزوجية"></div>
+    </div>
+    <label for="link">الفكرة الرابطة بين الصفوف (اختياري)</label>
+    <input id="link" placeholder="اتركيها فارغة ليختار النظام فكرة تربط الدروس">
+    <p class="hint">مثال: التعاون، النظافة، الصبر، احترام الآخرين.</p>
+    <label for="content">محتوى الدرس أو نص المعلمة (اختياري)</label>
+    <textarea id="content" placeholder="الصقي هنا أهداف الدرس أو ما ترغبين أن يتضمنه التحضير"></textarea>
+    <button class="btn" id="genBtn" type="button">جهّزي تحضير الدرس</button>
+  </section>
+
+  <section class="card out" id="output">
+    <div class="noprint" style="display:flex;gap:8px;margin-bottom:10px">
+      <button class="btn alt" style="margin:0" type="button" onclick="window.print()">طباعة التلخيص</button>
+      <button class="btn" style="margin:0" type="button" onclick="copyPlan()">نسخ الخطة</button>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <div class="foot">للتواصل: الأستاذة عبير نصار · واتساب 01060463177</div>
+</main>
+
+<script>
+const modeBtns = document.querySelectorAll('[data-mode]');
+let mode = 'single';
+modeBtns.forEach(b => b.addEventListener('click', () => {
+  modeBtns.forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.mode;
+  document.getElementById('singleBox').style.display = mode === 'single' ? '' : 'none';
+  document.getElementById('groupBox').style.display = mode === 'group' ? '' : 'none';
+  document.getElementById('threeBox').style.display = mode === 'three' ? '' : 'none';
+}));
+
+const topicBox = document.getElementById('topicInputs');
+document.querySelectorAll('.g3').forEach(cb => cb.addEventListener('change', () => {
+  const picked = [...document.querySelectorAll('.g3:checked')].map(c => c.value);
+  topicBox.innerHTML = picked.slice(0, 3).map((g, i) =>
+    `<label>درس الصف ${g}</label><input data-topic="${g}" placeholder="عنوان الدرس لهذا الصف">`).join('');
+  if (picked.length > 3) { cb.checked = false; alert('اختاري ثلاثة صفوف فقط'); }
+}));
+
+function gradesInfo() {
+  if (mode === 'single') return [{ grade: document.getElementById('single').value, topic: '' }];
+  if (mode === 'group') return document.getElementById('group').value === '123'
+    ? ['الأول','الثاني','الثالث'].map(g => ({ grade: g, topic: '' }))
+    : ['الرابع','الخامس','السادس'].map(g => ({ grade: g, topic: '' }));
+  return [...document.querySelectorAll('.g3:checked')].slice(0, 3).map(c => ({
+    grade: c.value,
+    topic: (document.querySelector(`[data-topic="${c.value}"]`) || {}).value || ''
+  }));
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById('genBtn').addEventListener('click', () => {
+  const school = document.getElementById('school').value.trim();
+  const teacher = document.getElementById('teacher').value.trim();
+  const subject = document.getElementById('subject').value;
+  const title = document.getElementById('lessonTitle').value.trim();
+  const link = document.getElementById('link').value.trim();
+  const content = document.getElementById('content').value.trim();
+  const grades = gradesInfo();
+
+  if (!title && mode !== 'three') return alert('اكتبي عنوان الدرس أولاً');
+  if (mode === 'three' && (grades.length < 3 || grades.some(g => !g.topic))) return alert('اختاري ثلاثة صفوف واكتبي درس كل صف');
+
+  const gradeNames = grades.map(g => g.grade).join(' و');
+  const linkIdea = link || (mode === 'three' ? 'يقترح النظام فكرة مشتركة من دروس الصفوف الثلاثة' : '');
+  const lessonLine = mode === 'three'
+    ? grades.map(g => `الصف ${g.grade}: ${esc(g.topic)}`).join(' — ')
+    : esc(title);
+
+  const timeRows = [
+    ['0 - 5 دقائق', 'التمهيد والفكرة الرابطة'],
+    ['5 - 15 دقيقة', 'الشرح والنشاط الموجه مع المعلمة'],
+    ['15 - 30 دقيقة', 'النشاط المستقل حسب مستوى كل صف'],
+    ['30 - 40 دقيقة', 'التقويم والمشاركة'],
+    ['40 - 45 دقيقة', 'الواجب وإغلاق الدرس']
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  const gradeRows = grades.map(g => `<tr><td>${g.grade}</td><td>${esc(g.topic || title)}</td></tr>`).join('');
+
+  document.getElementById('result').innerHTML = `
+    <div style="text-align:center;margin-bottom:10px">
+      <strong>${esc(school)}</strong><br>
+      <span>المعلمة: ${esc(teacher)}</span><br>
+      <span>المادة: ${esc(subject)} · الصفوف: ${gradeNames}</span>
+    </div>
+    <div class="sec"><h3>عنوان الدرس</h3><p>${lessonLine}</p></div>
+    <div class="sec"><h3>الفكرة الرابطة</h3><p>${esc(linkIdea)}</p></div>
+    <div class="sec"><h3>الأهداف</h3>
+      <p><strong>معرفي:</strong> ${content ? esc(content) : 'يكتب من خلال المحتوى المدخل'}</p>
+      <p><strong>مهاري:</strong> يطبق المتعلم ما تعلمه في نشاط عملي</p>
+      <p><strong>وجداني:</strong> يشارك زملاءه بثقة واحترام</p>
+    </div>
+    <div class="sec"><h3>توزيع الزمن المقترح</h3><table><tr><th>الوقت</th><th>المرحلة</th></tr>${timeRows}</table></div>
+    <div class="sec"><h3>مستويات الصفوف</h3><table><tr><th>الصف</th><th>الدرس</th></tr>${gradeRows}</table></div>
+    <div class="sec"><h3>التمهيد والوسيلة والاستراتيجية</h3><p>حددي الوسيلة (بطاقات أو صور أو عصا وأغطية زجاجات) ثم اختاري استراتيجية التعلم المناسبة لكل صف.</p></div>
+    <div class="sec"><h3>التقويم والواجب</h3><p>سؤالان شفهيان لكل صف، ثم واجب قصير يكتبه كل صف حسب مستواه.</p></div>
+    <div class="sec"><h3>إدارة الفصل</h3><p>ابدئي بإشارة هدوء ثابتة، واجعلي قائد كل مجموعة مسؤولاً عن الأدوات، وكرّمي أول مجموعة تنتهي بنقطة في بنك النجوم.</p></div>
+  `;
+  const out = document.getElementById('output');
+  out.classList.add('show');
+  out.scrollIntoView({ behavior: 'smooth' });
+});
+function copyPlan(){
+  const t = document.getElementById('result').innerText;
+  navigator.clipboard.writeText(t).then(()=>alert('تم نسخ الخطة، الصقيها في أي تطبيق تحبينه')).catch(()=>alert('انسخي النص يدويًا من الصفحة'));
+}
+</script>
+</body>
+</html>

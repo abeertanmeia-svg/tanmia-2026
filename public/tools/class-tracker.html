@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الفصل - بدون أسماء</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#f7faf9;color:#1d2b28;margin:0;padding:14px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:1.2rem;color:#1f6f5c;margin:6px 0}
+.note{background:#fff7e6;border:1px solid #f0d9a6;border-radius:10px;padding:10px;font-size:.9rem;margin-bottom:12px}
+.card{background:#fff;border:1px solid #d5e3df;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:8px 0 4px}
+input,select{width:100%;padding:9px;border:1px solid #d5e3df;border-radius:10px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{padding:11px 14px;background:#1f6f5c;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.stat{display:flex;justify-content:space-between;border-bottom:1px dashed #d5e3df;padding:6px 0}
+.hint{font-size:.85rem;color:#5b6d68}
+@media print{button,.note{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>متابعة الفصل (بدون أسماء)</h1>
+  <div class="note">
+    <strong>ملاحظة مهمة:</strong> هذه الصفحة لا تحفظ أسماء الطالبات ولا بياناتهن. تسجلين أعداد فقط، وتبقى البيانات على جهازك في المتصفح.
+  </div>
+
+  <div class="card">
+    <label for="cls">الصف</label>
+    <select id="cls">
+      <option>الأول</option><option>الثاني</option><option>الثالث</option>
+      <option>الرابع</option><option>الخامس</option><option>السادس</option>
+    </select>
+    <div class="row">
+      <div><label for="total">عدد الطالبات</label><input id="total" type="number" min="0"></div>
+      <div><label for="hwDone">أنجزن الواجب</label><input id="hwDone" type="number" min="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="testAvg">متوسط الاختبار (من 10)</label><input id="testAvg" type="number" min="0" max="10" step="0.5"></div>
+      <div><label for="needHelp">يحتجن دعمًا إضافيًا (عدد)</label><input id="needHelp" type="number" min="0"></div>
+    </div>
+    <button onclick="saveRow()">حفظ تسجيل اليوم</button>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:1rem">ملخص الأسبوع</h1>
+    <div id="summary"></div>
+    <button onclick="clearAll()" style="background:#b04a3a">مسح كل التسجيلات</button>
+    <button onclick="window.print()" style="background:#e9a23b;color:#1d2b28">طباعة الملخص</button>
+  </div>
+</div>
+<script>
+const KEY='classTracker_v1';
+const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
+function saveRow(){
+  const row={date:new Date().toLocaleDateString('ar-EG'),cls:document.getElementById('cls').value,
+    total:+document.getElementById('total').value||0,hwDone:+document.getElementById('hwDone').value||0,
+    testAvg:document.getElementById('testAvg').value,needHelp:+document.getElementById('needHelp').value||0};
+  if(row.hwDone>row.total){alert('عدد من أنجزن الواجب أكبر من عدد الطالبات');return;}
+  const rows=load();rows.push(row);localStorage.setItem(KEY,JSON.stringify(rows));
+  ['total','hwDone','testAvg','needHelp'].forEach(id=>document.getElementById(id).value='');
+  render();
+}
+function render(){
+  const rows=load();
+  if(!rows.length){document.getElementById('summary').innerHTML='<p class="hint">لا توجد تسجيلات بعد.</p>';return;}
+  const by={};
+  rows.forEach(r=>{by[r.cls]=by[r.cls]||{n:0,hw:0,tot:0,tests:[],help:0};const b=by[r.cls];b.n++;b.hw+=r.hwDone;b.tot+=r.total;b.help+=r.needHelp;if(r.testAvg!=='')b.tests.push(+r.testAvg);});
+  document.getElementById('summary').innerHTML=Object.entries(by).map(([c,b])=>{
+    const pct=b.tot?Math.round(b.hw/b.tot*100):0;
+    const avg=b.tests.length?(b.tests.reduce((a,x)=>a+x,0)/b.tests.length).toFixed(1):'—';
+    return `<div class="stat"><span>الصف ${c}</span><span>الواجب: ${pct}% · متوسط الاختبار: ${avg} · دعم إضافي: ${b.help}</span></div>`;
+  }).join('');
+}
+function clearAll(){if(confirm('هل تريدين مسح كل التسجيلات؟')){localStorage.removeItem(KEY);render();}}
+render();
+</script>
+</body>
+</html>

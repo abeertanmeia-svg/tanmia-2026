@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج التحضير - التعليم المجتمعي</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Tahoma", "Arial", sans-serif; color: #111; margin: 0; background: #eee; }
+  .page {
+    width: 281mm; height: 194mm; margin: 10px auto; background: #fff;
+    padding: 6mm 7mm; overflow: hidden; page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 15px; text-align: center; margin: 0 0 2px; color: #0b4d3b; }
+  .sub { text-align: center; font-size: 10px; color: #555; margin-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  td, th { border: 1px solid #0b4d3b; padding: 3px 5px; vertical-align: top; }
+  th { background: #0b4d3b; color: #fff; font-size: 11px; padding: 4px; }
+  .label { background: #e6f2ee; font-weight: bold; width: 17%; }
+  .blank { height: 16mm; }
+  .blank-s { height: 10mm; }
+  .field { display: inline-block; min-width: 120px; border-bottom: 1px dotted #666; height: 14px; }
+  .info td { height: 8mm; }
+  .toolbar { text-align: center; padding: 10px; }
+  .toolbar button {
+    font-size: 16px; padding: 8px 22px; background: #0b4d3b; color: #fff;
+    border: 0; border-radius: 8px; cursor: pointer;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">طباعة النموذج</button>
+</div>
+
+<!-- ===== الصفحة الأولى ===== -->
+<div class="page">
+  <h1>نموذج تحضير الدرس</h1>
+  <div class="sub">التعليم المجتمعي</div>
+
+  <table class="info">
+    <tr>
+      <td class="label">اليوم:</td><td></td>
+      <td class="label">التاريخ:</td><td></td>
+      <td class="label">المادة:</td><td></td>
+    </tr>
+    <tr>
+      <td class="label">الوحدة / الدرس:</td><td colspan="3"></td>
+      <td class="label">الصف / الصفوف:</td><td></td>
+    </tr>
+    <tr>
+      <td class="label">عدد التلاميذ:</td><td></td>
+      <td class="label">زمن الحصة:</td><td></td>
+      <td class="label">الوسيلة الرئيسية:</td><td></td>
+    </tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr><th colspan="2">الأهداف</th></tr>
+    <tr><td class="label">معرفي</td><td class="blank-s"></td></tr>
+    <tr><td class="label">مهاري</td><td class="blank-s"></td></tr>
+    <tr><td class="label">وجداني</td><td class="blank-s"></td></tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr><th colspan="2">التمهيد</th></tr>
+    <tr><td class="blank-s" colspan="2"></td></tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr><th>الوسيلة / مصادر التعلم</th></tr>
+    <tr><td class="blank-s"></td></tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr><th>محتوى الدرس</th></tr>
+    <tr><td class="blank"></td></tr>
+  </table>
+</div>
+
+<!-- ===== الصفحة الثانية ===== -->
+<div class="page">
+  <h1>نموذج تحضير الدرس (تابع)</h1>
+  <div class="sub">التعليم المجتمعي</div>
+
+  <table>
+    <tr>
+      <td class="label">الاستراتيجية</td><td class="blank-s"></td>
+    </tr>
+    <tr>
+      <td class="label">النشاط الموجه (مع المعلمة)</td><td class="blank-s"></td>
+    </tr>
+    <tr>
+      <td class="label">النشاط المستقل (فردي / زوجي)</td><td class="blank-s"></td>
+    </tr>
+    <tr>
+      <td class="label">التقويم</td><td class="blank-s"></td>
+    </tr>
+    <tr>
+      <td class="label">الواجب</td><td class="blank-s"></td>
+    </tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr><th colspan="4">إدارة الحصة (مدة الحصة 90 دقيقة)</th></tr>
+    <tr>
+      <th style="width:20%">الوقت</th>
+      <th style="width:25%">أعمل مع</th>
+      <th style="width:25%">المجموعة تعمل بشكل مستقل</th>
+      <th>النشاط / المهمة</th>
+    </tr>
+    <tr><td>من 0 إلى 10 دقائق</td><td></td><td></td><td></td></tr>
+    <tr><td>من 10 إلى 30 دقيقة</td><td></td><td></td><td></td></tr>
+    <tr><td>من 30 إلى 50 دقيقة</td><td></td><td></td><td></td></tr>
+    <tr><td>من 50 إلى 70 دقيقة</td><td></td><td></td><td></td></tr>
+    <tr><td>من 70 إلى 80 دقيقة</td><td></td><td></td><td></td></tr>
+    <tr><td>من 80 إلى 90 دقيقة</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <table style="margin-top:4px">
+    <tr>
+      <td class="label">ملاحظات المعلمة</td><td class="blank-s"></td>
+      <td class="label">اسم المعلمة / التوقيع</td><td></td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

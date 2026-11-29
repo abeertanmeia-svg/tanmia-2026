@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملتقى الأنشطة التعليمية - دليل اللعب الشامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .page {
+            page: break-after;
+            min-height: 100vh;
+        }
+        
+        /* PAGE 1 */
+        .header {
+            background: linear-gradient(135deg, #FF6B35 0%, #6A5ACD 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 5px solid #FFD700;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            font-size: 22px;
+            color: #FF6B35;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 10px;
+        }
+        
+        .section-odd h2 { color: #FF1493; border-bottom-color: #FF1493; }
+        .section-even h2 { color: #00CED1; border-bottom-color: #00CED1; }
+        .section-games h2 { color: #FFD700; border-bottom-color: #FFD700; }
+        .section-rules h2 { color: #28A745; border-bottom-color: #28A745; }
+        
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .number-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .odd-box { background: #FF1493; }
+        .even-box { background: #00CED1; }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .game-card {
+            background: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s;
+        }
+        
+        .game-card:hover {
+            border-color: #FFD700;
+            box-shadow: 0 4px 8px rgba(255, 215, 0, 0.2);
+        }
+        
+        .game-card h3 {
+            font-size: 16px;
+            color: #FF6B35;
+            margin-bottom: 10px;
+        }
+        
+        .game-card p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .rule-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 12px;
+            background: #f0f8f0;
+            border-right: 4px solid #28A745;
+            border-radius: 4px;
+        }
+        
+        .rule-number {
+            background: #28A745;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .rule-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* PAGE 2 */
+        .header2 {
+            background: linear-gradient(135deg, #6A5ACD 0%, #FF6B35 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 5px solid #28A745;
+        }
+        
+        .header2 h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .level {
+            background: white;
+            border: 3px solid;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .level-1 { border-color: #FF6B35; }
+        .level-2 { border-color: #6A5ACD; }
+        .level-3 { border-color: #28A745; }
+        
+        .level-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            padding: 12px 15px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .level-1 .level-title { background: #FF6B35; }
+        .level-2 .level-title { background: #6A5ACD; }
+        .level-3 .level-title { background: #28A745; }
+        
+        .level-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .level-item {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .level-label {
+            font-weight: 600;
+            color: #333;
+            min-width: 90px;
+        }
+        
+        .level-desc {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .tips-section {
+            background: #FFF9E6;
+            border-left: 5px solid #FFD700;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        
+        .tips-section h3 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .tip-item {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            padding-right: 20px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #6A5ACD 0%, #FF6B35 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+            border-top: 3px solid #FFD700;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+        
+        @media print {
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .page {
+                margin: 0;
+                page-break-after: always;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .number-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .header2 h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: GAME RULES -->
+<div class="container page">
+    <div class="header">
+        <h1>🎮 ملتقى الأنشطة التعليمية 🎮</h1>
+        <p>لعبة الأرقام الملونة - دليل اللعب الشامل</p>
+    </div>
+    
+    <div class="content">
+        <!-- Section: Odd Numbers -->
+        <div class="section section-odd">
+            <h2>🎯 الأعداد الفردية (13 عدد)</h2>
+            <p style="color: #666; margin-bottom: 12px;">الأرقام التي تنقسم على 2 برقم</p>
+            <div class="number-grid">
+                <div class="number-box odd-box">1</div>
+                <div class="number-box odd-box">3</div>
+                <div class="number-box odd-box">5</div>
+                <div class="number-box odd-box">7</div>
+                <div class="number-box odd-box">9</div>
+                <div class="number-box odd-box">11</div>
+                <div class="number-box odd-box">13</div>
+                <div class="number-box odd-box">15</div>
+                <div class="number-box odd-box">17</div>
+                <div class="number-box odd-box">19</div>
+                <div class="number-box odd-box">21</div>
+                <div class="number-box odd-box">23</div>
+                <div class="number-box odd-box">25</div>
+            </div>
+        </div>
+        
+        <!-- Section: Even Numbers -->
+        <div class="section section-even">
+            <h2>✨ الأعداد الزوجية (13 عدد)</h2>
+            <p style="color: #666; margin-bottom: 12px;">الأرقام التي تنقسم على 2 بالتساوي</p>
+            <div class="number-grid">
+                <div class="number-box even-box">2</div>
+                <div class="number-box even-box">4</div>
+                <div class="number-box even-box">6</div>
+                <div class="number-box even-box">8</div>
+                <div class="number-box even-box">10</div>
+                <div class="number-box even-box">12</div>
+                <div class="number-box even-box">14</div>
+                <div class="number-box even-box">16</div>
+                <div class="number-box even-box">18</div>
+                <div class="number-box even-box">20</div>
+                <div class="number-box even-box">22</div>
+                <div class="number-box even-box">24</div>
+                <div class="number-box even-box">26</div>
+            </div>
+        </div>
+        
+        <!-- Section: Games -->
+        <div class="section section-games">
+            <h2>🎲 طرق اللعب الأربع</h2>
+            <div class="game-grid">
+                <div class="game-card">
+                    <h3>1️⃣ لعبة الثعبان</h3>
+                    <p><strong>الهدف:</strong> تتبع الأرقام من 1 إلى 26 صعوداً أو من 26 إلى 1 هبوطاً</p>
+                    <p><strong>المهارة:</strong> العد التسلسلي والترتيب</p>
+                </div>
+                
+                <div class="game-card">
+                    <h3>2️⃣ لعبة الفرز</h3>
+                    <p><strong>الهدف:</strong> فصل الأعداد الفردية عن الزوجية بسرعة وتركيز</p>
+                    <p><strong>المهارة:</strong> التصنيف والتمييز البصري</p>
+                </div>
+                
+                <div class="game-card">
+                    <h3>3️⃣ سباق الفريق</h3>
+                    <p><strong>الهدف:</strong> فريق الفردية ضد فريق الزوجية - من يجمع أرقامه أولاً</p>
+                    <p><strong>المهارة:</strong> التعاون والعمل الجماعي</p>
+                </div>
+                
+                <div class="game-card">
+                    <h3>4️⃣ لعبة البحث</h3>
+                    <p><strong>الهدف:</strong> ابحث عن أرقامك المختفية على السبورة أو في الفصل</p>
+                    <p><strong>المهارة:</strong> التركيز والانتباه</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section: Rules -->
+        <div class="section section-rules">
+            <h2>⚽ القوانين الأساسية</h2>
+            <div class="rules-list">
+                <div class="rule-item">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">استخدم البطاقات الملونة في كل لعبة بنفس الطريقة الثابتة</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">كل طالب أو فريق يجب أن يعرف مهمته قبل البدء</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">الفوز يعتمد على السرعة والدقة معاً</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">شجّع جميع الطلاب وأثني على محاولاتهم</div>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-number">5</div>
+                    <div class="rule-text">كرّر اللعبة أكثر من مرة لتثبيت المهارات</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>💡 الفوائد التعليمية: تنمية التركيز، مهارات حسابية، العمل الجماعي، التعلم البصري</p>
+            <p>🎯 الهدف الأساسي: جعل تعلم الأرقام ممتعاً وتفاعلياً لجميع المستويات</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2: DIFFICULTY LEVELS -->
+<div class="container page">
+    <div class="header2">
+        <h1>📚 مستويات الصعوبة حسب المرحلة الدراسية</h1>
+        <p>تكييف اللعب مع قدرات الطلاب المختلفة</p>
+    </div>
+    
+    <div class="content">
+        <!-- Level 1 -->
+        <div class="level level-1">
+            <div class="level-title">⭐ المستوى الأول: الصف الأول الابتدائي (5-6 سنوات)</div>
+            <div class="level-content">
+                <div class="level-item">
+                    <div class="level-label">🎯 الأهداف:</div>
+                    <div class="level-desc">التعرف على الأرقام 1-10 فقط، فهم الفرق البسيط بين الفردي والزوجي</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📝 طريقة اللعب:</div>
+                    <div class="level-desc">استخدم فقط الأرقام 1-10، لعبة الفرز بطريقة مبسطة، وقت أطول للتفكير (لا تضغط)</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">⏱️ الوقت:</div>
+                    <div class="level-desc">10-15 دقيقة لكل لعبة، مع فترات راحة</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">🏆 جوائز:</div>
+                    <div class="level-desc">نجمات ملصقة صغيرة، كلمات تشجيعية، تصفيق من الزملاء</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📌 ملاحظات:</div>
+                    <div class="level-desc">ركز على البطاقات الملونة والتمييز البصري أكثر من السرعة. استخدم لعبة البحث والفرز الأساسية فقط</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Level 2 -->
+        <div class="level level-2">
+            <div class="level-title">⭐⭐ المستوى الثاني: الصفوف الثاني والثالث (7-9 سنوات)</div>
+            <div class="level-content">
+                <div class="level-item">
+                    <div class="level-label">🎯 الأهداف:</div>
+                    <div class="level-desc">إتقان الأرقام 1-26، فهم أنماط الفردي والزوجي، تطبيق العمليات الحسابية البسيطة</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📝 طريقة اللعب:</div>
+                    <div class="level-desc">استخدم جميع الأرقام 1-26، جميع اللعب الأربعة، سرعة متوسطة مع التركيز على الدقة</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">⏱️ الوقت:</div>
+                    <div class="level-desc">15-20 دقيقة لكل لعبة، يمكن لعب لعبتين متتاليتين</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">🏆 جوائز:</div>
+                    <div class="level-desc">نقاط تراكمية، شهادات شكر، أسماء الفائزين على السبورة أو اللوحة المرئية</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📌 ملاحظات:</div>
+                    <div class="level-desc">ادمج العمليات الحسابية البسيطة (الجمع والطرح). اطلب منهم حساب مجموع أرقام الفردية أو الزوجية</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Level 3 -->
+        <div class="level level-3">
+            <div class="level-title">⭐⭐⭐ المستوى المتقدم: الصفوف الرابع والخامس والسادس (10-12 سنة)</div>
+            <div class="level-content">
+                <div class="level-item">
+                    <div class="level-label">🎯 الأهداف:</div>
+                    <div class="level-desc">إتقان جميع الأرقام، حل مسائل حسابية، تطبيق المنطق والأنماط الرياضية المتقدمة</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📝 طريقة اللعب:</div>
+                    <div class="level-desc">استخدم جميع اللعب، أضف تحديات إضافية (جمع الأرقام، حساب الفرق، ضرب بسيط)</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">⏱️ الوقت:</div>
+                    <div class="level-desc">20-25 دقيقة لكل لعبة، يمكن دمج عدة لعب في جلسة واحدة</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">🏆 جوائز:</div>
+                    <div class="level-desc">شهادات رسمية، درجات تقييم، تحديات شهرية، تعاون مع المعلمين الآخرين</div>
+                </div>
+                <div class="level-item">
+                    <div class="level-label">📌 ملاحظات:</div>
+                    <div class="level-desc">استخدم اللعب كأداة لتعليم مفاهيم أعمق (القسمة، الأنماط). أضف تحديات إضافية مثل "من يجد أكبر مجموع"</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h3>💡 نصائح تطبيق اللعب حسب مستوى الفصل</h3>
+            <div class="tips-list">
+                <div class="tip-item">🔹 <strong>المرحلة الأولى:</strong> ركز على البطاقات الملونة والتمييز البصري أكثر من السرعة</div>
+                <div class="tip-item">🔹 <strong>المرحلة الثانية:</strong> ادمج العمليات الحسابية البسيطة (الجمع والطرح)</div>
+                <div class="tip-item">🔹 <strong>المرحلة المتقدمة:</strong> استخدم اللعب كأداة لتعليم مفاهيم أعمق (القسمة، الأنماط، العلاقات)</div>
+                <div class="tip-item">🔹 <strong>كل الفصول:</strong> احفظ لوحة النتائج وشجّع المنافسة الودية بين الطلاب</div>
+                <div class="tip-item">🔹 <strong>التنويع:</strong> غيّر اللعبة كل أسبوع لتحافظ على الحماس والتركيز</div>
+                <div class="tip-item">🔹 <strong>التقييم:</strong> استخدم اللعب لتقييم فهم الطلاب للأرقام والعمليات الحسابية بطريقة ممتعة</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📊 الفائدة الأساسية: تكييف التعليم مع احتياجات كل مجموعة من الطلاب</p>
+            <p>🎯 النجاح: يكمن في جعل اللعبة مناسبة لمستوى الطلاب، لا صعبة جداً ولا سهلة جداً</p>
+            <p>✨ تذكر: التشجيع والصبر هما مفتاح نجاح التعليم المرح والفعال</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Print function
+    window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+            window.print();
+        }
+    });
+</script>
+
+</body>
+</html>

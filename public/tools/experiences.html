@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تجارب معلمات التعليم المجتمعي مع الذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --card: #ffffff;
+    --ink: #1f2a2e;
+    --ink-soft: #5b6669;
+    --line: #e2ddd2;
+    --accent: #1f6f6b;
+    --accent-soft: #dcebe9;
+    --warm: #c4703d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #181c1e; --card: #22282b; --ink: #eef1f0; --ink-soft: #a9b3b5;
+      --line: #363f43; --accent: #6fc2bc; --accent-soft: #1f3b3a; --warm: #e39a6c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Tajawal", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  header { padding: 28px 20px 12px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: 700; margin: 0 0 6px; line-height: 1.4; }
+  header p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  nav.sections {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto; white-space: nowrap;
+    padding: 12px 16px; -webkit-overflow-scrolling: touch;
+  }
+  nav.sections::-webkit-scrollbar { display: none; }
+  nav.sections button {
+    font: inherit; font-size: 15px; font-weight: 500;
+    display: inline-block; margin-left: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    cursor: pointer;
+  }
+  nav.sections button[aria-selected="true"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  nav.sections button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 120px; }
+  .section-head { margin: 4px 0 16px; }
+  .section-head h2 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .section-head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filters button {
+    font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-soft); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { border-color: var(--warm); color: var(--warm); }
+
+  .entry {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-right: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .entry .meta { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .entry .name { font-weight: 700; font-size: 17px; }
+  .entry .station { font-size: 13px; color: var(--warm); font-weight: 500; white-space: nowrap; }
+  .entry h3 { font-size: 16px; font-weight: 500; margin: 10px 0 6px; }
+  .entry p { margin: 0 0 6px; color: var(--ink); font-size: 15px; }
+  .entry .tip { color: var(--ink-soft); font-size: 14px; border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+
+  .empty {
+    text-align: center; padding: 32px 18px; color: var(--ink-soft);
+    border: 1px dashed var(--line); border-radius: 12px;
+  }
+
+  .cta {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--paper); border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+  .cta a {
+    display: inline-block; width: 100%; max-width: 520px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 700; padding: 13px 16px; border-radius: 10px;
+  }
+  .cta a:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+  .cta { display: flex; gap: 8px; max-width: 520px; margin: 0 auto; }
+  .cta a { flex: 1; width: auto; max-width: none; }
+  .cta a.join { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+  .guide { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+  .guide h2 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+  .guide ol { margin: 0 0 12px; padding-right: 20px; color: var(--ink-soft); font-size: 15px; }
+  .guide ol li { margin-bottom: 4px; }
+  .guide button.ghost { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>تجارب معلمات التعليم المجتمعي مع الذكاء الاصطناعي</h1>
+  <p>اختاري القسم، وشوفي تجارب زميلاتك، وتعلمي منهم.</p>
+</header>
+
+<nav class="sections" id="nav" role="tablist" aria-label="الأقسام"></nav>
+
+<main>
+  <section class="guide" aria-label="ابدئي من هنا">
+    <h2>ابدئي من هنا</h2>
+    <ol>
+      <li>اختاري القسم اللي يهمك من فوق.</li>
+      <li>اقري تجارب زميلاتك، واختاري المحطة اللي تشبهك.</li>
+      <li>اكتبي تجربتك في القالب، وابعتيها من زر "أضيفي تجربتك".</li>
+    </ol>
+    <button type="button" id="copyBtn" class="ghost">انسخي القالب</button>
+  </section>
+  <div class="section-head">
+    <h2 id="secTitle"></h2>
+    <p id="secDesc"></p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="تصفية حسب المحطة"></div>
+  <div id="list"></div>
+</main>
+
+<div class="cta">
+  <a class="join" href="https://chat.whatsapp.com/L8swMGcCPWNJ1RTwUUCyEI" target="_blank" rel="noopener">انضمي للجروب</a>
+  <a id="addBtn" href="#" target="_blank" rel="noopener">أضيفي تجربتك</a>
+</div>
+
+<script>
+  /* ============ الأقسام ============ */
+  const SECTIONS = [
+    { id: "initiative", name: "المبادرة", desc: "بداية الفكرة ومبادرات الفصل والمدرسة." },
+    { id: "identity",   name: "الهوية",   desc: "بطاقتك الشخصية وشعارك وطريقة تقديم نفسك." },
+    { id: "learning",   name: "التعلم",   desc: "أول خطوات تعلم الذكاء الاصطناعي وأدواته." },
+    { id: "needs",      name: "فهم الاحتياجات", desc: "كيف عرفتِ احتياج طلابك أو زميلاتك." },
+    { id: "decision",   name: "القرار",   desc: "قرار اتخذتيه وأثره على الفصل." },
+    { id: "planning",   name: "التخطيط",  desc: "خطة نشاط أو درس خطّطتِ له بالأداة." },
+    { id: "mastery",    name: "الإتقان",  desc: "مهارة وصلتِ لها بالتدريب والتكرار." },
+    { id: "ai",         name: "الذكاء الاصطناعي", desc: "استخدامات عملية للأداة في التعليم." }
+  ];
+
+  /* ============ المحطات ============ */
+  const STATIONS = {
+    1: "التمني",
+    2: "التجربة",
+    3: "البناء",
+    4: "التمكين"
+  };
+
+  /* ============ التجارب ============
+     أضيفي تجربة جديدة بنسخ قالب وإلصاقه هنا.
+     section: معرف القسم من الأعلى
+     station: 1 أو 2 أو 3 أو 4
+  */
+  const ENTRIES = [];
+
+  /* ============ عناصر الصفحة ============ */
+  const nav = document.getElementById("nav");
+  const filtersEl = document.getElementById("filters");
+  const list = document.getElementById("list");
+  const secTitle = document.getElementById("secTitle");
+  const secDesc = document.getElementById("secDesc");
+  const addBtn = document.getElementById("addBtn");
+
+  let currentSection = SECTIONS[0].id;
+  let currentStation = "all";
+
+  /* رابط إضافة تجربة: رسالة جاهزة لواتساب */
+  const WA_NUMBER = "201060463177";
+  addBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(
+    "تجربتي\nالاسم:\nالقسم:\nالمحطة (التمني/التجربة/البناء/التمكين):\nالنشاط:\nالفايدة:\nنصيحة لزميلتي:"
+  );
+
+  function renderNav() {
+    nav.innerHTML = "";
+    SECTIONS.forEach(s => {
+      const b = document.createElement("button");
+      const count = ENTRIES.filter(x => x.section === s.id).length;
+      b.textContent = count ? s.name + " (" + count + ")" : s.name;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", s.id === currentSection);
+      b.onclick = () => { currentSection = s.id; currentStation = "all"; render(); };
+      nav.appendChild(b);
+    });
+  }
+
+  function renderFilters() {
+    filtersEl.innerHTML = "";
+    const options = [["all", "الكل"], ...Object.entries(STATIONS).map(([k, v]) => [k, v])];
+    options.forEach(([val, label]) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(currentStation == val));
+      b.onclick = () => { currentStation = val; render(); };
+      filtersEl.appendChild(b);
+    });
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function renderList() {
+    list.innerHTML = "";
+    const items = ENTRIES.filter(e =>
+      e.section === currentSection &&
+      (currentStation === "all" || String(e.station) === String(currentStation))
+    );
+
+    if (items.length === 0) {
+      list.appendChild(el("div", "empty", "لسه مفيش تجارب في القسم ده. كوني أول واحدة تشارك تجربتها من زر الإضافة تحت."));
+      return;
+    }
+
+    items.forEach(e => {
+      const card = el("article", "entry");
+      const meta = el("div", "meta");
+      meta.appendChild(el("span", "name", "بقلم: " + e.name));
+      meta.appendChild(el("span", "station", "المحطة: " + STATIONS[e.station]));
+      card.appendChild(meta);
+      card.appendChild(el("h3", "", e.title));
+      card.appendChild(el("p", "", e.activity));
+      card.appendChild(el("p", "", "الفايدة: " + e.benefit));
+      if (e.tip) card.appendChild(el("div", "tip", "نصيحة: " + e.tip));
+      list.appendChild(card);
+    });
+  }
+
+  function render() {
+    const sec = SECTIONS.find(s => s.id === currentSection);
+    secTitle.textContent = sec.name;
+    secDesc.textContent = sec.desc;
+    renderNav();
+    renderFilters();
+    renderList();
+  }
+
+  const copyBtn = document.getElementById("copyBtn");
+  const TEMPLATE = "تجربتي\nالاسم:\nالقسم:\nالمحطة (التمني/التجربة/البناء/التمكين):\nالنشاط:\nالفايدة:\nنصيحة لزميلتي:";
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(TEMPLATE);
+      copyBtn.textContent = "تم النسخ";
+    } catch (e) {
+      copyBtn.textContent = "انسخي القالب من زر الإضافة";
+    }
+    setTimeout(() => copyBtn.textContent = "انسخي القالب", 2000);
+  };
+
+  render();
+</script>
+</body>
+</html>
