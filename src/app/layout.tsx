@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { WHATSAPP_CHANNEL_URL } from "@/lib/forms";
 
 export const metadata: Metadata = {
   title: "منصة معلمات مصر - تنمية 2026 | معلمات مبدعات بالذكاء الاصطناعي",
@@ -14,7 +13,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ar" dir="rtl">
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <a
-          href={WHATSAPP_CHANNEL_URL}
+          href="https://whatsapp.com/channel/0029Vb8VxGfJuyAEAsjOmm0C"
           target="_blank"
           rel="noopener noreferrer"
           className="block bg-emerald-600 px-4 py-2 text-center text-sm font-bold text-white hover:bg-emerald-700"
