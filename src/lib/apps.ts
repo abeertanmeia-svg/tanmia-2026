@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { appEvents, appRegistry } from "@/db/schema";
-import { count, eq } from "drizzle-orm";
+import { asc, count, eq } from "drizzle-orm";
 import { EMPTY_CHECKS } from "./apps-meta";
 
 export * from "./apps-meta";
@@ -65,10 +65,21 @@ export async function ensureAppsSeeded() {
   await db.insert(appEvents).values(rows.map((r) => ({ appId: r.id, kind: "create", summary: "إنشاء الصف — سجل متابعة التطبيقات (نسخة 0)" })));
 }
 
-/** يضيف بند «أقرأ وأكتب — نسخة الطالب» مرة واحدة فقط (بدون تكرار ولا استبدال). */
+/**
+ * يضيف بند «أقرأ وأكتب — نسخة الطالب» مرة واحدة فقط (بدون تكرار ولا استبدال).
+ * وإن وُجدت صفوف مكررة بنفس الرابط (سباق تحميل متزامن) تُؤرشف كل النسخ الزائدة
+ * ويبقى أقدم صف — أرشفة فقط، لا حذف، مثل قاعدة السجل.
+ */
 const IQRA_URL = "/iqra-app.html";
 async function ensureIqraRow() {
-  const found = await db.select({ id: appRegistry.id }).from(appRegistry).where(eq(appRegistry.url, IQRA_URL)).limit(1);
+  const found = await db.select({ id: appRegistry.id }).from(appRegistry).where(eq(appRegistry.url, IQRA_URL)).orderBy(asc(appRegistry.id));
+  if (found.length > 1) {
+    const extra = found.slice(1).filter((r) => r.id !== found[0].id);
+    for (const r of extra) {
+      await db.update(appRegistry).set({ archived: true }).where(eq(appRegistry.id, r.id));
+      await db.insert(appEvents).values({ appId: r.id, kind: "archive", summary: "أرشفة نسخة مكررة من البند (يبقى كسجل تاريخي — لا حذف)" });
+    }
+  }
   if (found.length) return;
   const all = await db.select({ s: appRegistry.sortOrder }).from(appRegistry);
   const max = all.reduce((m, r) => Math.max(m, r.s), 0);
