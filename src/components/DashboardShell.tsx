@@ -52,6 +52,7 @@ export function DashboardShell({
         <NavLink href="/dashboard/assistant" active={pathname.startsWith("/dashboard/assistant")} onClick={() => setOpen(false)} icon="✨" label="مساعد المعلمة الذكي" highlight />
         <NavLink href="/dashboard/preparation/prep" active={pathname.startsWith("/dashboard/preparation/prep")} onClick={() => setOpen(false)} icon="🧩" label="مولّد التحضير متعدد الصفوف" />
         <NavLink href="/dashboard/videos" active={pathname.startsWith("/dashboard/videos")} onClick={() => setOpen(false)} icon="🎬" label="فصلنا — دروس بالفيديو" />
+        <NavLink href="/dashboard/kalimati" active={pathname.startsWith("/dashboard/kalimati")} onClick={() => setOpen(false)} icon="🔤" label="كلماتي — تدريبات عربية" />
         <NavLink href="/dashboard/saved" active={pathname.startsWith("/dashboard/saved")} onClick={() => setOpen(false)} icon="⭐" label="محفوظاتي" />
         <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="👤" label="حسابي ومشاركاتي" />
         <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "🗂️" : "🧩"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />

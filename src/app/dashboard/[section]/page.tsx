@@ -17,6 +17,12 @@ const SECTION_BANNERS: Record<string, { href: string; icon: string; title: strin
     title: "مولّد التحضير متعدد الصفوف",
     text: "درس واحد وصفوف مختلفة في الحصة نفسها: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.",
   },
+  literacy: {
+    href: "/dashboard/kalimati",
+    icon: "🔤",
+    title: "كلماتي — تدريبات اللغة العربية",
+    text: "تقطيع الكلمات، المضاد، اسم وفعل وحرف، تحويل الجملة، وخريطة الكلمة — تدريبات تفاعلية على الموبايل.",
+  },
   exchange: {
     href: "/dashboard/videos",
     icon: "🎬",
