@@ -48,7 +48,14 @@ export default async function DashboardHome() {
         <span className="rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700">جرّبيه الآن ←</span>
       </Link>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3">
+        <Link href="/dashboard/ai" className="flex items-center gap-4 rounded-3xl border border-fuchsia-200 bg-fuchsia-50 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-2xl">🌟</span>
+          <div>
+            <p className="font-bold text-slate-900">معلمات مبدعات: الرحلة والمكتبة</p>
+            <p className="text-xs text-slate-600">التجربة ← البناء ← التمكين، تحدي الأسبوع، ومكتبة موارد جاهزة.</p>
+          </div>
+        </Link>
         <Link href="/dashboard/guide" className="flex items-center gap-4 rounded-3xl border border-rose-200 bg-rose-50 p-5 transition hover:-translate-y-0.5 hover:shadow-md">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-2xl">🌱</span>
           <div>
