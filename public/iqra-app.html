@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>تطبيق أقرأ وأكتب</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e5e9f2; --bg:#f6f8fc;
+    --blue:#2563eb; --blue-2:#1d4ed8; --amber:#f59e0b; --green:#059669; --violet:#7c3aed;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cairo","Tajawal","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7;
+    padding:16px 12px 40px; overflow-x:hidden;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  .screen{display:none}
+  .screen.active{display:block; animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .eyebrow{margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:700}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:22px}
+  .card{
+    display:flex;align-items:center;gap:12px;text-align:right;width:100%;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px;
+    font:inherit;color:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.05);
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:active{transform:scale(.99)}
+  .card .ico{font-size:26px;line-height:1;flex:0 0 auto}
+  .card .txt{display:flex;flex-direction:column}
+  .card .t{font-weight:800;font-size:17px}
+  .card .d{color:var(--muted);font-size:13px}
+  .card.primary{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:transparent;color:#fff}
+  .card.primary .d{color:#dbeafe}
+  .card.primary:hover{box-shadow:0 10px 24px rgba(37,99,235,.28)}
+
+  .today{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:20px;
+    box-shadow:0 6px 18px rgba(15,23,42,.05);
+  }
+  .today .cap{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+  .today .big{margin:2px 0 0;font-size:24px;font-weight:900}
+  .stars{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
+
+  .stepsTitle{font-size:18px;margin:0 0 10px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .step{
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px;color:#334155;
+  }
+  .step .num{
+    width:30px;height:30px;border-radius:50%;background:#dbeafe;color:#1d4ed8;
+    display:grid;place-items:center;font-size:14px;font-weight:900;
+  }
+  .step .ico{font-size:22px;line-height:1.2}
+  .step .lbl{font-weight:800;font-size:13px}
+  .step .cap{font-size:11px;color:var(--muted);font-weight:700}
+  .step.done{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .step.done .num{background:#059669;color:#fff}
+  .step.done .cap{color:#047857}
+
+  .stage{margin-top:6px}
+  .stageLetter{font-size:120px;font-weight:900;line-height:1;color:#1d4ed8;text-align:center;letter-spacing:-2px}
+  .wideBtn{
+    width:100%;border:0;border-radius:18px;padding:16px;margin-top:6px;
+    font:inherit;font-weight:900;font-size:16px;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,#6366f1,#4f46e5);box-shadow:0 10px 24px rgba(79,70,229,.25);
+  }
+  .wideBtn:active{transform:scale(.995)}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .back{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+    font:inherit;font-weight:800;color:#334155;cursor:pointer;
+  }
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;color:#92400e;background:#fffbeb;border-color:#fde68a}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 18px rgba(15,23,42,.05);margin-bottom:14px}
+  .letterBox{text-align:center;padding:10px 0 4px}
+  .letterBig{font-size:96px;font-weight:900;line-height:1.1;color:#0f172a}
+  .letterName{font-weight:800;color:var(--muted);font-size:15px}
+  .forms{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .formCell{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .formCell b{display:block;font-size:30px}
+  .formCell span{font-size:11px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{background:#ecfdf5;color:#065f46;border-radius:12px;padding:6px 12px;font-weight:800}
+
+  .actRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{
+    font:inherit;font-weight:800;border-radius:14px;padding:12px 16px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:#334155;
+  }
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.green{background:var(--green);border-color:var(--green);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .traceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .traceCell{
+    border:2px dashed #cbd5e1;border-radius:14px;background:#f8fafc;color:#cbd5e1;
+    font-size:34px;font-weight:900;padding:10px 0;cursor:pointer;font-family:inherit;
+  }
+  .traceCell.on{background:#dcfce7;border-color:#34d399;color:#065f46;border-style:solid}
+
+  canvas{width:100%;height:180px;background:#fff;border:2px dashed #cbd5e1;border-radius:16px;touch-action:none;display:block}
+  .canvasHint{color:var(--muted);font-size:12px;margin:6px 0 0}
+
+  .picker{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .picker button{font:inherit;font-weight:800;font-size:18px;padding:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .picker button.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .grid6{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .student{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .student b{display:block;font-size:13px;color:#334155}
+  .student .mark{display:flex;gap:6px;justify-content:center;margin-top:6px}
+  .student .mark button{font:inherit;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line);background:#fff;padding:6px 10px;cursor:pointer}
+  .student.ok{background:#ecfdf5;border-color:#a7f3d0}
+  .student.no{background:#fef2f2;border-color:#fecaca}
+
+  .statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--blue)}
+  .stat span{font-size:12px;color:var(--muted);font-weight:700}
+  .note{color:var(--muted);font-size:12px;margin:10px 0 0}
+  .progWrap{margin-top:4px}
+  .progBarOuter{height:14px;border-radius:999px;background:#eef2f7;overflow:hidden}
+  .progBarIn{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399);transition:width .4s ease}
+  .progMeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800;font-size:13px;color:#334155}
+  .progMeta b{font-size:20px;color:#059669}
+  .skillsList{display:grid;gap:8px;margin-top:12px}
+  .skill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;text-align:right;cursor:pointer;color:inherit}
+  .skill .mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#f1f5f9;color:#94a3b8;flex:0 0 auto}
+  .skill.done .mark{background:#dcfce7;color:#047857}
+  .skill .txt{display:flex;flex-direction:column;flex:1}
+  .skill .txt b{font-size:14px}
+  .skill .txt small{color:var(--muted);font-size:11px;font-weight:700}
+  .skill .go{color:#94a3b8;font-weight:900}
+  .skill:active{background:#f8fafc}
+
+  .qHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .qTitle{font-size:18px;font-weight:900;margin:0}
+  .qBadge{background:#e0f2fe;color:#0369a1;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px;white-space:nowrap}
+  .qText{margin:8px 0 0;font-size:17px;font-weight:800;color:#0f172a}
+  .qOptions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .qOpt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;font:inherit;cursor:pointer;text-align:center;color:inherit}
+  .qOpt .em{font-size:34px;display:block;line-height:1.3}
+  .qOpt .nm{font-weight:800;font-size:13px}
+  .qOpt.ok{border-color:#34d399;background:#ecfdf5}
+  .qOpt.no{border-color:#fca5a5;background:#fef2f2}
+  .mapGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+  .mapCell{font:inherit;font-weight:900;font-size:18px;padding:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#334155}
+  .mapCell.done{background:#dcfce7;border-color:#bbf7d0;color:#047857}
+  .mapCell.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);font-weight:700}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:4px;vertical-align:-1px}
+
+  .toast{
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;
+    opacity:0;transition:.25s ease;pointer-events:none;font-size:14px;z-index:9;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%)}
+
+  @media(min-width:640px){
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .card{flex-direction:column;align-items:flex-start;gap:6px;padding:18px}
+    .forms{grid-template-columns:repeat(4,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .grid6{grid-template-columns:repeat(3,1fr)}
+    .statGrid{grid-template-columns:repeat(4,1fr)}
+    h1{font-size:38px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ الرئيسية ============ -->
+  <section id="home" class="screen active">
+    <p class="eyebrow">قسم القراءة والكتابة — معلمات تنمية ٢٠٢٦</p>
+    <h1>تطبيق أقرأ وأكتب</h1>
+    <p class="sub">شاشات رئيسية لرحلة الطالب والفصل ولوحة المعلمة</p>
+
+    <div class="cards">
+      <button class="card primary" data-go="student">
+        <span class="ico">🎒</span>
+        <span class="txt"><span class="t">وضع الطالب</span><span class="d">دروس وتدريب فردي</span></span>
+      </button>
+      <button class="card" data-go="class">
+        <span class="ico">👩‍🏫</span>
+        <span class="txt"><span class="t">وضع الفصل</span><span class="d">بث ومتابعة مباشرة</span></span>
+      </button>
+      <button class="card" data-go="teacher">
+        <span class="ico">📊</span>
+        <span class="txt"><span class="t">لوحة المعلمة</span><span class="d">تقارير واختبارات</span></span>
+      </button>
+    </div>
+
+    <div class="today">
+      <div>
+        <p class="cap">مستوى اليوم · الحرف والحركة</p>
+        <p class="big">نتعلم حرف <span id="homeLetterName">الباء</span></p>
+      </div>
+      <div class="stars">⭐ <b id="homeStars">0</b> نجمة</div>
+    </div>
+
+    <h2 class="stepsTitle">خطوات التعلم</h2>
+    <div class="steps">
+      <div class="step" id="hs1"><span class="num">١</span><span class="ico">🔊</span><span class="lbl">اسمع النطق</span><span class="cap">بصوت الجهاز</span></div>
+      <div class="step" id="hs2"><span class="num">٢</span><span class="ico">☝️</span><span class="lbl">تتبع الحرف</span><span class="cap">على الشاشة</span></div>
+      <div class="step" id="hs3"><span class="num">٣</span><span class="ico">✍️</span><span class="lbl">اكتب بإصبعك</span><span class="cap">على اللوحة</span></div>
+    </div>
+  </section>
+
+  <!-- ============ وضع الطالب ============ -->
+  <section id="student" class="screen">
+    <div class="topbar">
+      <button class="back" data-go="home">→ رجوع</button>
+      <span class="pill">⭐ <b id="starsPill">0</b> نجمة</span>
+    </div>
+
+    <div class="panel">
+      <div class="today" style="margin:0 0 10px;box-shadow:none;padding:12px 14px">
+        <div>
+          <p class="cap">مستوى اليوم · الحرف والحركة</p>
+          <p class="big" id="levelLine" style="font-size:18px">نتعلم حرف الباء</p>
+        </div>
+        <div class="stars">⭐ <b id="starsInline">0</b> نجمة</div>
+      </div>
+      <div class="stage">
+        <div class="stageLetter" id="letterBig">ب</div>
+        <div class="letterName" id="letterName" style="text-align:center">حرف الباء</div>
+        <button class="wideBtn" id="hearBtn2">🎧 اسمعي النطق مجددًا</button>
+      </div>
+      <div class="forms" id="forms"></div>
+      <div class="chips" id="examples"></div>
+      <div class="actRow">
+        <button class="btn" id="prevLetter">الحرف السابق</button>
+        <button class="btn" id="nextLetter">الحرف التالي</button>
+        <button class="btn" id="togglePicker">كل الحروف (٢٨)</button>
+      </div>
+      <div class="picker" id="picker" hidden></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="stepsTitle">خطوات التعلم</h2>
+      <div class="steps">
+        <div class="step" id="s1"><span class="num">١</span><span class="ico">🔊</span><span class="lbl">اسمع النطق</span><span class="cap">بصوت الجهاز</span></div>
+        <div class="step" id="s2"><span class="num">٢</span><span class="ico">☝️</span><span class="lbl">تتبع الحرف</span><span class="cap">على الشاشة</span></div>
+        <div class="step" id="s3"><span class="num">٣</span><span class="ico">✍️</span><span class="lbl">اكتب بإصبعك</span><span class="cap">على اللوحة</span></div>
+      </div>
+
+      <div id="pane1" style="margin-top:12px">
+        <button class="btn primary" id="hearBtn">🔊 اسمعي نطق الحرف</button>
+        <p class="note" id="hearNote">النطق بيشتغل من صوت الجهاز نفسه، بدون إنترنت.</p>
+      </div>
+
+      <div id="pane2" style="margin-top:12px" hidden>
+        <p class="note" style="margin-top:0">اضغطي على كل خانة لتتبع الحرف — لازم الأربع خانات.</p>
+        <div class="traceGrid" id="traceGrid"></div>
+      </div>
+
+      <div id="pane3" style="margin-top:12px" hidden>
+        <canvas id="pad" width="900" height="360"></canvas>
+        <p class="canvasHint">اكتبي الحرف بإصبعك أو بالماوس، وبعدين اضغطي «خلصت».</p>
+        <div class="actRow">
+          <button class="btn green" id="doneWrite">خلصت ✔</button>
+          <button class="btn" id="clearPad">مسح</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="qHead">
+        <h2 class="qTitle">سؤال التدريب</h2>
+        <span class="qBadge" id="qBadge">سؤال ١ من ٥</span>
+      </div>
+      <p class="qText" id="qText">أي صورة تبدأ بحرف الباء؟</p>
+      <div class="qOptions" id="qOptions"></div>
+      <p class="note" id="qNote">اختاري الصورة الصح — الإجابة الصح بتزود نجمة.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qHead">
+        <h2 class="qTitle">مسار الحروف</h2>
+        <span class="qBadge" id="mapBadge">٠ من ٢٨</span>
+      </div>
+      <div class="mapGrid" id="mapGrid"></div>
+      <div class="legend">
+        <span><i style="background:#2563eb"></i>الحرف الحالي</span>
+        <span><i style="background:#dcfce7;border:1px solid #bbf7d0"></i>حرف خلص</span>
+        <span><i style="background:#fff;border:1px solid #e5e9f2"></i>لسه</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="qHead">
+        <h2 class="qTitle">التقدم الأسبوعي</h2>
+        <span class="qBadge" id="progPct">٠٪</span>
+      </div>
+      <div class="progWrap">
+        <div class="progBarOuter"><div class="progBarIn" id="progBar"></div></div>
+        <div class="progMeta">
+          <span id="progLeft">تبقّى ٤ مهارات</span>
+          <span id="progLetters">٠ من ٢٨ حرف</span>
+        </div>
+      </div>
+      <div class="skillsList" id="skillsList"></div>
+      <p class="note">التقدم بيتحسب من عدد الحروف اللي خلصت في الملف ده نفسه — مفيش أي حاجة بتتبعت لأي سيرفر.</p>
+    </div>
+  </section>
+
+  <!-- ============ شاشة تدريب المهارة ============ -->
+  <section id="skill" class="screen">
+    <div class="topbar">
+      <button class="back" data-go="student">→ رجوع للتقدم</button>
+      <span class="pill" id="skillTitle">تدريب</span>
+    </div>
+    <div class="panel" id="skillBody"></div>
+  </section>
+
+  <!-- ============ وضع الفصل ============ -->
+  <section id="class" class="screen">
+    <div class="topbar">
+      <button class="back" data-go="home">→ رجوع</button>
+      <span class="pill">بث مباشر</span>
+    </div>
+
+    <div class="panel">
+      <p class="cap" style="margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:700">الحرف اللي بيتبث دلوقتي</p>
+      <div class="letterBox"><div class="letterBig" id="classLetter">ب</div><div class="letterName" id="classLetterName">حرف الباء</div></div>
+      <div class="actRow">
+        <button class="btn primary" id="classPrev">الحرف السابق</button>
+        <button class="btn primary" id="classNext">الحرف التالي</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="stepsTitle">متابعة الإجابات</h2>
+      <p class="note" style="margin-top:0">علّمي إجابة كل طالب (بأرقام فقط، بدون أسماء) — التقييم في الجلسة دي بس.</p>
+      <div class="grid6" id="students"></div>
+      <p class="note">صح: <b id="okCount">0</b> · خطأ: <b id="noCount">0</b></p>
+    </div>
+  </section>
+
+  <!-- ============ لوحة المعلمة ============ -->
+  <section id="teacher" class="screen">
+    <div class="topbar">
+      <button class="back" data-go="home">→ رجوع</button>
+      <span class="pill">الجلسة الحالية</span>
+    </div>
+    <div class="panel">
+      <h2 class="stepsTitle" style="margin-top:0">ملخص الجلسة</h2>
+      <div class="statGrid">
+        <div class="stat"><b id="tStars">0</b><span>نجوم الطالب</span></div>
+        <div class="stat"><b id="tLetters">0</b><span>حروف اتدربت</span></div>
+        <div class="stat"><b id="tSteps">0</b><span>خطوات مكتملة</span></div>
+        <div class="stat"><b id="tOk">0</b><span>إجابات صح في الفصل</span></div>
+      </div>
+      <p class="note">كل الأرقام دي بتتحسب من الجلسة الحالية بس، ومفيش أي حاجة بتتحفظ على الجهاز أو على أي سيرفر.</p>
+    </div>
+    <div class="panel">
+      <h2 class="stepsTitle" style="margin-top:0">الحروف اللي اتدرست</h2>
+      <div class="chips" id="tLetterChips"><span class="note" style="margin:0">لسه مفيش حروف اتكملت.</span></div>
+      <div class="actRow"><button class="btn" id="resetSession">بدء جلسة جديدة</button></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LETTERS = [
+    {l:"ا",n:"ألف",f:["ا","ا","ـا","ـا"],e:["أَسَد","أَرْنَب","بَاب"]},
+    {l:"ب",n:"باء",f:["ب","بـ","ـبـ","ـب"],e:["بَاب","بَقَرَة","كِتَاب"]},
+    {l:"ت",n:"تاء",f:["ت","تـ","ـتـ","ـت"],e:["تَمْر","تُفَّاح","بِنْت"]},
+    {l:"ث",n:"ثاء",f:["ث","ثـ","ـثـ","ـث"],e:["ثَعْلَب","ثَلَاثَة","مِثْل"]},
+    {l:"ج",n:"جيم",f:["ج","جـ","ـجـ","ـج"],e:["جَمَل","جَبَل","نَجْم"]},
+    {l:"ح",n:"حاء",f:["ح","حـ","ـحـ","ـح"],e:["حِصَان","حَقِيبَة","مِفْتَاح"]},
+    {l:"خ",n:"خاء",f:["خ","خـ","ـخـ","ـخ"],e:["خُبْز","خَرُوف","مَطْبَخ"]},
+    {l:"د",n:"دال",f:["د","د","ـد","ـد"],e:["دَجَاجَة","دَرْس","وَلَد"]},
+    {l:"ذ",n:"ذال",f:["ذ","ذ","ـذ","ـذ"],e:["ذَهَب","ذِئْب","لَذِيذ"]},
+    {l:"ر",n:"راء",f:["ر","ر","ـر","ـر"],e:["رَجُل","رُمَّان","بَحْر"]},
+    {l:"ز",n:"زاي",f:["ز","ز","ـز","ـز"],e:["زَهْرَة","زَيْت","مَوْز"]},
+    {l:"س",n:"سين",f:["س","سـ","ـسـ","ـس"],e:["سَمَك","سَيَّارَة","شَمْس"]},
+    {l:"ش",n:"شين",f:["ش","شـ","ـشـ","ـش"],e:["شَجَرَة","شَمْس","عَشَرَة"]},
+    {l:"ص",n:"صاد",f:["ص","صـ","ـصـ","ـص"],e:["صَقْر","صَابُون","مِقَصّ"]},
+    {l:"ض",n:"ضاد",f:["ض","ضـ","ـضـ","ـض"],e:["ضِفْدَع","ضَوْء","أَرْض"]},
+    {l:"ط",n:"طاء",f:["ط","طـ","ـطـ","ـط"],e:["طَائِر","طَمَاطِم","بَطَّة"]},
+    {l:"ظ",n:"ظاء",f:["ظ","ظـ","ـظـ","ـظ"],e:["ظَرْف","ظِلّ","حَظّ"]},
+    {l:"ع",n:"عين",f:["ع","عـ","ـعـ","ـع"],e:["عَيْن","عُصْفُور","عَسَل"]},
+    {l:"غ",n:"غين",f:["غ","غـ","ـغـ","ـغ"],e:["غَزَال","غَيْم","صَغِير"]},
+    {l:"ف",n:"فاء",f:["ف","فـ","ـفـ","ـف"],e:["فِيل","فَرَاشَة","خَرُوف"]},
+    {l:"ق",n:"قاف",f:["ق","قـ","ـقـ","ـق"],e:["قَمَر","قَلَم","بَقَرَة"]},
+    {l:"ك",n:"كاف",f:["ك","كـ","ـكـ","ـك"],e:["كِتَاب","كَلْب","سَمَك"]},
+    {l:"ل",n:"لام",f:["ل","لـ","ـلـ","ـل"],e:["لَيْمُون","لَوْح","جَمَل"]},
+    {l:"م",n:"ميم",f:["م","مـ","ـمـ","ـم"],e:["مَاء","مَدْرَسَة","قَلَم"]},
+    {l:"ن",n:"نون",f:["ن","نـ","ـنـ","ـن"],e:["نَجْم","نَحْلَة","بُسْتَان"]},
+    {l:"ه",n:"هاء",f:["ه","هـ","ـهـ","ـه"],e:["هِلَال","هَدِيَّة","وَجْه"]},
+    {l:"و",n:"واو",f:["و","و","ـو","ـو"],e:["وَرْدَة","وَلَد","دَلْو"]},
+    {l:"ي",n:"ياء",f:["ي","يـ","ـيـ","ـي"],e:["يَد","يَاسَمِين","كُرْسِيّ"]}
+  ];
+
+  var PIC = {
+    "ا":["أسد","🦁"], "ب":["باب","🚪"], "ت":["تمر","🌴"], "ث":["ثعلب","🦊"], "ج":["جمل","🐪"],
+    "ح":["حصان","🐴"], "خ":["خبز","🍞"], "د":["دجاجة","🐔"], "ذ":["ذهب","🪙"], "ر":["رجل","🧍"],
+    "ز":["زهرة","🌸"], "س":["سمك","🐟"], "ش":["شجرة","🌳"], "ص":["صقر","🦅"], "ض":["ضفدع","🐸"],
+    "ط":["طائر","🐦"], "ظ":["ظرف","✉️"], "ع":["عصفور","🐤"], "غ":["غزال","🦌"], "ف":["فيل","🐘"],
+    "ق":["قمر","🌙"], "ك":["كتاب","📕"], "ل":["ليمون","🍋"], "م":["ماء","💧"], "ن":["نجم","⭐"],
+    "ه":["هلال","🌙"], "و":["وردة","🌹"], "ي":["يد","✋"]
+  };
+  var state = { idx: 1, step: 0, stars: 0, traced: 0, practiced: {}, stepsDone: 0, classOk: 0, classNo: 0, qNo: 1,
+    skills: { letters: false, match: false, reading: false, write: false } };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+
+  function show(id){
+    var all = document.querySelectorAll(".screen");
+    for (var i=0;i<all.length;i++) all[i].classList.remove("active");
+    $(id).classList.add("active");
+    window.scrollTo(0,0);
+    if (id === "student") renderStudent();
+    if (id === "class") renderClass();
+    if (id === "teacher") renderTeacher();
+  }
+
+  document.addEventListener("click", function(ev){
+    var el = ev.target.closest("[data-go]");
+    if (el) show(el.getAttribute("data-go"));
+  });
+
+  /* ---------- وضع الطالب ---------- */
+  function cur(){ return LETTERS[state.idx]; }
+
+  function renderStudent(){
+    var L = cur();
+    $("letterBig").textContent = L.l;
+    $("letterName").textContent = "حرف ال" + L.n;
+    var labels = ["في أول الكلمة","في وسط الكلمة","في آخر الكلمة","منفردًا"];
+    var html = "";
+    for (var i=0;i<4;i++){
+      html += '<div class="formCell"><b>' + L.f[i] + '</b><span>' + labels[i] + '</span></div>';
+    }
+    $("forms").innerHTML = html;
+    $("examples").innerHTML = L.e.map(function(w){ return '<span class="chip">' + w + '</span>'; }).join("");
+    $("starsPill").textContent = ar(state.stars);
+    $("starsInline").textContent = ar(state.stars);
+    $("levelLine").textContent = "نتعلم حرف ال" + L.n;
+    $("homeStars").textContent = ar(state.stars);
+    $("homeLetterName").textContent = "ال" + L.n;
+
+    // خطوات
+    $("s1").className = "step" + (state.step > 0 ? " done" : "");
+    $("s2").className = "step" + (state.step > 1 ? " done" : "");
+    $("s3").className = "step" + (state.step > 2 ? " done" : "");
+    $("hs1").className = "step" + (state.step > 0 ? " done" : "");
+    $("hs2").className = "step" + (state.step > 1 ? " done" : "");
+    $("hs3").className = "step" + (state.step > 2 ? " done" : "");
+
+    $("pane1").hidden = state.step !== 0;
+    $("pane2").hidden = state.step !== 1;
+    $("pane3").hidden = state.step !== 2;
+
+    if (state.step === 1) buildTrace();
+    if (state.step === 2) clearPad();
+
+    var picker = $("picker");
+    if (!picker.hidden) buildPicker();
+
+    renderQuestion();
+    renderMap();
+    renderProgress();
+  }
+
+  /* ---------- سؤال التدريب ---------- */
+  var lastQL = null;
+  function renderQuestion(){
+    var L = cur();
+    if (lastQL === L.l && $("qOptions").childElementCount) return;
+    lastQL = L.l;
+    var correct = PIC[L.l];
+    var pool = LETTERS.filter(function(x){ return x.l !== L.l; });
+    var others = [];
+    while (others.length < 2 && pool.length){
+      var i = Math.floor(Math.random() * pool.length);
+      others.push(PIC[pool.splice(i,1)[0].l]);
+    }
+    var opts = [correct].concat(others);
+    for (var k = opts.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = opts[k]; opts[k] = opts[j]; opts[j] = tmp;
+    }
+    $("qBadge").textContent = "سؤال " + ["١","٢","٣","٤","٥"][state.qNo-1] + " من ٥";
+    $("qText").textContent = "أي صورة تبدأ بحرف ال" + L.n + "؟";
+    $("qOptions").innerHTML = opts.map(function(o){
+      return '<button class="qOpt" data-correct="' + (o === correct ? "1" : "0") + '">' +
+             '<span class="em">' + o[1] + '</span><span class="nm">' + o[0] + '</span></button>';
+    }).join("");
+    $("qNote").textContent = "اختاري الصورة الصح — الإجابة الصح بتزود نجمة.";
+    answered = false;
+  }
+
+  var answered = false;
+  $("qOptions").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-correct]");
+    if (!b || answered) return;
+    answered = true;
+    var good = b.getAttribute("data-correct") === "1";
+    b.classList.add(good ? "ok" : "no");
+    if (good){
+      state.stars++;
+      $("starsPill").textContent = ar(state.stars);
+      $("starsInline").textContent = ar(state.stars);
+      $("homeStars").textContent = ar(state.stars);
+      toast("صح ✔ +١ نجمة");
+      state.qNo = state.qNo % 5 + 1;
+      setTimeout(function(){ lastQL = null; renderQuestion(); }, 900);
+    } else {
+      var right = ev.currentTarget.querySelector('[data-correct="1"]');
+      if (right) right.classList.add("ok");
+      $("qNote").textContent = "الإجابة الصح هي «" + PIC[cur().l][0] + "» — جرّبي السؤال اللي بعده.";
+      toast("مش دي — شوفي الإجابة الصح");
+      state.qNo = state.qNo % 5 + 1;
+      setTimeout(function(){ lastQL = null; renderQuestion(); }, 1500);
+    }
+  });
+
+  /* ---------- التقدم الأسبوعي والمهارات ---------- */
+  var SKILLS = [
+    { k: "letters", t: "التعرف على الحروف", d: "الحرف وأشكاله وأمثلته" },
+    { k: "match", t: "ربط الحروف بالصورة", d: "اختاري الصورة اللي تبدأ بالحرف" },
+    { k: "reading", t: "القراءة بهدوء", d: "اقرئي كلمات قصيرة" },
+    { k: "write", t: "كتابة الحرف", d: "اكتبي الحرف على اللوحة" }
+  ];
+
+  function renderProgress(){
+    var done = Object.keys(state.practiced).length;
+    var pct = Math.round(done / LETTERS.length * 100);
+    var remain = SKILLS.filter(function(x){ return !state.skills[x.k]; }).length;
+    $("progBar").style.width = pct + "%";
+    $("progPct").textContent = ar(pct) + "٪";
+    $("progLeft").textContent = remain === 0 ? "خلصت كل المهارات 🎉"
+      : remain === 1 ? "تبقّى مهارة واحدة"
+      : remain === 2 ? "تبقّى مهارتان"
+      : "تبقّى " + ar(remain) + " مهارات";
+    $("progLetters").textContent = ar(done) + " من ٢٨ حرف";
+    $("skillsList").innerHTML = SKILLS.map(function(x){
+      return '<button class="skill' + (state.skills[x.k] ? " done" : "") + '" data-skill="' + x.k + '">' +
+        '<span class="mark">' + (state.skills[x.k] ? "✓" : "○") + '</span>' +
+        '<span class="txt"><b>' + x.t + '</b><small>' + x.d + '</small></span>' +
+        '<span class="go">‹</span></button>';
+    }).join("");
+  }
+
+  $("skillsList").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-skill]");
+    if (b) openSkill(b.getAttribute("data-skill"));
+  });
+
+  function skillDone(k, msg){
+    state.skills[k] = true;
+    state.stars += 2;
+    toast(msg);
+    renderProgress();
+    show("student");
+  }
+
+  function openSkill(k){
+    var meta = SKILLS.filter(function(x){ return x.k === k; })[0];
+    $("skillTitle").textContent = meta.t;
+    show("skill");
+    var L = cur();
+    var body = $("skillBody");
+
+    if (k === "letters"){
+      body.innerHTML =
+        '<div class="letterBox"><div class="letterBig" style="font-size:110px">' + L.l + '</div>' +
+        '<div class="letterName">حرف ال' + L.n + '</div></div>' +
+        '<div class="forms" id="skForms"></div>' +
+        '<div class="chips" id="skChips"></div>' +
+        '<div class="actRow"><button class="btn green" id="skDone">خلصت التدريب ✔</button>' +
+        '<button class="btn" id="skNextLetter">حرف تاني</button></div>';
+      var labels = ["في أول الكلمة","في وسط الكلمة","في آخر الكلمة","منفردًا"];
+      $("skForms").innerHTML = L.f.map(function(f,i){ return '<div class="formCell"><b>' + f + '</b><span>' + labels[i] + '</span></div>'; }).join("");
+      $("skChips").innerHTML = L.e.map(function(w){ return '<span class="chip">' + w + '</span>'; }).join("");
+      $("skDone").onclick = function(){ state.practiced[L.l] = true; skillDone("letters", "أتممتي مهارة التعرف على الحروف ✔"); };
+      $("skNextLetter").onclick = function(){ state.idx = (state.idx + 1) % LETTERS.length; lastQL = null; renderStudent(); openSkill("letters"); };
+      return;
+    }
+
+    if (k === "match"){
+      var qn = 0, right = 0;
+      function nextQ(){
+        if (qn >= 3){ state.practiced[cur().l] = true; skillDone("match", "أتممتي ربط الحروف بالصورة ✔"); return; }
+        var L2 = cur();
+        var correct = PIC[L2.l];
+        var pool = LETTERS.filter(function(x){ return x.l !== L2.l; });
+        var others = [];
+        while (others.length < 2 && pool.length){
+          others.push(PIC[pool.splice(Math.floor(Math.random()*pool.length),1)[0].l]);
+        }
+        var opts = [correct].concat(others).sort(function(){ return Math.random() - 0.5; });
+        body.innerHTML =
+          '<div class="qHead"><h2 class="qTitle">ربط الحروف بالصورة</h2><span class="qBadge">سؤال ' + ar(qn+1) + ' من ٣</span></div>' +
+          '<p class="qText">أي صورة تبدأ بحرف ال' + L2.n + '؟</p>' +
+          '<div class="qOptions" id="skOpts">' + opts.map(function(o){
+            return '<button class="qOpt" data-c="' + (o === correct ? "1" : "0") + '"><span class="em">' + o[1] + '</span><span class="nm">' + o[0] + '</span></button>';
+          }).join("") + '</div><p class="note" id="skNote">اختاري الصورة الصح.</p>';
+        var locked = false;
+        $("skOpts").onclick = function(ev2){
+          var btn = ev2.target.closest("[data-c]");
+          if (!btn || locked) return;
+          locked = true;
+          if (btn.getAttribute("data-c") === "1"){
+            btn.classList.add("ok"); right++; state.stars += 1; qn++;
+            setTimeout(nextQ, 700);
+          } else {
+            btn.classList.add("no");
+            var r = $("skOpts").querySelector('[data-c="1"]'); if (r) r.classList.add("ok");
+            qn++;
+            setTimeout(nextQ, 1100);
+          }
+        };
+      }
+      nextQ();
+      return;
+    }
+
+    if (k === "reading"){
+      var words = [];
+      for (var i = 0; i < 4; i++) words.push(LETTERS[(state.idx + i) % LETTERS.length].e[0]);
+      body.innerHTML =
+        '<h2 class="qTitle">القراءة بهدوء</h2>' +
+        '<p class="note" style="margin-top:6px">اقرئي كل كلمة بصوت هادي، وبعد ما تخلصي كل كلمة اضغطي عليها.</p>' +
+        '<div class="chips" id="rdChips" style="gap:10px;margin-top:14px">' + words.map(function(w, idx){
+          return '<button class="chip" data-rd="' + idx + '" style="font-size:22px;padding:12px 18px;border:0;cursor:pointer;background:#f1f5f9;color:#334155">' + w + '</button>';
+        }).join("") + '</div>' +
+        '<p class="note" id="rdNote">٠ من ٤ كلمات</p>' +
+        '<div class="actRow"><button class="btn green" id="rdDone" disabled>خلصت ✔</button></div>';
+      var read = 0;
+      $("rdChips").onclick = function(ev3){
+        var c = ev3.target.closest("[data-rd]");
+        if (!c || c.classList.contains("on")) return;
+        c.classList.add("on");
+        c.style.background = "#dcfce7"; c.style.color = "#047857";
+        read++;
+        $("rdNote").textContent = ar(read) + " من ٤ كلمات";
+        if (read === 4){ $("rdDone").disabled = false; }
+      };
+      $("rdDone").onclick = function(){ skillDone("reading", "أتممتي مهارة القراءة ✔"); };
+      return;
+    }
+
+    if (k === "write"){
+      body.innerHTML =
+        '<h2 class="qTitle">كتابة حرف ال' + L.n + '</h2>' +
+        '<p class="note" style="margin-top:6px">اكتبي الحرف بإصبعك أو بالماوس.</p>' +
+        '<canvas id="pad2" width="900" height="360" style="margin-top:10px"></canvas>' +
+        '<div class="actRow"><button class="btn green" id="wDone">خلصت ✔</button><button class="btn" id="wClear">مسح</button></div>';
+      var c2 = $("pad2"), g2 = c2.getContext("2d"), down = false;
+      g2.lineWidth = 8; g2.lineCap = "round"; g2.strokeStyle = "#0f172a";
+      function pt(ev4){ var r = c2.getBoundingClientRect(); return { x: (ev4.clientX-r.left)*(c2.width/r.width), y: (ev4.clientY-r.top)*(c2.height/r.height) }; }
+      c2.addEventListener("pointerdown", function(e){ down = true; c2.setPointerCapture(e.pointerId); var p = pt(e); g2.beginPath(); g2.moveTo(p.x,p.y); e.preventDefault(); });
+      c2.addEventListener("pointermove", function(e){ if(!down) return; var p = pt(e); g2.lineTo(p.x,p.y); g2.stroke(); e.preventDefault(); });
+      c2.addEventListener("pointerup", function(){ down = false; });
+      $("wClear").onclick = function(){ g2.clearRect(0,0,c2.width,c2.height); };
+      $("wDone").onclick = function(){ state.practiced[L.l] = true; skillDone("write", "أتممتي مهارة الكتابة ✔"); };
+      return;
+    }
+  }
+
+  /* ---------- مسار الحروف ---------- */
+  function renderMap(){
+    var done = Object.keys(state.practiced).length;
+    $("mapBadge").textContent = ar(done) + " من ٢٨";
+    $("mapGrid").innerHTML = LETTERS.map(function(x, i){
+      var cls = i === state.idx ? "mapCell cur" : (state.practiced[x.l] ? "mapCell done" : "mapCell");
+      return '<button class="' + cls + '" data-idx="' + i + '">' + x.l + '</button>';
+    }).join("");
+  }
+
+  $("mapGrid").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-idx]");
+    if (!b) return;
+    state.idx = parseInt(b.getAttribute("data-idx"), 10);
+    state.step = 0;
+    renderStudent();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function buildPicker(){
+    var p = $("picker");
+    p.innerHTML = LETTERS.map(function(x,i){
+      return '<button data-idx="' + i + '" class="' + (i===state.idx?"cur":"") + '">' + x.l + '</button>';
+    }).join("");
+  }
+
+  function buildTrace(){
+    var g = $("traceGrid"), L = cur(), html = "";
+    for (var i=0;i<4;i++) html += '<button class="traceCell" data-cell="' + i + '">' + L.l + '</button>';
+    g.innerHTML = html;
+    state.traced = 0;
+  }
+
+  $("togglePicker").addEventListener("click", function(){
+    var p = $("picker"); p.hidden = !p.hidden; if (!p.hidden) buildPicker();
+  });
+
+  $("picker").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-idx]");
+    if (!b) return;
+    state.idx = parseInt(b.getAttribute("data-idx"),10);
+    state.step = 0;
+    $("picker").hidden = true;
+    renderStudent();
+  });
+
+  $("prevLetter").addEventListener("click", function(){
+    state.idx = (state.idx + LETTERS.length - 1) % LETTERS.length; state.step = 0; lastQL = null; renderStudent();
+  });
+  $("nextLetter").addEventListener("click", function(){
+    state.idx = (state.idx + 1) % LETTERS.length; state.step = 0; lastQL = null; renderStudent();
+  });
+
+  function hear(){
+    var L = cur();
+    try{
+      if (window.speechSynthesis){
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance("حرف ال" + L.n + " — " + L.e[0]);
+        u.lang = "ar-EG"; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }catch(e){}
+    if (state.step === 0){ state.step = 1; renderStudent(); toast("اسمعتي النطق ✔ — دلوقتي تتبعي الحرف"); }
+    else toast("بنعيد النطق 🔊");
+  }
+  $("hearBtn2").addEventListener("click", hear);
+
+  $("hearBtn").addEventListener("click", function(){
+    var L = cur();
+    try{
+      if (window.speechSynthesis){
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance("حرف ال" + L.n + " — " + L.e[0]);
+        u.lang = "ar-EG"; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }catch(e){}
+    state.step = 1; renderStudent();
+    toast("اسمعتي النطق ✔ — دلوقتي تتبعي الحرف");
+  });
+
+  $("traceGrid").addEventListener("click", function(ev){
+    var c = ev.target.closest("[data-cell]");
+    if (!c || c.classList.contains("on")) return;
+    c.classList.add("on");
+    state.traced++;
+    if (state.traced >= 4){
+      state.step = 2; renderStudent();
+      toast("تتبعتِ الحرف ✔ — دلوقتي اكتبيه");
+    }
+  });
+
+  /* لوحة الكتابة */
+  var pad = $("pad"), ctx = pad.getContext("2d"), drawing = false;
+  function clearPad(){
+    ctx.clearRect(0,0,pad.width,pad.height);
+    ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.strokeStyle = "#0f172a";
+  }
+  clearPad();
+  function pos(ev){
+    var r = pad.getBoundingClientRect();
+    var x = (ev.clientX - r.left) * (pad.width / r.width);
+    var y = (ev.clientY - r.top) * (pad.height / r.height);
+    return {x:x,y:y};
+  }
+  pad.addEventListener("pointerdown", function(ev){ drawing = true; pad.setPointerCapture(ev.pointerId); var p = pos(ev); ctx.beginPath(); ctx.moveTo(p.x,p.y); ev.preventDefault(); });
+  pad.addEventListener("pointermove", function(ev){ if(!drawing) return; var p = pos(ev); ctx.lineTo(p.x,p.y); ctx.stroke(); ev.preventDefault(); });
+  pad.addEventListener("pointerup", function(){ drawing = false; });
+  pad.addEventListener("pointerleave", function(){ drawing = false; });
+  $("clearPad").addEventListener("click", clearPad);
+
+  $("doneWrite").addEventListener("click", function(){
+    var L = cur();
+    state.step = 3;
+    state.stars += 3;
+    state.stepsDone += 3;
+    state.practiced[L.l] = true;
+    renderStudent();
+    toast("أحسنت! +٣ نجوم لحرف ال" + L.n);
+    setTimeout(function(){
+      state.idx = (state.idx + 1) % LETTERS.length;
+      state.step = 0;
+      lastQL = null;
+      renderStudent();
+    }, 900);
+  });
+
+  /* ---------- وضع الفصل ---------- */
+  var classIdx = 1;
+  function renderClass(){
+    var L = LETTERS[classIdx];
+    $("classLetter").textContent = L.l;
+    $("classLetterName").textContent = "حرف ال" + L.n;
+    var g = $("students");
+    if (!g.childElementCount){
+      var html = "";
+      for (var i=1;i<=6;i++){
+        html += '<div class="student" data-s="' + i + '"><b>طالب ' + i + '</b>' +
+                '<div class="mark"><button data-ans="ok">صح</button><button data-ans="no">خطأ</button></div></div>';
+      }
+      g.innerHTML = html;
+    }
+    $("okCount").textContent = ar(state.classOk);
+    $("noCount").textContent = ar(state.classNo);
+  }
+  $("classPrev").addEventListener("click", function(){ classIdx = (classIdx + LETTERS.length - 1) % LETTERS.length; renderClass(); });
+  $("classNext").addEventListener("click", function(){ classIdx = (classIdx + 1) % LETTERS.length; renderClass(); });
+  $("students").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-ans]");
+    if (!b) return;
+    var box = b.closest(".student");
+    var ok = b.getAttribute("data-ans") === "ok";
+    var wasOk = box.classList.contains("ok"), wasNo = box.classList.contains("no");
+    box.classList.remove("ok","no");
+    box.classList.add(ok ? "ok" : "no");
+    if (wasOk) state.classOk--; if (wasNo) state.classNo--;
+    if (ok) state.classOk++; else state.classNo++;
+    $("okCount").textContent = ar(state.classOk);
+    $("noCount").textContent = ar(state.classNo);
+  });
+
+  /* ---------- لوحة المعلمة ---------- */
+  function renderTeacher(){
+    $("tStars").textContent = ar(state.stars);
+    $("tLetters").textContent = ar(Object.keys(state.practiced).length);
+    $("tSteps").textContent = ar(state.stepsDone);
+    $("tOk").textContent = ar(state.classOk);
+    var keys = Object.keys(state.practiced);
+    $("tLetterChips").innerHTML = keys.length
+      ? keys.map(function(k){ return '<span class="chip">' + k + '</span>'; }).join("")
+      : '<span class="note" style="margin:0">لسه مفيش حروف اتكملت.</span>';
+  }
+  $("resetSession").addEventListener("click", function(){
+    state.stars = 0; state.stepsDone = 0; state.practiced = {}; state.classOk = 0; state.classNo = 0;
+    var tiles = document.querySelectorAll(".student");
+    for (var i=0;i<tiles.length;i++) tiles[i].classList.remove("ok","no");
+    renderTeacher(); toast("بدأت جلسة جديدة");
+  });
+
+  renderStudent();
+})();
+</script>
+</body>
+</html>
