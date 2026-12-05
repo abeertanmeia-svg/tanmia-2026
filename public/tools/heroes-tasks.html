@@ -102,7 +102,6 @@
 
     <section class="px-4 mb-4">
         <div class="flex flex-wrap justify-center gap-1 bg-white/80 rounded-t-2xl p-2 border-4 border-b-0 border-black/20">
-            <button class="tab-btn px-4 py-2 rounded-t-xl font-bold transition-all bg-gray-100" data-tab="students">👨‍👩‍👧 الطلاب</button>
             <button class="tab-btn px-4 py-2 rounded-t-xl font-bold transition-all bg-gray-100" data-tab="assignments">📝 الواجبات</button>
             <button class="tab-btn px-4 py-2 rounded-t-xl font-bold transition-all bg-gray-100" data-tab="games">🎮 الألعاب</button>
             <button class="tab-btn px-4 py-2 rounded-t-xl font-bold transition-all active" data-tab="messages">📢 رسائل</button>
@@ -110,23 +109,6 @@
     </section>
 
     <main class="px-4 pb-20 max-w-4xl mx-auto">
-        <!-- تبويب الطلاب -->
-        <section id="students-tab" class="tab-content hidden">
-            <div class="bg-white/95 card-3d p-5 mb-4">
-                <h3 class="text-xl font-bold mb-4">👨‍👩‍👧 أصدقاؤنا الأبطال</h3>
-                <button id="add-student-btn" class="bg-chick card-3d px-5 py-3 font-bold btn-press mb-4">➕ أضف بطلًا جديدًا</button>
-                <div id="student-form" class="hidden bg-yellow-50 p-4 rounded-xl border-2 border-yellow-300 mb-4">
-                    <h4 class="font-bold mb-3">اسم البطل ورقم ولي أمره 📱</h4>
-                    <input type="text" id="student-name" placeholder="اسم الطالب" class="w-full p-3 border-2 border-gray-200 rounded-xl mb-3">
-                    <input type="tel" id="student-whatsapp" placeholder="رقم واتساب ولي الأمر" class="w-full p-3 border-2 border-gray-200 rounded-xl mb-3">
-                    <div class="flex gap-2">
-                        <button id="save-student" class="bg-whatsapp text-white px-4 py-2 rounded-xl font-bold btn-press">✅ حفظ</button>
-                        <button id="cancel-student" class="bg-gray-300 px-4 py-2 rounded-xl font-bold btn-press">❌ إلغاء</button>
-                    </div>
-                </div>
-                <div id="students-list" class="space-y-3 mt-4"><p class="text-gray-500 text-center py-4">لم تضاف أسماء بعد.. أضف أول بطل! 🦸</p></div>
-            </div>
-        </section>
 
         <!-- تبويب الواجبات -->
         <section id="assignments-tab" class="tab-content hidden">
@@ -243,7 +225,6 @@
             <div class="space-y-4 text-sm">
                 <div class="p-3 bg-yellow-50 rounded-xl border-2 border-yellow-200"><p class="font-bold">1️⃣ احفظي رابط المجموعة</p><p>ألصقي رابط واتساب في الأسفل → اضغطي حفظ ✅</p></div>
                 <div class="p-3 bg-green-50 rounded-xl border-2 border-green-200"><p class="font-bold">2️⃣ اختاري الصف</p><p>من الأزرار في الأعلى 🎒</p></div>
-                <div class="p-3 bg-orange-50 rounded-xl border-2 border-orange-200"><p class="font-bold">3️⃣ أضيفي الطلاب</p><p>الاسم + رقم واتساب ولي الأمر 📱</p></div>
                 <div class="p-3 bg-blue-50 rounded-xl border-2 border-blue-200"><p class="font-bold">4️⃣ أرسلي الواجب</p><p>اكتبي العنوان والتاريخ ولإرسال صورة: انسخي الرابط من واتساب والصقيه هنا 💚</p></div>
                 <div class="p-3 bg-purple-50 rounded-xl border-2 border-purple-200"><p class="font-bold">5️⃣ الألعاب التفاعلية</p><p>متاحة للصفوف الأول والثاني والثالث - ألعاب تعليمية مرحة! 🎮</p></div>
             </div>
@@ -260,7 +241,7 @@
     <script>
         let currentGrade = null;
         let groupLink = localStorage.getItem('groupLink') || '';
-        let students = JSON.parse(localStorage.getItem('students') || '{}');
+        localStorage.removeItem('students'); // لا نحتفظ ببيانات الطلاب
         let assignments = JSON.parse(localStorage.getItem('assignments') || '{}');
         let gameScore = 0;
         let gameLevel = 1;
@@ -284,7 +265,6 @@
                 document.getElementById('grade-banner').classList.remove('hidden');
                 document.getElementById('grade-icon').textContent = btn.querySelector('.text-2xl').textContent;
                 document.getElementById('grade-team-name').textContent = btn.dataset.name;
-                renderStudents(); 
                 renderAssignments();
                 updateGamesAvailability();
             };
@@ -511,41 +491,6 @@
             if(!groupLink && !phone) { alert('احفظي رابط المجموعة في الأسفل أولاً!'); return; }
             const msg = encodeURIComponent(text);
             window.open(phone ? `https://wa.me/${phone.replace(/\D/g,'')}?text=${msg}` : `${groupLink}&text=${msg}`, '_blank');
-        }
-
-        document.getElementById('add-student-btn').onclick = () => {
-            if(!currentGrade) return alert('اختاري الصف أولاً 🎒');
-            document.getElementById('student-form').classList.remove('hidden');
-        };
-        
-        document.getElementById('cancel-student').onclick = () => document.getElementById('student-form').classList.add('hidden');
-        
-        document.getElementById('save-student').onclick = () => {
-            const name = document.getElementById('student-name').value.trim();
-            const wa = document.getElementById('student-whatsapp').value.trim();
-            if(!name || !wa) return alert('أكملي البيانات من فضلك');
-            if(!students[currentGrade]) students[currentGrade] = [];
-            students[currentGrade].push({id:Date.now(), name, wa});
-            localStorage.setItem('students', JSON.stringify(students));
-            document.getElementById('student-name').value = '';
-            document.getElementById('student-whatsapp').value = '';
-            document.getElementById('student-form').classList.add('hidden');
-            renderStudents();
-        };
-
-        function renderStudents() {
-            const list = document.getElementById('students-list');
-            if(!currentGrade || !students[currentGrade] || !students[currentGrade].length) {
-                list.innerHTML = '<p class="text-gray-500 text-center py-4">لم تضاف أسماء بعد.. أضف أول بطل! 🦸</p>';
-                return;
-            }
-            list.innerHTML = students[currentGrade].map(s => `
-                <div class="flex justify-between items-center p-3 bg-yellow-50 rounded-xl border-2 border-yellow-200">
-                    <div><span class="font-bold text-lg">${s.name}</span><span class="text-sm text-gray-500 mr-2">📱 ${s.wa}</span></div>
-                    <button class="bg-whatsapp text-white px-3 py-1 rounded-lg text-sm font-bold btn-press" 
-                        onclick="openWA('السلام عليكم.. متابعة بخصوص ${s.name} 🌸', '${s.wa}')">💚 مراسلة</button>
-                </div>
-            `).join('');
         }
 
         // ========== إدارة الواجبات ==========
