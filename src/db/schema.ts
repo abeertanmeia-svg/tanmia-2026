@@ -253,3 +253,39 @@ export const controlMarks = pgTable("control_marks", {
   uniqueIndex("control_marks_exam_student_uq").on(t.examId, t.studentId),
   index("control_marks_user_idx").on(t.userId),
 ]);
+
+/* ---------------------------------- فصلنا ---------------------------------- */
+/** دروس المنهج بالفيديو — تُضاف من المعلمات وتظهر بعد موافقة المسؤولة. */
+export const videoLessons = pgTable("video_lessons", {
+  id: serial("id").primaryKey(),
+  authorId: integer("author_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  authorName: text("author_name").notNull().default(""),
+  title: text("title").notNull(),
+  grade: integer("grade").notNull().default(1),
+  subject: text("subject").notNull().default(""),
+  videoUrl: text("video_url").notNull(),
+  platform: text("platform").notNull().default(""),
+  description: text("description").notNull().default(""),
+  status: text("status").notNull().default("pending"),
+  views: integer("views").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+}, (t) => [
+  index("video_lessons_status_idx").on(t.status),
+  index("video_lessons_grade_subject_idx").on(t.grade, t.subject),
+]);
+
+export const videoComments = pgTable("video_comments", {
+  id: serial("id").primaryKey(),
+  lessonId: integer("lesson_id")
+    .notNull()
+    .references(() => videoLessons.id, { onDelete: "cascade" }),
+  authorId: integer("author_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  authorName: text("author_name").notNull().default(""),
+  text: text("text").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("video_comments_lesson_idx").on(t.lessonId)]);

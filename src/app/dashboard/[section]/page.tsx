@@ -17,6 +17,12 @@ const SECTION_BANNERS: Record<string, { href: string; icon: string; title: strin
     title: "مولّد التحضير متعدد الصفوف",
     text: "درس واحد وصفوف مختلفة في الحصة نفسها: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.",
   },
+  exchange: {
+    href: "/dashboard/videos",
+    icon: "🎬",
+    title: "فصلنا — دروس المنهج بالفيديو",
+    text: "قناة فيديوهات الدروس: اختاري الصف والمادة، شاهدي الدرس، وشاركي درسك مع المعلمات.",
+  },
   admin: {
     href: "/dashboard/admin/control",
     icon: "🗝️",
