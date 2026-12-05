@@ -185,11 +185,9 @@
   let currentSection = SECTIONS[0].id;
   let currentStation = "all";
 
-  /* رابط إضافة تجربة: رسالة جاهزة لواتساب */
-  const WA_NUMBER = "201060463177";
-  addBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(
-    "تجربتي\nالاسم:\nالقسم:\nالمحطة (التمني/التجربة/البناء/التمكين):\nالنشاط:\nالفايدة:\nنصيحة لزميلتي:"
-  );
+  /* رابط إضافة تجربة: قناة المبادرة على واتساب */
+  const WA_CHANNEL = "https://whatsapp.com/channel/0029Vb8VxGfJuyAEAsjOmm0C";
+  addBtn.href = WA_CHANNEL;
 
   function renderNav() {
     nav.innerHTML = "";

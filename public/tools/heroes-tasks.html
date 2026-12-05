@@ -64,7 +64,7 @@
         <div class="inline-block bg-white card-3d px-6 py-3">
             <h1 class="text-3xl md:text-4xl font-bold text-orange-600">⚔️ مهام الأبطال ⚔️</h1>
             <p class="text-sm text-gray-600 mt-1">🏫 ملتقى معلمات التعليم المجتمعى — مدرسة ميت الكرد — الدقهلية</p>
-            <p class="text-sm text-purple-600 font-medium">✨ إعداد: الأستاذة عبير نصار ✨</p>
+            <p class="text-sm text-purple-600 font-medium">✨ إعداد: معلمات تنمية ٢٠٢٦ ✨</p>
         </div>
     </header>
 
@@ -206,9 +206,9 @@
                 <button id="send-custom" class="bg-whatsapp text-white w-full py-4 rounded-xl font-bold text-lg btn-press mb-6">💚 فتح واتساب والإرسال</button>
                 <h4 class="font-bold mb-3">⚡ رسائل جاهزة:</h4>
                 <div class="space-y-3">
-                    <button class="template-btn w-full text-right p-4 bg-yellow-50 rounded-xl border-2 border-yellow-200" data-text="📢 تذكير هام\nنرجو متابعة أبنائكم في حل الواجبات والمراجعة. شاكرين لكم تعاونكم المستمر 🌸\n— مدرسة ميت الكرد • عبير نصار">⏰ تذكير بالمتابعة</button>
-                    <button class="template-btn w-full text-right p-4 bg-green-50 rounded-xl border-2 border-green-200" data-text="🎉 تهنئة ومشاركة\nنبارك لكم تميز أبنائكم ونجاحهم! نرجو منكم تشجيعهم ومتابعتهم دائماً 🌟\n— مدرسة ميت الكرد • عبير نصار">🌟 تكريم وتفوق</button>
-                    <button class="template-btn w-full text-right p-4 bg-blue-50 rounded-xl border-2 border-blue-200" data-text="📢 إشعار\nنرجو الالتزام بمواعيد الحضور والانصراف، وإبلاغ المدرسة مسبقاً في حال الغياب. شكراً لكم 🤝\n— مدرسة ميت الكرد • عبير نصار">📋 متابعة وحضور</button>
+                    <button class="template-btn w-full text-right p-4 bg-yellow-50 rounded-xl border-2 border-yellow-200" data-text="📢 تذكير هام\nنرجو متابعة أبنائكم في حل الواجبات والمراجعة. شاكرين لكم تعاونكم المستمر 🌸\n— مدرسة ميت الكرد • معلمات تنمية ٢٠٢٦">⏰ تذكير بالمتابعة</button>
+                    <button class="template-btn w-full text-right p-4 bg-green-50 rounded-xl border-2 border-green-200" data-text="🎉 تهنئة ومشاركة\nنبارك لكم تميز أبنائكم ونجاحهم! نرجو منكم تشجيعهم ومتابعتهم دائماً 🌟\n— مدرسة ميت الكرد • معلمات تنمية ٢٠٢٦">🌟 تكريم وتفوق</button>
+                    <button class="template-btn w-full text-right p-4 bg-blue-50 rounded-xl border-2 border-blue-200" data-text="📢 إشعار\nنرجو الالتزام بمواعيد الحضور والانصراف، وإبلاغ المدرسة مسبقاً في حال الغياب. شكراً لكم 🤝\n— مدرسة ميت الكرد • معلمات تنمية ٢٠٢٦">📋 متابعة وحضور</button>
                 </div>
             </div>
         </section>
@@ -505,10 +505,10 @@
                 let m = `📌 *واجب دراسي جديد*\n📝 المهمة: ${title}\n🏫 الصف: ${gradeName}\n📅 التسليم قبل: ${date}\n\n${desc}`;
                 if(img) m += `\n📷 صورة المهمة:\n${img}`;
                 if(ans) m += `\n✅ الإجابة:\n${ans}`;
-                m += `\n\n— مدرسة ميت الكرد • عبير نصار 🌸`;
+                m += `\n\n— مدرسة ميت الكرد • معلمات تنمية ٢٠٢٦ 🌸`;
                 return m;
-            } else if(type === 'image') return `📷 صورة واجب: ${title}\n\n${img}\n\n— عبير نصار 🌸`;
-            else if(type === 'answer') return `✅ إجابة واجب: ${title}\n\n${ans}\n\n— عبير نصار 🌸`;
+            } else if(type === 'image') return `📷 صورة واجب: ${title}\n\n${img}\n\n— معلمات تنمية ٢٠٢٦ 🌸`;
+            else if(type === 'answer') return `✅ إجابة واجب: ${title}\n\n${ans}\n\n— معلمات تنمية ٢٠٢٦ 🌸`;
         }
 
         ['task-title','task-desc','task-date','task-image','task-answer'].forEach(id => {
@@ -568,9 +568,9 @@
                         <button class="bg-whatsapp text-white px-3 py-1 rounded-lg text-sm font-bold btn-press" 
                             onclick='openWA(makeMsg(${JSON.stringify(a)}, "all"))'>💚 إعادة الإرسال</button>
                         ${a.image ? `<button class="bg-blue-500 text-white px-3 py-1 rounded-lg text-sm font-bold btn-press" 
-                            onclick="openWA('📷 صورة واجب: ${a.title}\\n\\n${a.image}\\n\\n— عبير نصار 🌸')">📷 الصورة</button>` : ''}
+                            onclick="openWA('📷 صورة واجب: ${a.title}\\n\\n${a.image}\\n\\n— معلمات تنمية ٢٠٢٦ 🌸')">📷 الصورة</button>` : ''}
                         ${a.answer ? `<button class="bg-green-500 text-white px-3 py-1 rounded-lg text-sm font-bold btn-press" 
-                            onclick="openWA('✅ إجابة واجب: ${a.title}\\n\\n${a.answer}\\n\\n— عبير نصار 🌸')">✅ الإجابة</button>` : ''}
+                            onclick="openWA('✅ إجابة واجب: ${a.title}\\n\\n${a.answer}\\n\\n— معلمات تنمية ٢٠٢٦ 🌸')">✅ الإجابة</button>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -582,7 +582,7 @@
                 let m = `📌 *واجب دراسي جديد*\n📝 المهمة: ${a.title}\n🏫 الصف: ${gradeName}\n📅 التسليم قبل: ${a.date}\n\n${a.desc}`;
                 if(a.image) m += `\n📷 صورة المهمة:\n${a.image}`;
                 if(a.answer) m += `\n✅ الإجابة:\n${a.answer}`;
-                m += `\n\n— مدرسة ميت الكرد • عبير نصار 🌸`;
+                m += `\n\n— مدرسة ميت الكرد • معلمات تنمية ٢٠٢٦ 🌸`;
                 return m;
             }
             return '';
