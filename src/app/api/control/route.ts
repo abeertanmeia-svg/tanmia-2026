@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { controlExams, controlMarks, controlSettings, controlStudents } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { CONTROL_GRADES, CONTROL_SUBJECTS, CONTROL_TERMS, type ControlData } from "@/lib/control";
+import { ensureControlSchema } from "@/lib/control-schema";
 import { and, asc, eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
@@ -60,6 +61,7 @@ const gradeOf = (v: unknown) => {
 export async function GET() {
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "غير مصرح" }, { status: 401 });
+  await ensureControlSchema();
   return Response.json(await load(user.id));
 }
 
@@ -67,6 +69,7 @@ export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "غير مصرح" }, { status: 401 });
   if (tooFast(user.id)) return Response.json({ error: "تعديلات كثيرة في وقت قصير، انتظري لحظة." }, { status: 429 });
+  await ensureControlSchema();
 
   const body = (await req.json().catch(() => null)) as { action?: string; payload?: Record<string, unknown> } | null;
   const action = String(body?.action ?? "");
