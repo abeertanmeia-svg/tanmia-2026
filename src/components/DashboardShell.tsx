@@ -57,6 +57,7 @@ export function DashboardShell({
         <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="🧠" label="بنك البرومبتات" />
         <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="🌱" label="دليل من الحرف إلى الإبداع" />
         <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="🧰" label="أدوات الحصة" />
+        <NavLink href="/dashboard/admin/control" active={pathname.startsWith("/dashboard/admin/control")} onClick={() => setOpen(false)} icon="🗝️" label="كنترول الامتحانات" />
         <NavLink href="/dashboard/forms" active={pathname.startsWith("/dashboard/forms")} onClick={() => setOpen(false)} icon="📨" label="الاستمارات" />
         {user?.role === "admin" && (
           <NavLink href="/dashboard/manage" active={pathname.startsWith("/dashboard/manage")} onClick={() => setOpen(false)} icon="🛡️" label="لوحة الإدارة" badge={pending} />

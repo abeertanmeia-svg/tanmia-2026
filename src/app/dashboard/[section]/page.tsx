@@ -9,6 +9,22 @@ import { MualimatHub } from "@/components/MualimatHub";
 
 export const dynamic = "force-dynamic";
 
+/** أدوات جاهزة تظهر كبانر في رأس قسمها. */
+const SECTION_BANNERS: Record<string, { href: string; icon: string; title: string; text: string }> = {
+  preparation: {
+    href: "/dashboard/preparation/prep",
+    icon: "🧩",
+    title: "مولّد التحضير متعدد الصفوف",
+    text: "درس واحد وصفوف مختلفة في الحصة نفسها: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.",
+  },
+  admin: {
+    href: "/dashboard/admin/control",
+    icon: "🗝️",
+    title: "كنترول الامتحانات",
+    text: "نماذج الاختبارات، رصد الدرجات، وكشوف النتائج — خاصة بحسابك ولا تظهر لأحد غيرك.",
+  },
+};
+
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section: slug } = await params;
   const section = getSection(slug);
@@ -62,16 +78,16 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
 
   return (
     <div className="space-y-5">
-      {section.slug === "preparation" && (
+      {SECTION_BANNERS[section.slug] && (
         <Link
-          href="/dashboard/preparation/prep"
+          href={SECTION_BANNERS[section.slug].href}
           className="flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-l from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-xl transition hover:brightness-110"
         >
           <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl">🧩</span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl">{SECTION_BANNERS[section.slug].icon}</span>
             <div>
-              <p className="font-bold">مولّد التحضير متعدد الصفوف</p>
-              <p className="text-xs text-white/90">درس واحد وصفوف مختلفة في الحصة نفسها: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.</p>
+              <p className="font-bold">{SECTION_BANNERS[section.slug].title}</p>
+              <p className="text-xs text-white/90">{SECTION_BANNERS[section.slug].text}</p>
             </div>
           </div>
           <span className="hidden shrink-0 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700 sm:block">افتحيه ←</span>

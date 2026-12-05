@@ -195,3 +195,61 @@ export const authAttempts = pgTable("auth_attempts", {
   count: integer("count").notNull().default(0),
   windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * كنترول الامتحانات — بيانات خاصة بكل معلمة على حدة.
+ * كل صف هنا مربوط بـ user_id، وكل قراءة أو كتابة تفلتر عليه،
+ * ولا تُعرض هذه البيانات في أي صفحة عامة أو بحث.
+ */
+export const controlSettings = pgTable("control_settings", {
+  userId: integer("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  schoolName: text("school_name").notNull().default(""),
+  academicYear: text("academic_year").notNull().default(""),
+  term: text("term").notNull().default(""),
+  open: boolean("open").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const controlStudents = pgTable("control_students", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  grade: integer("grade").notNull().default(1),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("control_students_user_grade_idx").on(t.userId, t.grade)]);
+
+export const controlExams = pgTable("control_exams", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  subject: text("subject").notNull().default(""),
+  grade: integer("grade").notNull().default(1),
+  maxScore: integer("max_score").notNull().default(100),
+  examDate: text("exam_date").notNull().default(""),
+  term: text("term").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("control_exams_user_idx").on(t.userId)]);
+
+export const controlMarks = pgTable("control_marks", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  examId: integer("exam_id")
+    .notNull()
+    .references(() => controlExams.id, { onDelete: "cascade" }),
+  studentId: integer("student_id")
+    .notNull()
+    .references(() => controlStudents.id, { onDelete: "cascade" }),
+  score: integer("score").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("control_marks_exam_student_uq").on(t.examId, t.studentId),
+  index("control_marks_user_idx").on(t.userId),
+]);
