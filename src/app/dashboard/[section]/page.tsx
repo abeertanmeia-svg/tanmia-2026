@@ -10,7 +10,7 @@ import { MualimatHub } from "@/components/MualimatHub";
 export const dynamic = "force-dynamic";
 
 /** أدوات جاهزة تظهر كبانر في رأس قسمها. */
-const SECTION_BANNERS: Record<string, { href: string; icon: string; title: string; text: string }[]> = {
+const SECTION_BANNERS: Record<string, { href: string; icon: string; title: string; text: string; external?: boolean }[]> = {
   preparation: [{
     href: "/dashboard/preparation/prep",
     icon: "🧩",
@@ -27,6 +27,12 @@ const SECTION_BANNERS: Record<string, { href: string; icon: string; title: strin
     icon: "📚",
     title: "أقرأ وأكتب — مكتبة الحروف وأوراق العمل",
     text: "٢٨ حرفًا بأشكالها وأمثلتها، الحركات والمدود، مكتبة كلمات وجمل، وأوراق عمل تتطبع A4 بخط كبير.",
+  }, {
+    href: "/iqra-app.html",
+    icon: "🎒",
+    title: "أقرأ وأكتب — نسخة الطالب",
+    text: "تطبيق الطالب: ٢٨ حرفًا، خطوات التعلم (اسمع، تتبع، اكتب)، سؤال تدريب، مسار الحروف، والتقدم الأسبوعي.",
+    external: true,
   }],
   exchange: [{
     href: "/dashboard/videos",
@@ -95,22 +101,31 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
 
   return (
     <div className="space-y-5">
-      {(SECTION_BANNERS[section.slug] ?? []).map((b) => (
-        <Link
-          key={b.href}
-          href={b.href}
-          className="flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-l from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-xl transition hover:brightness-110"
-        >
-          <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl">{b.icon}</span>
-            <div>
-              <p className="font-bold">{b.title}</p>
-              <p className="text-xs text-white/90">{b.text}</p>
+      {(SECTION_BANNERS[section.slug] ?? []).map((b) => {
+        const inner = (
+          <>
+            <div className="flex items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl">{b.icon}</span>
+              <div>
+                <p className="font-bold">{b.title}</p>
+                <p className="text-xs text-white/90">{b.text}</p>
+              </div>
             </div>
-          </div>
-          <span className="hidden shrink-0 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700 sm:block">افتحيه ←</span>
-        </Link>
-      ))}
+            <span className="shrink-0 rounded-xl bg-white px-4 py-2 text-sm font-bold text-indigo-700">{b.external ? "افتح ↗" : "افتحيه ←"}</span>
+          </>
+        );
+        const cls =
+          "flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-l from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-xl transition hover:brightness-110";
+        return b.external ? (
+          <a key={b.href} href={b.href} target="_blank" rel="noopener noreferrer" className={cls}>
+            {inner}
+          </a>
+        ) : (
+          <Link key={b.href} href={b.href} className={cls}>
+            {inner}
+          </Link>
+        );
+      })}
       {board}
     </div>
   );

@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { appEvents, appRegistry } from "@/db/schema";
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { EMPTY_CHECKS } from "./apps-meta";
 
 export * from "./apps-meta";
@@ -40,7 +40,10 @@ export async function ensureAppsSeeded() {
   if (seeded) return;
   seeded = true;
   const [{ value }] = await db.select({ value: count() }).from(appRegistry);
-  if (value > 0) return;
+  if (value > 0) {
+    await ensureIqraRow();
+    return;
+  }
   const rows = await db
     .insert(appRegistry)
     .values(
@@ -60,4 +63,30 @@ export async function ensureAppsSeeded() {
     )
     .returning({ id: appRegistry.id });
   await db.insert(appEvents).values(rows.map((r) => ({ appId: r.id, kind: "create", summary: "إنشاء الصف — سجل متابعة التطبيقات (نسخة 0)" })));
+}
+
+/** يضيف بند «أقرأ وأكتب — نسخة الطالب» مرة واحدة فقط (بدون تكرار ولا استبدال). */
+const IQRA_URL = "/iqra-app.html";
+async function ensureIqraRow() {
+  const found = await db.select({ id: appRegistry.id }).from(appRegistry).where(eq(appRegistry.url, IQRA_URL)).limit(1);
+  if (found.length) return;
+  const all = await db.select({ s: appRegistry.sortOrder }).from(appRegistry);
+  const max = all.reduce((m, r) => Math.max(m, r.s), 0);
+  const [row] = await db
+    .insert(appRegistry)
+    .values({
+      groupKey: "systems",
+      name: "أقرأ وأكتب — نسخة الطالب",
+      ref: "iqra-app.html",
+      url: IQRA_URL,
+      purpose: "تطبيق الطالب للقراءة والكتابة: ٢٨ حرفًا وخطوات التعلم وسؤال التدريب والتقدم الأسبوعي",
+      status: "not_opened" as "not_opened",
+      checks: EMPTY_CHECKS,
+      tested: "",
+      nextStep: "اختبار الفتح والتنقل على الموبايل",
+      isPublic: true,
+      sortOrder: max + 1,
+    })
+    .returning({ id: appRegistry.id });
+  await db.insert(appEvents).values({ appId: row.id, kind: "create", summary: "إضافة بند أقرأ وأكتب — نسخة الطالب" });
 }

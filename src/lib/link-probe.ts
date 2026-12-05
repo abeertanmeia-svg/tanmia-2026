@@ -10,6 +10,7 @@ const TTL = 10 * 60 * 1000; // ١٠ دقايق
 const GATE = /cookie check|just a moment|attention required|access denied|verify you are human|cf-browser-verification|enable javascript and cookies/i;
 
 async function probeOne(url: string): Promise<boolean> {
+  if (url.startsWith("/")) return true; // ملف داخل المنصة نفسها
   const cached = CACHE.get(url);
   if (cached && Date.now() - cached.at < TTL) return cached.ok;
   let ok = false;
