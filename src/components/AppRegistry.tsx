@@ -12,7 +12,7 @@ const badge = (k: string) => APP_STATUSES.find((s) => s.key === k)?.badge ?? "bg
 const doneCount = (c: AppChecks) => CHECK_LABELS.filter((x) => c[x.key]).length;
 const fmt = (iso: string) => new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 
-export function AppRegistry({ initial }: { initial: Row[] }) {
+export function AppRegistry({ initial, linkOk = {} }: { initial: Row[]; linkOk?: Record<string, boolean> }) {
   const toast = useToast();
   const [rows, setRows] = useState<Row[]>(initial);
   const [group, setGroup] = useState("");
@@ -146,7 +146,13 @@ export function AppRegistry({ initial }: { initial: Row[] }) {
               .filter((r) => r.groupKey === g.key)
               .map((r) => (
                 <li key={r.id}>
-                  <button onClick={() => setOpenId(openId === r.id ? null : r.id)} className="flex w-full flex-wrap items-center gap-3 px-5 py-3 text-right hover:bg-slate-50">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setOpenId(openId === r.id ? null : r.id)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenId(openId === r.id ? null : r.id); } }}
+                    className="flex w-full cursor-pointer flex-wrap items-center gap-3 px-5 py-3 text-right hover:bg-slate-50"
+                  >
                     <span className="no-print flex flex-col" onClick={(e) => e.stopPropagation()}>
                       <span role="button" onClick={() => move(r.id, "up")} className="cursor-pointer px-1 text-[10px] leading-none text-slate-400 hover:text-emerald-700" title="أعلى">▲</span>
                       <span role="button" onClick={() => move(r.id, "down")} className="cursor-pointer px-1 text-[10px] leading-none text-slate-400 hover:text-emerald-700" title="أسفل">▼</span>
@@ -161,8 +167,28 @@ export function AppRegistry({ initial }: { initial: Row[] }) {
                     <span className="text-[11px] text-slate-400" title="الفحوص المكتملة">✔ {doneCount(r.checks)}/6</span>
                     <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${badge(r.status)}`}>{statusLabel(r.status)}</span>
                     <span className="hidden max-w-[240px] truncate text-xs text-slate-500 md:block">← {r.nextStep}</span>
-                  </button>
-                  {openId === r.id && <RowEditor row={r} patch={patch} />}
+                    {r.url && linkOk[r.url] ? (
+                      <a
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                      >
+                        فتح ↗
+                      </a>
+                    ) : r.url ? (
+                      <span
+                        title="الرابط مفتوحش أو راجع صفحة خطأ/حجب — محتاج تحديث من صاحب التطبيق"
+                        className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800"
+                      >
+                        اللينك محتاج تحديث
+                      </span>
+                    ) : (
+                      <span className="rounded-lg border border-emerald-700/40 px-3 py-1.5 text-xs font-bold text-emerald-700/60">قريبًا</span>
+                    )}
+                  </div>
+                  {openId === r.id && <RowEditor row={r} patch={patch} linkOk={linkOk} />}
                 </li>
               ))}
           </ul>
@@ -194,7 +220,7 @@ export function AppRegistry({ initial }: { initial: Row[] }) {
   );
 }
 
-function RowEditor({ row, patch }: { row: Row; patch: (id: number, body: Record<string, unknown>, ok?: string) => Promise<boolean> }) {
+function RowEditor({ row, patch, linkOk }: { row: Row; patch: (id: number, body: Record<string, unknown>, ok?: string) => Promise<boolean>; linkOk: Record<string, boolean> }) {
   const [f, setF] = useState({ name: row.name, ref: row.ref, url: row.url ?? "", purpose: row.purpose, tested: row.tested, nextStep: row.nextStep, userReport: row.userReport, groupKey: row.groupKey });
   const [note, setNote] = useState("");
   const [events, setEvents] = useState<Ev[] | null>(null);
@@ -274,7 +300,11 @@ function RowEditor({ row, patch }: { row: Row; patch: (id: number, body: Record<
         <button onClick={() => patch(row.id, f, "تم الحفظ وتوثيق التعديل")} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700">💾 حفظ التعديلات</button>
         {row.url && (
           <>
-            <a href={row.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700">↗ فتح الرابط</a>
+            {linkOk[row.url] ? (
+              <a href={row.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700">↗ فتح الرابط</a>
+            ) : (
+              <span className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">⚠️ اللينك محتاج تحديث</span>
+            )}
             <button onClick={reach} disabled={checking} className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-50">
               {checking ? "⏳ جارٍ الفحص..." : "🔎 فحص الوصول الآلي"}
             </button>

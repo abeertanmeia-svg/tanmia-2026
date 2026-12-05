@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { appEvents, appRegistry } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureAppsSeeded } from "@/lib/apps";
+import { probeLinks } from "@/lib/link-probe";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { AppRegistry } from "@/components/AppRegistry";
 import { PublicApps } from "@/components/PublicApps";
@@ -16,8 +17,10 @@ export default async function AppsPage() {
       .select({ row: appRegistry, events: sql<number>`(select count(*)::int from ${appEvents} where ${appEvents.appId} = ${appRegistry.id})` })
       .from(appRegistry)
       .orderBy(asc(appRegistry.sortOrder), asc(appRegistry.id));
+    const linkOk = await probeLinks(rows.map(({ row }) => row.url).filter((u): u is string => Boolean(u)));
     return (
       <AppRegistry
+        linkOk={linkOk}
         initial={rows.map(({ row, events }) => ({ ...row, events, createdAt: row.createdAt.toISOString(), updatedAt: row.updatedAt.toISOString() }))}
       />
     );
