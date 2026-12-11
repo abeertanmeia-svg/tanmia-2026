@@ -195,3 +195,97 @@ export const authAttempts = pgTable("auth_attempts", {
   count: integer("count").notNull().default(0),
   windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * كنترول الامتحانات — بيانات خاصة بكل معلمة على حدة.
+ * كل صف هنا مربوط بـ user_id، وكل قراءة أو كتابة تفلتر عليه،
+ * ولا تُعرض هذه البيانات في أي صفحة عامة أو بحث.
+ */
+export const controlSettings = pgTable("control_settings", {
+  userId: integer("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  schoolName: text("school_name").notNull().default(""),
+  academicYear: text("academic_year").notNull().default(""),
+  term: text("term").notNull().default(""),
+  open: boolean("open").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const controlStudents = pgTable("control_students", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  grade: integer("grade").notNull().default(1),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("control_students_user_grade_idx").on(t.userId, t.grade)]);
+
+export const controlExams = pgTable("control_exams", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  subject: text("subject").notNull().default(""),
+  grade: integer("grade").notNull().default(1),
+  maxScore: integer("max_score").notNull().default(100),
+  examDate: text("exam_date").notNull().default(""),
+  term: text("term").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("control_exams_user_idx").on(t.userId)]);
+
+export const controlMarks = pgTable("control_marks", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  examId: integer("exam_id")
+    .notNull()
+    .references(() => controlExams.id, { onDelete: "cascade" }),
+  studentId: integer("student_id")
+    .notNull()
+    .references(() => controlStudents.id, { onDelete: "cascade" }),
+  score: integer("score").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("control_marks_exam_student_uq").on(t.examId, t.studentId),
+  index("control_marks_user_idx").on(t.userId),
+]);
+
+/* ---------------------------------- فصلنا ---------------------------------- */
+/** دروس المنهج بالفيديو — تُضاف من المعلمات وتظهر بعد موافقة المسؤولة. */
+export const videoLessons = pgTable("video_lessons", {
+  id: serial("id").primaryKey(),
+  authorId: integer("author_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  authorName: text("author_name").notNull().default(""),
+  title: text("title").notNull(),
+  grade: integer("grade").notNull().default(1),
+  subject: text("subject").notNull().default(""),
+  videoUrl: text("video_url").notNull(),
+  platform: text("platform").notNull().default(""),
+  description: text("description").notNull().default(""),
+  status: text("status").notNull().default("pending"),
+  views: integer("views").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+}, (t) => [
+  index("video_lessons_status_idx").on(t.status),
+  index("video_lessons_grade_subject_idx").on(t.grade, t.subject),
+]);
+
+export const videoComments = pgTable("video_comments", {
+  id: serial("id").primaryKey(),
+  lessonId: integer("lesson_id")
+    .notNull()
+    .references(() => videoLessons.id, { onDelete: "cascade" }),
+  authorId: integer("author_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  authorName: text("author_name").notNull().default(""),
+  text: text("text").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("video_comments_lesson_idx").on(t.lessonId)]);
