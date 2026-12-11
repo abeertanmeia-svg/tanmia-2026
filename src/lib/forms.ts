@@ -7,6 +7,7 @@ export type FormField = {
   required?: boolean;
   placeholder?: string;
   options?: string[];
+  rows?: number;
 };
 
 export type FormDef = {
@@ -16,6 +17,7 @@ export type FormDef = {
   audience: string;
   icon: string;
   intro: string;
+  note?: string;
   sections: { title: string; fields: FormField[] }[];
 };
 
@@ -147,19 +149,32 @@ export const FORMS: FormDef[] = [
   },
   {
     type: "feedback",
-    title: "رأيك في المنصة",
-    short: "ملاحظات المنصة",
-    audience: "اقتراحات أو شكاوى أو مشكلة تقنية أو طلب مساعدة",
+    title: "رأيك يهمنا",
+    short: "رأيك يهمنا",
+    audience: "اكتبي رأيك أو اقتراحك — بدون تسجيل وبدون اسم أو بريد أو رقم",
     icon: "💬",
-    intro: "ساعدينا على تحسين المنصة — كل ملاحظة تصل لفريق المبادرة.",
+    intro:
+      "هذه مساحة المعلمات لكتابة الرأي والاقتراح في منصة تنمية ٢٠٢٦. اكتبي ما تريدين قوله بصراحة، ولا نطلب منكِ أي بيانات شخصية.",
+    note: "من فضلك لا تكتبي اسمك أو رقمك أو أي بيانات عن التلاميذ — الملاحظة تُقرأ كما هي.",
     sections: [
       {
-        title: "ملاحظتك",
+        title: "اكتبي ملاحظتك",
         fields: [
-          { key: "kind", label: "نوع الملاحظة", type: "select", required: true, options: ["رأي عام", "اقتراح أو فكرة جديدة", "مشكلة أو شكوى", "طلب مساعدة أو استفسار", "غير ذلك"] },
-          { key: "message", label: "التفاصيل", type: "textarea", required: true },
-          { key: "name", label: "الاسم (اختياري)", type: "text" },
-          { key: "contact", label: "وسيلة التواصل (اختياري)", type: "text", placeholder: "بريد أو رقم هاتف" },
+          {
+            key: "kind",
+            label: "نوع الملاحظة",
+            type: "select",
+            required: true,
+            options: ["رأي في المنصة", "اقتراح أو فكرة جديدة", "شيء لم يعمل معي", "أحتاج مساعدة أو توضيح", "أخرى"],
+          },
+          {
+            key: "message",
+            label: "رأيك أو اقتراحك",
+            type: "textarea",
+            required: true,
+            rows: 6,
+            placeholder: "مثال: عايزة أوراق عمل للصف الثاني في الحساب، أو قسم للأنشطة الصيفية...",
+          },
         ],
       },
     ],
