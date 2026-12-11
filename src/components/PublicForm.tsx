@@ -79,7 +79,7 @@ export function PublicForm({ form }: { form: FormDef }) {
                 <div key={f.key}>
                   {label}
                   {f.type === "textarea" ? (
-                    <textarea {...common} rows={3} placeholder={f.placeholder} className={`${input} resize-y`} />
+                    <textarea {...common} rows={f.rows ?? 3} placeholder={f.placeholder} className={`${input} resize-y`} />
                   ) : f.type === "select" ? (
                     <select {...common} className={input}>
                       <option value="">اختاري...</option>
@@ -102,7 +102,7 @@ export function PublicForm({ form }: { form: FormDef }) {
         {loading && <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
         إرسال
       </button>
-      <p className="text-center text-[11px] text-slate-400">لا تُدرجي أسماء الأطفال الكاملة أو بياناتهم الحساسة إلا عند الضرورة.</p>
+      <p className="text-center text-[11px] text-slate-400">{form.note ?? "لا تُدرجي أسماء الأطفال الكاملة أو بياناتهم الحساسة إلا عند الضرورة."}</p>
     </form>
   );
 }
