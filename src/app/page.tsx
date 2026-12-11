@@ -104,6 +104,22 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-10">
+        <Link
+          href="/dashboard/forms/feedback"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-indigo-200 bg-indigo-50 p-6 transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div className="flex items-center gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-3xl">💬</span>
+            <div>
+              <h3 className="text-lg font-bold text-slate-900">رأيك يهمنا</h3>
+              <p className="mt-1 text-sm text-slate-600">اكتبي رأيك أو اقتراحك في المنصة — بدون تسجيل، وبدون اسم أو بريد أو رقم.</p>
+            </div>
+          </div>
+          <span className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">اكتبي رأيك ←</span>
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-10">
         <h2 className="mb-4 text-xl font-bold text-slate-900">أدوات جاهزة للمعلمات</h2>
         <div className="grid gap-3 md:grid-cols-2">
           <a href="https://screenshot-to-interface-865.lovable.app/" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 hover:bg-emerald-100 md:col-span-2">
