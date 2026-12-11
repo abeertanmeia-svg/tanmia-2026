@@ -50,12 +50,27 @@ export function DashboardShell({
       <div className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
         <NavLink href="/dashboard" active={pathname === "/dashboard"} onClick={() => setOpen(false)} icon="🏠" label="الرئيسية" />
         <NavLink href="/dashboard/assistant" active={pathname.startsWith("/dashboard/assistant")} onClick={() => setOpen(false)} icon="✨" label="مساعد المعلمة الذكي" highlight />
+        <NavLink href="/dashboard/preparation/prep" active={pathname.startsWith("/dashboard/preparation/prep")} onClick={() => setOpen(false)} icon="🧩" label="مولّد التحضير متعدد الصفوف" />
+        <NavLink href="/dashboard/videos" active={pathname.startsWith("/dashboard/videos")} onClick={() => setOpen(false)} icon="🎬" label="فصلنا — دروس بالفيديو" />
+        <NavLink href="/dashboard/kalimati" active={pathname.startsWith("/dashboard/kalimati")} onClick={() => setOpen(false)} icon="🔤" label="كلماتي — تدريبات عربية" />
+        <a
+          href="/iqra-app.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >
+          <span className="text-base">🎒</span>
+          <span className="flex-1">أقرأ وأكتب — نسخة الطالب</span>
+          <span className="text-[11px] text-slate-400">↗</span>
+        </a>
         <NavLink href="/dashboard/saved" active={pathname.startsWith("/dashboard/saved")} onClick={() => setOpen(false)} icon="⭐" label="محفوظاتي" />
         <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="👤" label="حسابي ومشاركاتي" />
         <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "🗂️" : "🧩"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />
         <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="🧠" label="بنك البرومبتات" />
         <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="🌱" label="دليل من الحرف إلى الإبداع" />
         <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="🧰" label="أدوات الحصة" />
+        <NavLink href="/dashboard/admin/control" active={pathname.startsWith("/dashboard/admin/control")} onClick={() => setOpen(false)} icon="🗝️" label="كنترول الامتحانات" />
         <NavLink href="/dashboard/forms" active={pathname.startsWith("/dashboard/forms")} onClick={() => setOpen(false)} icon="📨" label="الاستمارات" />
         {user?.role === "admin" && (
           <NavLink href="/dashboard/manage" active={pathname.startsWith("/dashboard/manage")} onClick={() => setOpen(false)} icon="🛡️" label="لوحة الإدارة" badge={pending} />
