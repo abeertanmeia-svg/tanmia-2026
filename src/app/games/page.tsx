@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "ألعاب فصلنا على Mable — ألعاب تعليمية جاهزة",
@@ -64,7 +65,7 @@ export default function GamesPage() {
     <main className="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-600 text-lg text-white shadow-lg shadow-indigo-200">✨</span>
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200"><Icon name="sparkles" className="h-5 w-5" /></span>
           <span>
             <span className="font-display block text-base leading-tight text-slate-900">معلمات مبدعات</span>
             <span className="block text-xs text-slate-500">مبادرة بالذكاء الاصطناعي · التعليم المجتمعي</span>
@@ -77,7 +78,7 @@ export default function GamesPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-6">
         <div className="animate-fade-up rounded-3xl bg-gradient-to-l from-indigo-600 via-violet-600 to-fuchsia-500 p-6 text-white shadow-xl">
-          <p className="text-xs text-white/80">🎮 ألعاب من إعداد معلمات تنمية ٢٠٢٦</p>
+          <p className="flex items-center gap-2 text-xs text-white/80"><Icon name="gamepad" className="h-4 w-4" /> ألعاب من إعداد معلمات تنمية ٢٠٢٦</p>
           <h1 className="mt-1 text-2xl font-extrabold leading-snug sm:text-3xl">ألعاب فصلنا على Mable</h1>
           <p className="mt-2 text-sm leading-relaxed text-white/90">
             خمس ألعاب تعليمية تفتح في المتصفح من غير تحميل ومن غير تسجيل — من الموبايل أو الكمبيوتر.
@@ -89,6 +90,19 @@ export default function GamesPage() {
             <span className="rounded-full bg-white/15 px-3 py-1">تفتح من الموبايل</span>
             <span className="rounded-full bg-white/15 px-3 py-1">مجانية</span>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-6">
+        <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5">
+          <p className="text-xs font-bold text-amber-700">تطبيق داخل قسم الألعاب</p>
+          <h2 className="mt-1 flex items-center gap-2 text-xl font-extrabold text-slate-900"><Icon name="sprout" className="h-5 w-5 text-emerald-600" /> حديقة الأعداد السحرية من ٤ إلى ١٠</h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-700">
+            لعبة أعداد للصف الأول — أصدقاء العدد ٤ إلى ١٠، بصور ورسومات جاهزة، تفتح من الموبايل بدون تحميل وبدون تسجيل.
+          </p>
+          <a href="/games/garden-numbers.html" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-amber-700">
+            العبي حديقة الأعداد ←
+          </a>
         </div>
       </section>
 
@@ -106,7 +120,7 @@ export default function GamesPage() {
             <article key={game.url} className="flex flex-col rounded-3xl border border-indigo-100 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-lg">
               <div className="flex items-start gap-3">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-indigo-100 to-violet-100 text-2xl">
-                  {game.icon}
+                  <Icon name={game.icon} className="h-6 w-6 text-indigo-600" />
                 </span>
                 <div className="min-w-0">
                   <h2 className="text-lg font-extrabold leading-snug text-slate-900">{game.title}</h2>
@@ -144,7 +158,7 @@ export default function GamesPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
-          <h2 className="text-lg font-bold text-slate-900">📌 ملاحظات للمعلمة</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Icon name="star" className="h-5 w-5 text-indigo-600" /> ملاحظات للمعلمة</h2>
           <ul className="mt-2 space-y-1 text-sm leading-relaxed text-slate-700">
             <li>• الألعاب على منصة Mable، يعني بتفتح على رابط خارجي في تاب جديد — مفيش تحميل ولا حساب.</li>
             <li>• الأفضل تجربي اللعبة على جهازك قبل الحصة، وتتأكدي إن الصوت شغّال لو هتستخدميها مع البنات.</li>

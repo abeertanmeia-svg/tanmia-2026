@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "بوسترات سلسلة الصف — إدارة الحصة وفوضى الحصة",
@@ -35,26 +36,26 @@ const GROUPS: PosterGroup[] = [
     items: [
       {
         file: "01-class-layout-3-shapes.jpg",
-        title: "ترتيب الفصل في 3 أشكال",
-        alt: "بوستر ترتيب الفصل في 3 أشكال: شكل U للنقاش، شكل مجموعات للمشاريع، شكل صفوف سريع للشرح",
+        title: "ترتيب الفصل في ٣ أشكال",
+        alt: "بوستر ترتيب الفصل في ٣ أشكال: شكل U للنقاش، شكل مجموعات للمشاريع، شكل صفوف سريع للشرح",
         points: ["شكل U للنقاش وتبادل الآراء", "شكل مجموعات للمشاريع الجماعية", "شكل صفوف للشرح السريع بوضوح"],
       },
       {
         file: "02-transition-routine.jpg",
         title: "روتين الانتقال من غير دوشة",
-        alt: "بوستر روتين الانتقال من غير دوشة: إشارة ثابتة للانتقال، أغنية قصيرة 10 ثوانٍ، امدحي أول مجموعة جاهزة",
-        points: ["إشارة ثابتة للانتقال", "أغنية قصيرة 10 ثوانٍ", "امدحي أول مجموعة جاهزة"],
+        alt: "بوستر روتين الانتقال من غير دوشة: إشارة ثابتة للانتقال، أغنية قصيرة ١٠ ثوانٍ، امدحي أول مجموعة جاهزة",
+        points: ["إشارة ثابتة للانتقال", "أغنية قصيرة ١٠ ثوانٍ", "امدحي أول مجموعة جاهزة"],
       },
       {
         file: "03-collect-notebooks-5min.jpg",
-        title: "لمّي الكراسات في 5 دقايق",
-        alt: "بوستر لمّي الكراسات في 5 دقايق: كل مجموعة تلم كراساتها، مسؤولة من كل صف، عدّي واقفة مش قاعدة",
+        title: "لمّي الكراسات في ٥ دقايق",
+        alt: "بوستر لمّي الكراسات في ٥ دقايق: كل مجموعة تلم كراساتها، مسؤولة من كل صف، عدّي واقفة مش قاعدة",
         points: ["كل مجموعة تلمّ كراساتها", "مسؤولة من كل صف", "عدّي واقفة مش قاعدة"],
       },
       {
         file: "04-one-board-3-levels.jpg",
-        title: "سبورة واحدة لـ3 مستويات",
-        alt: "بوستر سبورة واحدة لـ3 مستويات: جزء للمستوى الأعلى، وجزء للمتوسط، وجزء للمستوى الأقل",
+        title: "سبورة واحدة لـ٣ مستويات",
+        alt: "سبورة واحدة لـ٣ مستويات: جزء للمستوى الأعلى، وجزء للمتوسط، وجزء للمستوى الأقل",
         points: ["جزء للمستوى الأعلى: نصوص وتعبير كتابي", "جزء للمتوسط: جمل قصيرة وقواعد بسيطة", "جزء للأقل: كلمات وحروف وتدريب على القراءة"],
       },
     ],
@@ -81,6 +82,40 @@ const GROUPS: PosterGroup[] = [
       },
     ],
   },
+  {
+    key: "initiative",
+    name: "المبادرة",
+    icon: "🌟",
+    blurb: "بوسترات التعريف بالمبادرة وتحدي الأسبوع وطرق تفاعلية للتعليم المجتمعي متعدد المستويات.",
+    accent: "indigo",
+    countLabel: "٤ بوسترات",
+    items: [
+      {
+        file: "07-initiative-zero-cost.jpg",
+        title: "مبادرة معلمات مبدعات بالذكاء الاصطناعي — تحدي الأسبوع",
+        alt: "بوستر مبادرة معلمات مبدعات بالذكاء الاصطناعي: تحدي الأسبوع إبداع بلا ميزانية، حصة تفاعلية بدون أوراق مطبوعة وبأقل تكلفة",
+        points: ["إبداع بلا ميزانية (Zero-Cost Challenge)", "حصة تفاعلية بدون أوراق مطبوعة", "أفكار بموارد بسيطة وتعلم عملي"],
+      },
+      {
+        file: "08-initiative-zero-cost-portrait.jpg",
+        title: "تحدي الأسبوع — إبداع بلا ميزانية (نسخة رأسية)",
+        alt: "بوستر رأسي لتحدي الأسبوع: اختاري طريقة واحدة، طبقيها في فصلك هذا الأسبوع، شاركينا صورة أو رسالة صوتية",
+        points: ["اختاري طريقة واحدة فقط", "طبقيها في فصلك هذا الأسبوع", "لوحة شرف المعلمات المبدعات + تكريم خاص"],
+      },
+      {
+        file: "09-interactive-methods.jpg",
+        title: "طرق تفاعلية للتعليم المجتمعي متعدد المستويات",
+        alt: "بوستر طرق تفاعلية للتعليم المجتمعي: ورقة المجموعة الواحدة، دفتر تفاعلي بالطي والقص، بدائل ملموسة ومجانية",
+        points: ["ورقة المجموعة الواحدة (تعلم تعاوني)", "دفتر تفاعلي بالطي والقص", "بدائل ملموسة ومجانية"],
+      },
+      {
+        file: "10-interactive-methods-portrait.jpg",
+        title: "طرق تفاعلية للتعليم المجتمعي — نسخة رأسية",
+        alt: "نسخة رأسية من بوستر طرق تفاعلية للتعليم المجتمعي متعدد المستويات بنفس الطرق الثلاث",
+        points: ["نفس الطرق الثلاث في مقاس رأسية", "مناسبة للمشاركة على الموبايل", "بدائل منخفضة التكلفة"],
+      },
+    ],
+  },
 ];
 
 const ACCENT: Record<string, { head: string; chip: string; ring: string; button: string }> = {
@@ -89,6 +124,12 @@ const ACCENT: Record<string, { head: string; chip: string; ring: string; button:
     chip: "bg-emerald-50 text-emerald-700 border-emerald-200",
     ring: "border-emerald-100 hover:border-emerald-300",
     button: "bg-emerald-600 hover:bg-emerald-700",
+  },
+  indigo: {
+    head: "from-indigo-600 to-violet-600",
+    chip: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    ring: "border-indigo-100 hover:border-indigo-300",
+    button: "bg-indigo-600 hover:bg-indigo-700",
   },
   rose: {
     head: "from-rose-500 to-amber-500",
@@ -103,7 +144,7 @@ export default function PostersPage() {
     <main className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-600 text-lg text-white shadow-lg shadow-teal-200">✨</span>
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-200"><Icon name="sparkles" className="h-5 w-5" /></span>
           <span>
             <span className="font-display block text-base leading-tight text-slate-900">معلمات مبدعات</span>
             <span className="block text-xs text-slate-500">مبادرة بالذكاء الاصطناعي · التعليم المجتمعي</span>
@@ -116,14 +157,14 @@ export default function PostersPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-6">
         <div className="animate-fade-up rounded-3xl bg-gradient-to-l from-teal-600 via-emerald-600 to-amber-500 p-6 text-white shadow-xl">
-          <p className="text-xs text-white/80">🖼️ سلسلة الصف · بوسترات جاهزة للطباعة</p>
+          <p className="flex items-center gap-2 text-xs text-white/80"><Icon name="image" className="h-4 w-4" /> سلسلة الصف · بوسترات جاهزة للطباعة</p>
           <h1 className="mt-1 text-2xl font-extrabold leading-snug sm:text-3xl">بوسترات سلسلة الصف</h1>
           <p className="mt-2 text-sm leading-relaxed text-white/90">
-            ستة بوسترات من إعداد معلمات تنمية ٢٠٢٦، مجموعة في مكان واحد: أربعة لإدارة الحصة واثنان لفوضى الحصة.
+            ستة بوسترات من إعداد معلمات تنمية ٢٠٢٦، كلها في مكان واحد: أربعة لإدارة الحصة واثنان لفوضى الحصة.
             افتحي البوستر بالحجم الكامل من المتصفح واطبعيه، أو نزّليه على الموبايل وشاركيه مع زميلاتك.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-white/15 px-3 py-1">6 بوسترات</span>
+            <span className="rounded-full bg-white/15 px-3 py-1">٦ بوسترات</span>
             <span className="rounded-full bg-white/15 px-3 py-1">مجموعتان</span>
             <span className="rounded-full bg-white/15 px-3 py-1">طباعة A4</span>
             <span className="rounded-full bg-white/15 px-3 py-1">بدون أسماء أو بيانات</span>
@@ -137,7 +178,7 @@ export default function PostersPage() {
           <section key={group.key} className="mx-auto max-w-6xl px-5 pb-10">
             <div className={`mb-4 rounded-2xl border bg-white p-4 shadow-sm ${accent.chip}`}>
               <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
-                <span>{group.icon}</span>
+                <Icon name={group.icon} className="h-5 w-5 text-emerald-700" />
                 <span>{group.name}</span>
                 <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-slate-500">{group.countLabel}</span>
               </h2>
@@ -193,11 +234,11 @@ export default function PostersPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5">
-          <h2 className="text-lg font-bold text-slate-900">🖨️ إزاي تطبعي البوستر</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Icon name="pdf" className="h-5 w-5 text-amber-600" /> إزاي تطبعي البوستر</h2>
           <ol className="mt-2 space-y-1 text-sm leading-relaxed text-slate-700">
-            <li>1. افتحي البوستر «عرض بالحجم الكامل» أو نزّليه بـ«تحميل».</li>
-            <li>2. من المتصفح: طباعة ← مقاس A4 ← «ملاءمة الصفحة» أو Fit to page.</li>
-            <li>3. للطباعة الملوّنة اختاري خيار الألوان، ولو الورق أبيض وأسود البوستر يفضل مقروء.</li>
+            <li>١. افتحي البوستر «عرض بالحجم الكامل» أو نزّليه بـ«تحميل».</li>
+            <li>٢. من المتصفح: طباعة، مقاس A4، «ملاءمة الصفحة» أو Fit to page.</li>
+            <li>٣. للطباعة الملوّنة اختاري خيار الألوان، ولو الورق أبيض وأسود البوستر يفضل مقروء.</li>
           </ol>
           <p className="mt-3 text-xs text-slate-500">
             البوسترات من تصميم معلمات تنمية ٢٠٢٦ — تُستخدم مجانًا في الفصل ومع الزميلات، بدون تغيير في التصميم أو الشعار.

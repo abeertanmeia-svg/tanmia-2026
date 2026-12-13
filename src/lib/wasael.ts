@@ -1,0 +1,73 @@
+export type Wasla = { file: string; title: string; group: string };
+export type WaslaGroup = { key: string; name: string; icon: string; blurb: string; accent: string; countLabel: string };
+
+export const WASAEL_GROUPS: WaslaGroup[] = [
+  {
+    key: "darb", name: "جداول الضرب", icon: "puzzle",
+    blurb: "من ١ إلى ١٠: طقم قصص لكل جدول، ونسخة محلولة للتصحيح الذاتي، وعجلة فارغة تكتبيها بنفسك، وقوالب لفك الأرقام والجمع المتكرر.", accent: "indigo", countLabel: "٢٢ وسيلة",
+  },
+  {
+    key: "jam", name: "الجمع والطرح", icon: "plus",
+    blurb: "قوالب جمع وطرح رأسي بخانات ملوّنة للمئات والعشرات والآحاد، وقوالب ملوّنة للجمع، وورقة فحص وتأمّل الجمع للصف الأول.", accent: "emerald", countLabel: "١١ وسيلة",
+  },
+  {
+    key: "qisma", name: "القسمة", icon: "one",
+    blurb: "بطاقات «أقلب واقسم» لكل قسمة من ٢ إلى ١٠: تكتبي المقسوم عليه، والتلميذة تختار الناتج من الأرقام وتقلب البطاقة للتأكد.", accent: "rose", countLabel: "٨ وسائل",
+  },
+  {
+    key: "muqarana", name: "المقارنة والأرقام", icon: "star",
+    blurb: "بطاقات أكبر من وأصغر من ويساوي، وعلامات المقارنة جاهزة للقص، وبطاقات الأرقام من ١ إلى ١٠ للتوزيع.", accent: "amber", countLabel: "٣ وسائل",
+  },
+  {
+    key: "taqrib", name: "التقريب", icon: "clock",
+    blurb: "لعبة التقريب لأقرب عشرة: التلميذة تقرّب كل عدد وتكتب الناتج في الخانة.", accent: "teal", countLabel: "وسيلة واحدة",
+  },
+];
+
+export const WASAEL: Wasla[] = [
+  { file: "jadwal-5-qisas.jpg", title: "جدول ٥ — طقم القصص", group: "darb" },
+  { file: "jadwal-8-qisas.jpg", title: "جدول ٨ — طقم القصص", group: "darb" },
+  { file: "jadwal-darb-tikrar.jpg", title: "جدول الضرب بالجمع المتكرر", group: "darb" },
+  { file: "akbar-asghar-yusawi.jpg", title: "أكبر من وأصغر من ويساوي", group: "muqarana" },
+  { file: "btaqat-arqam-1-10.jpg", title: "بطاقات الأرقام من ١ إلى ١٠", group: "muqarana" },
+  { file: "jadwal-3-hal.jpg", title: "جدول ٣ — محلول", group: "darb" },
+  { file: "jam-rasi-1.jpg", title: "جمع رأسي", group: "jam" },
+  { file: "multiplicacion.jpg", title: "قالب ضرب ملوّن", group: "darb" },
+  { file: "aqlib-waqsim-9.jpg", title: "أقلب واقسم — القسمة على ٩", group: "qisma" },
+  { file: "aqlib-waqsim-3.jpg", title: "أقلب واقسم — القسمة على ٣", group: "qisma" },
+  { file: "tarh-rasi-1.jpg", title: "طرح رأسي", group: "jam" },
+  { file: "jadwal-9-hal.jpg", title: "جدول ٩ — محلول", group: "darb" },
+  { file: "jam-bicolor-1.jpg", title: "الجمع بقالب ملوّن", group: "jam" },
+  { file: "jadwal-7-hal.jpg", title: "جدول ٧ — محلول", group: "darb" },
+  { file: "taqrib-10-maqabir.jpg", title: "التقريب لأقرب ١٠ — لعبة المقابر", group: "taqrib" },
+  { file: "aqlib-waqsim-4.jpg", title: "أقلب واقسم — القسمة على ٤", group: "qisma" },
+  { file: "eijla-darb-fadia.jpg", title: "عجلة جدول الضرب — فارغة للقص", group: "darb" },
+  { file: "jadwal-2-qisas-1.jpg", title: "جدول ٣ — طقم القصص", group: "darb" },
+  { file: "tarh-rasi-2.jpg", title: "طرح رأسي مع خط الأعداد", group: "jam" },
+  { file: "jadwal-8-hal.jpg", title: "جدول ٨ — محلول", group: "darb" },
+  { file: "jadwal-9-qisas.jpg", title: "جدول ٩ — طقم القصص", group: "darb" },
+  { file: "fahs-jam-awwal.jpg", title: "ورقة فحص وتأمّل الجمع — الصف الأول", group: "jam" },
+  { file: "jadwal-4-hal.jpg", title: "جدول ٤ — محلول", group: "darb" },
+  { file: "tarh-rasi-3.jpg", title: "طرح رأسي بألوان", group: "jam" },
+  { file: "lawh-fak-arqam.jpg", title: "لوح فك الأرقام للضرب", group: "darb" },
+  { file: "alamat-muqarana-qas.jpg", title: "علامات المقارنة للقص", group: "muqarana" },
+  { file: "jam-rasi-2.jpg", title: "جمع رأسي بألوان", group: "jam" },
+  { file: "jadwal-6-qisas.jpg", title: "جدول ٦ — طقم القصص", group: "darb" },
+  { file: "jam-bicolor-2.jpg", title: "الجمع بقالب ملوّن — نسخة ثانية", group: "jam" },
+  { file: "jam-rasi-3.jpg", title: "جمع رأسي — قالب ثالث", group: "jam" },
+  { file: "jadwal-4-qisas.jpg", title: "جدول ٤ — طقم القصص", group: "darb" },
+  { file: "jam-rasi-4.jpg", title: "جمع رأسي مع خط الأعداد", group: "jam" },
+  { file: "jadwal-2-hal.jpg", title: "جدول ٢ — محلول", group: "darb" },
+  { file: "jadwal-6-hal.jpg", title: "جدول ٦ — محلول", group: "darb" },
+  { file: "aqlib-waqsim-5.jpg", title: "أقلب واقسم — القسمة على ٥", group: "qisma" },
+  { file: "jadwal-5-hal.jpg", title: "جدول ٥ — محلول", group: "darb" },
+  { file: "jadwal-2-qisas-2.jpg", title: "جدول ٢ — طقم القصص", group: "darb" },
+  { file: "jadwal-10-hal.jpg", title: "جدول ١٠ — محلول", group: "darb" },
+  { file: "jadwal-10-qisas.jpg", title: "جدول ١٠ — طقم القصص", group: "darb" },
+  { file: "aqlib-waqsim-6.jpg", title: "أقلب واقسم — القسمة على ٦", group: "qisma" },
+  { file: "aqlib-waqsim-10.jpg", title: "أقلب واقسم — القسمة على ١٠", group: "qisma" },
+  { file: "aqlib-waqsim-7.jpg", title: "أقلب واقسم — القسمة على ٧", group: "qisma" },
+  { file: "tarh-rasi-4.jpg", title: "طرح رأسي — قالب رابع", group: "jam" },
+  { file: "aqlib-waqsim-2.jpg", title: "أقلب واقسم — القسمة على ٢", group: "qisma" },
+  { file: "jadwal-7-qisas.jpg", title: "جدول ٧ — طقم القصص", group: "darb" },
+];

@@ -7,6 +7,7 @@ import { useToast } from "./Toast";
 import { detectLinkProvider } from "@/lib/links";
 import { UrlCheckerInput } from "./UrlCheckerInput";
 import { SmartExternalLink } from "./SmartExternalLink";
+import { Icon } from "./Icons";
 
 export function formatSize(bytes: number) {
   if (bytes < 1024) return `${bytes} بايت`;
@@ -17,15 +18,15 @@ export function formatSize(bytes: number) {
 export function fileIcon(a: AttachmentDTO) {
   if (a.kind === "link") return detectLinkProvider(a.url ?? "").icon;
   const m = a.mimeType;
-  if (m === "text/html") return "🕹️";
-  if (m.startsWith("image/")) return "🖼️";
-  if (m.startsWith("video/")) return "🎬";
-  if (m.startsWith("audio/")) return "🎵";
-  if (m === "application/pdf") return "📄";
-  if (m.includes("word")) return "📝";
-  if (m.includes("presentation") || m.includes("powerpoint")) return "📊";
-  if (m.includes("sheet") || m.includes("excel")) return "📈";
-  return "📎";
+  if (m === "text/html") return "gamepad";
+  if (m.startsWith("image/")) return "image";
+  if (m.startsWith("video/")) return "video";
+  if (m.startsWith("audio/")) return "audio";
+  if (m === "application/pdf") return "pdf";
+  if (m.includes("word")) return "word";
+  if (m.includes("presentation") || m.includes("powerpoint")) return "slides";
+  if (m.includes("sheet") || m.includes("excel")) return "sheet";
+  return "paperclip";
 }
 
 export function youtubeId(url: string | null) {
@@ -148,10 +149,16 @@ export function AttachmentsPanel({
         {canEdit && (
           <div className="flex gap-2">
             <button onClick={() => inputRef.current?.click()} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700">
-              ⬆ رفع ملف
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="upload" className="h-4 w-4" />
+                رفع ملف
+              </span>
             </button>
             <button onClick={() => setShowLink((v) => !v)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-              🔗 إضافة رابط
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="link" className="h-4 w-4" />
+                إضافة رابط
+              </span>
             </button>
             <input
               ref={inputRef}
@@ -230,20 +237,30 @@ export function AttachmentsPanel({
             return (
               <div key={a.id} className="overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-50/40">
                 <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-                  <span className="text-2xl">🕹️</span>
+                  <Icon name="gamepad" className="h-6 w-6 shrink-0 text-indigo-500" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-slate-900">{a.name}</p>
                     <p className="text-xs text-slate-500">محتوى HTML تفاعلي · {formatSize(a.size)}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-1">
                     <button onClick={() => setPlaying(on ? null : a.id)} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-700">
-                      {on ? "إيقاف" : "▶ تشغيل هنا"}
+                      {on ? (
+                        "إيقاف"
+                      ) : (
+                        <span className="inline-flex items-center gap-1">
+                          <Icon name="play" className="h-3.5 w-3.5" />
+                          تشغيل هنا
+                        </span>
+                      )}
                     </button>
                     <a href={`/api/files/${a.id}`} target="_blank" rel="noreferrer" className="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">
-                      فتح بملء الشاشة ↗
+                      <span className="inline-flex items-center gap-1">
+                        فتح بملء الشاشة
+                        <Icon name="external" className="h-3.5 w-3.5" />
+                      </span>
                     </a>
-                    <a href={`/api/files/${a.id}?download=1`} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-white">⬇ تنزيل</a>
-                    {canEdit && <button onClick={() => remove(a)} className="rounded-lg px-2 py-1.5 text-xs text-rose-600 hover:bg-rose-50" title="حذف">✕</button>}
+                    <a href={`/api/files/${a.id}?download=1`} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-white"><span className="inline-flex items-center gap-1"><Icon name="download" className="h-3.5 w-3.5" />تنزيل</span></a>
+                    {canEdit && <button onClick={() => remove(a)} className="rounded-lg px-2 py-1.5 text-rose-600 hover:bg-rose-50" title="حذف"><Icon name="close" className="h-3.5 w-3.5" /></button>}
                   </div>
                 </div>
                 {on && (
@@ -271,8 +288,8 @@ export function AttachmentsPanel({
               <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
                 <span className="truncate text-slate-600">{a.name}</span>
                 <span className="flex shrink-0 gap-1">
-                  <a href={`/api/files/${a.id}?download=1`} className="rounded-md px-1.5 py-0.5 text-indigo-600 hover:bg-indigo-50" title="تنزيل">⬇</a>
-                  {canEdit && <button onClick={() => remove(a)} className="rounded-md px-1.5 py-0.5 text-rose-600 hover:bg-rose-50" title="حذف">✕</button>}
+                  <a href={`/api/files/${a.id}?download=1`} className="rounded-md px-1.5 py-0.5 text-indigo-600 hover:bg-indigo-50" title="تنزيل"><Icon name="download" className="h-4 w-4" /></a>
+                  {canEdit && <button onClick={() => remove(a)} className="rounded-md px-1.5 py-0.5 text-rose-600 hover:bg-rose-50" title="حذف"><Icon name="close" className="h-4 w-4" /></button>}
                 </span>
               </figcaption>
             </figure>
@@ -300,8 +317,8 @@ export function AttachmentsPanel({
                 <div className="flex items-center justify-between gap-2 bg-white px-3 py-2 text-xs">
                   <span className="truncate text-slate-600">{a.name}</span>
                   <span className="flex shrink-0 gap-1">
-                    {a.kind === "file" && <a href={`/api/files/${a.id}?download=1`} className="rounded-md px-1.5 py-0.5 text-indigo-600 hover:bg-indigo-50">⬇ تنزيل</a>}
-                    {canEdit && <button onClick={() => remove(a)} className="rounded-md px-1.5 py-0.5 text-rose-600 hover:bg-rose-50">✕</button>}
+                    {a.kind === "file" && <a href={`/api/files/${a.id}?download=1`} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-indigo-600 hover:bg-indigo-50"><Icon name="download" className="h-3.5 w-3.5" />تنزيل</a>}
+                    {canEdit && <button onClick={() => remove(a)} className="rounded-md px-1.5 py-0.5 text-rose-600 hover:bg-rose-50"><Icon name="close" className="h-4 w-4" /></button>}
                   </span>
                 </div>
               </div>
@@ -314,7 +331,7 @@ export function AttachmentsPanel({
         <ul className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
           {others.map((a) => (
             <li key={a.id} className="flex items-center gap-3 px-4 py-3">
-              <span className="text-2xl">{fileIcon(a)}</span>
+              <Icon name={fileIcon(a)} className="h-6 w-6 shrink-0 text-slate-400" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-slate-900">{a.name}</p>
                 {a.kind === "link" ? (
@@ -326,7 +343,10 @@ export function AttachmentsPanel({
               <div className="flex shrink-0 items-center gap-1">
                 {a.kind === "link" ? (
                   <a href={`/api/files/${a.id}`} target="_blank" rel="noreferrer" className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
-                    فتح ↗
+                    <span className="inline-flex items-center gap-1">
+                      فتح
+                      <Icon name="external" className="h-3.5 w-3.5" />
+                    </span>
                   </a>
                 ) : (
                   <>
@@ -334,13 +354,16 @@ export function AttachmentsPanel({
                       معاينة
                     </a>
                     <a href={`/api/files/${a.id}?download=1`} className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
-                      ⬇ تنزيل
+                      <span className="inline-flex items-center gap-1">
+                        <Icon name="download" className="h-3.5 w-3.5" />
+                        تنزيل
+                      </span>
                     </a>
                   </>
                 )}
                 {canEdit && (
                   <button onClick={() => remove(a)} className="rounded-lg px-2 py-1.5 text-xs text-rose-600 hover:bg-rose-50" title="حذف">
-                    ✕
+                    <Icon name="close" className="h-4 w-4" />
                   </button>
                 )}
               </div>

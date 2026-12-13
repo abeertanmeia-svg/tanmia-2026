@@ -12,6 +12,7 @@ import {
   type LessonPlan,
 } from "@/lib/prep";
 import { PrepSheet } from "./PrepSheet";
+import { Icon } from "./Icons";
 import { useToast } from "./Toast";
 
 type Result = { plan: LessonPlan; provider: "gemini" | "openai" | "offline"; warning?: string };
@@ -143,7 +144,7 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
     <div className="mx-auto w-full max-w-3xl space-y-5">
       <div className="no-print">
         <Link href="/dashboard/preparation" className="text-sm font-bold text-indigo-700 hover:underline">
-          → رجوع إلى قسم التحضير
+          رجوع إلى قسم التحضير
         </Link>
         <h1 className="mt-2 font-display text-2xl text-slate-900 md:text-3xl">مولّد التحضير متعدد الصفوف</h1>
         <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -243,7 +244,7 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
                     on ? "border-transparent bg-indigo-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
                   }`}
                 >
-                  {on && <span aria-hidden>✓</span>}
+                  {on && <Icon name="check" className="h-4 w-4" />}
                   {g}
                 </button>
               );
@@ -339,7 +340,16 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
               disabled={saving || savedId !== null}
               className="min-h-[48px] rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
             >
-              {saving ? "جارٍ الحفظ…" : savedId ? "محفوظ في المكتبة ✓" : "احفظي في المكتبة"}
+              {saving ? (
+                "جارٍ الحفظ…"
+              ) : savedId ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="check" className="h-4 w-4" />
+                  محفوظ في المكتبة
+                </span>
+              ) : (
+                "احفظي في المكتبة"
+              )}
             </button>
             <button
               type="button"
@@ -357,14 +367,17 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
               }}
               className="min-h-[48px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
             >
-              ↺ تحضير جديد
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="reset" className="h-4 w-4" />
+                تحضير جديد
+              </span>
             </button>
           </div>
 
           {savedId !== null && (
             <div className="no-print space-y-1">
               <Link href={`/dashboard/preparation/${savedId}`} className="block text-sm font-bold text-indigo-700 hover:underline">
-                افتحي التحضير المحفوظ في المكتبة ←
+                افتحي التحضير المحفوظ في المكتبة
               </Link>
               <p className="text-[11px] leading-relaxed text-slate-500">
                 يظهر التحضير لكِ في «محفوظاتي» فورًا، وللزميلات بعد اعتماد المسؤولة.

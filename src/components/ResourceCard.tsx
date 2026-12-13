@@ -4,6 +4,7 @@ import { attachmentType, colorClasses, FILE_TYPES, getSection } from "@/lib/sect
 import { timeAgo } from "@/lib/format";
 import { SmartExternalLink } from "./SmartExternalLink";
 import { BookmarkButton } from "./BookmarkButton";
+import { Icon } from "./Icons";
 
 export function ResourceCard({
   item,
@@ -31,19 +32,19 @@ export function ResourceCard({
         <div className="flex flex-wrap items-center gap-2">
           {showSection && (
             <span className={`inline-flex items-center gap-1 rounded-full ${c.soft} ${c.text} px-2.5 py-1 text-[11px] font-bold`}>
-              {section.icon} {section.short}
+              <Icon name={section.icon} className="h-3 w-3" /> {section.short}
             </span>
           )}
           {item.subject && (
-            <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-700">📘 {item.subject}</span>
+            <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-700"><Icon name="book" className="h-3 w-3" /> {item.subject}</span>
           )}
           {item.gradeGroup && (
-            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">🎒 {item.gradeGroup}</span>
+            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700"><Icon name="backpack" className="h-3 w-3" /> {item.gradeGroup}</span>
           )}
           {item.level && (
             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{item.level}</span>
           )}
-          {item.featured && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-700">⭐ مميز</span>}
+          {item.featured && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-700"><Icon name="star" className="h-3 w-3" /> مميز</span>}
           {item.status === "pending" && <span className="rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-bold text-orange-700">⏳ بانتظار الاعتماد</span>}
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
@@ -57,7 +58,7 @@ export function ResourceCard({
         return (
           <Link href={`/dashboard/${item.section}/${item.id}`} className={`mt-3 grid aspect-[16/7] place-items-center rounded-2xl ${t.tile}`}>
             <span className="text-center">
-              <span className="block text-4xl">{t.icon}</span>
+              <Icon name={t.icon} className="mx-auto h-10 w-10" />
               <span className="mt-1 block text-sm font-bold">{t.label}</span>
             </span>
           </Link>
@@ -108,10 +109,10 @@ export function ResourceCard({
           {item.authorGovernorate && <span className="text-slate-400"> · {item.authorGovernorate}</span>}
         </span>
         <div className="flex items-center gap-3">
-          {item.aiTool && <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-600">🤖 {item.aiTool}</span>}
-          {item.downloads > 0 && <span title="مرات التحميل">⬇ {item.downloads}</span>}
-          {item.attachmentCount > 0 && <span>📎 {item.attachmentCount}</span>}
-          <span>💬 {item.commentCount}</span>
+          {item.aiTool && <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-semibold text-indigo-600"><Icon name="robot" className="h-3 w-3" /> {item.aiTool}</span>}
+          {item.downloads > 0 && <span className="inline-flex items-center gap-1" title="مرات التحميل"><Icon name="download" className="h-3 w-3" />{item.downloads}</span>}
+          {item.attachmentCount > 0 && <span className="inline-flex items-center gap-1"><Icon name="paperclip" className="h-3 w-3" />{item.attachmentCount}</span>}
+          <span className="inline-flex items-center gap-1"><Icon name="message" className="h-3 w-3" />{item.commentCount}</span>
           <span>{timeAgo(item.createdAt)}</span>
         </div>
       </div>

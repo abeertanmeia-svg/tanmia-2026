@@ -4,14 +4,14 @@ export type LinkProvider = "drive" | "canva" | "youtube" | "office" | "generic";
 export function detectLinkProvider(url: string): { type: LinkProvider; label: string; badgeColor: string; icon: string } {
   const u = (url || "").toLowerCase();
   if (u.includes("drive.google.com") || u.includes("docs.google.com"))
-    return { type: "drive", label: "Google Drive", badgeColor: "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100", icon: "🗂️" };
+    return { type: "drive", label: "Google Drive", badgeColor: "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100", icon: "folder" };
   if (u.includes("canva.com") || u.includes("canva.link"))
-    return { type: "canva", label: "عرض Canva", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100", icon: "🎨" };
+    return { type: "canva", label: "عرض Canva", badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100", icon: "sparkles" };
   if (u.includes("youtube.com") || u.includes("youtu.be"))
-    return { type: "youtube", label: "فيديو يوتيوب", badgeColor: "bg-red-50 text-red-700 border-red-200 hover:bg-red-100", icon: "▶️" };
+    return { type: "youtube", label: "فيديو يوتيوب", badgeColor: "bg-red-50 text-red-700 border-red-200 hover:bg-red-100", icon: "play" };
   if (u.includes("onedrive") || u.includes("1drv.ms") || u.includes("sharepoint") || u.includes("office.com"))
-    return { type: "office", label: "Microsoft Office", badgeColor: "bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100", icon: "📊" };
-  return { type: "generic", label: "رابط خارجي", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200", icon: "🔗" };
+    return { type: "office", label: "Microsoft Office", badgeColor: "bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100", icon: "sheet" };
+  return { type: "generic", label: "رابط خارجي", badgeColor: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200", icon: "link" };
 }
 
 export type LinkCheckStatus = "idle" | "checking" | "valid" | "warning" | "error";

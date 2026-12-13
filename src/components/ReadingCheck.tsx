@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "./Icons";
 
 type Rec = { id: string; name: string; date: string; words: number; errors: number; wcpm: number };
 const KEY = "mm_reading_checks";
@@ -97,7 +98,10 @@ export function ReadingCheck() {
 
   return (
     <section className="rounded-3xl border border-rose-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold text-slate-900">📖 الفحص السريع للقرائية (دقيقة واحدة)</h2>
+      <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <Icon name="book" className="h-5 w-5 text-sky-600" />
+          الفحص السريع للقرائية (دقيقة واحدة)
+        </h2>
       <p className="text-xs text-slate-500">
         يقرأ التلميذ نصاً مناسباً لمدة دقيقة؛ اضغطي «خطأ» عند كل خطأ، ثم اكتبي آخر كلمة وصل إليها. النتائج تُحفظ على هذا الجهاز فقط.
       </p>
@@ -121,20 +125,40 @@ export function ReadingCheck() {
             <p className="font-mono text-6xl font-black tabular-nums" dir="ltr">
               00:{String(left).padStart(2, "0")}
             </p>
-            <p className="mt-1 text-sm text-white/80">{running ? "التلميذ يقرأ الآن..." : finished ? "انتهى الوقت ✅" : "جاهزة؟"}</p>
+            <p className="mt-1 text-sm text-white/80">{running ? (
+            "التلميذ يقرأ الآن..."
+          ) : finished ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Icon name="check" className="h-4 w-4" />
+              انتهى الوقت
+            </span>
+          ) : (
+            "جاهزة؟"
+          )}</p>
           </div>
 
           {!running && !finished && (
             <button onClick={start} className="w-full rounded-2xl bg-rose-600 py-3 text-base font-bold text-white hover:bg-rose-700">
-              ▶ ابدئي الدقيقة
+              <span className="inline-flex items-center gap-1.5">
+            <Icon name="play" className="h-4 w-4" />
+            ابدئي الدقيقة
+          </span>
             </button>
           )}
           {running && (
             <div className="grid grid-cols-[2fr_1fr] gap-2">
               <button onClick={() => setErrors((e) => e + 1)} className="rounded-2xl bg-amber-500 py-4 text-lg font-black text-white active:scale-95">
-                ✗ خطأ ({errors})
+                <span className="inline-flex items-center gap-1.5">
+            <Icon name="close" className="h-4 w-4" />
+            خطأ ({errors})
+          </span>
               </button>
-              <button onClick={stopEarly} className="rounded-2xl border border-slate-200 text-sm font-semibold text-slate-700">⏹ إنهاء</button>
+              <button onClick={stopEarly} className="rounded-2xl border border-slate-200 text-sm font-semibold text-slate-700">
+            <span className="inline-flex items-center gap-1.5">
+              <Icon name="stop" className="h-4 w-4" />
+              إنهاء
+            </span>
+          </button>
             </div>
           )}
           {finished && (
@@ -151,9 +175,17 @@ export function ReadingCheck() {
               </div>
               <div className="flex gap-2">
                 <button onClick={save} disabled={!name.trim() || !total} className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white disabled:opacity-50">
-                  💾 حفظ النتيجة
+                  <span className="inline-flex items-center gap-1.5">
+              <Icon name="check" className="h-4 w-4" />
+              حفظ النتيجة
+            </span>
                 </button>
-                <button onClick={start} className="rounded-xl border border-slate-200 px-3 text-sm">↺ إعادة</button>
+                <button onClick={start} className="rounded-xl border border-slate-200 px-3 text-sm">
+            <span className="inline-flex items-center gap-1">
+              <Icon name="reset" className="h-3.5 w-3.5" />
+              إعادة
+            </span>
+          </button>
               </div>
               {!name.trim() && <p className="text-[11px] text-rose-600">اكتبي اسم التلميذ لحفظ النتيجة.</p>}
             </div>
@@ -172,7 +204,17 @@ export function ReadingCheck() {
           </div>
           {progress !== null && (
             <p className={`mt-2 rounded-lg px-3 py-1.5 text-xs font-bold ${progress >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
-              {progress >= 0 ? `📈 تحسّن ${progress} كلمة/دقيقة منذ أول فحص` : `📉 تراجع ${-progress} كلمة/دقيقة — راجعي الأسباب`}
+              {progress >= 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="up" className="h-4 w-4 text-emerald-600" />
+                {`تحسّن ${progress} كلمة/دقيقة منذ أول فحص`}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5">
+                <Icon name="down" className="h-4 w-4 text-rose-600" />
+                {`تراجع ${-progress} كلمة/دقيقة، راجعي الأسباب`}
+              </span>
+            )}
             </p>
           )}
           {shown.length === 0 ? (
@@ -187,7 +229,7 @@ export function ReadingCheck() {
                     <span className="block h-full rounded-full bg-rose-400" style={{ width: `${(r.wcpm / max) * 100}%` }} />
                   </span>
                   <span className="w-10 shrink-0 text-left font-bold">{r.wcpm}</span>
-                  <button onClick={() => persist(records.filter((x) => x.id !== r.id))} className="text-slate-300 hover:text-rose-500" title="حذف">✕</button>
+                  <button onClick={() => persist(records.filter((x) => x.id !== r.id))} className="text-slate-300 hover:text-rose-500" title="حذف"><Icon name="close" className="h-4 w-4" /></button>
                 </li>
               ))}
             </ul>

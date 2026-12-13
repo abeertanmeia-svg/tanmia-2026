@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "مراجع للمعلمات — تحضير وتوزيع المنهج",
@@ -96,7 +97,7 @@ export default function ReferencesPage() {
     <main className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-600 text-lg text-white shadow-lg shadow-teal-200">✨</span>
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-200"><Icon name="sparkles" className="h-5 w-5" /></span>
           <span>
             <span className="font-display block text-base leading-tight text-slate-900">معلمات مبدعات</span>
             <span className="block text-xs text-slate-500">مبادرة بالذكاء الاصطناعي · التعليم المجتمعي</span>
@@ -109,7 +110,7 @@ export default function ReferencesPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-6">
         <div className="animate-fade-up rounded-3xl bg-gradient-to-l from-teal-600 via-emerald-600 to-amber-500 p-6 text-white shadow-xl">
-          <p className="text-xs text-white/80">📚 مراجع جاهزة · تحضير وتوزيع المنهج</p>
+          <p className="flex items-center gap-2 text-xs text-white/80"><Icon name="book" className="h-4 w-4" /> مراجع جاهزة · تحضير وتوزيع المنهج</p>
           <h1 className="mt-1 text-2xl font-extrabold leading-snug sm:text-3xl">مراجع للمعلمات</h1>
           <p className="mt-2 text-sm leading-relaxed text-white/90">
             سبعة مراجع من إعداد معلمات تنمية ٢٠٢٦: توزيع منهج اللغة العربية للصفوف الأول والثاني والثالث،
@@ -130,7 +131,7 @@ export default function ReferencesPage() {
           {DOCS.map((doc) => (
             <article key={doc.file} className="flex flex-col overflow-hidden rounded-3xl border border-teal-100 bg-white shadow-sm transition hover:border-teal-300 hover:shadow-lg">
               <div className="flex items-start gap-3 border-b border-slate-100 p-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-xl">{doc.icon}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-700"><Icon name={doc.icon} className="h-5 w-5" /></span>
                 <div className="min-w-0">
                   <h2 className="text-base font-extrabold leading-snug text-slate-900">{doc.title}</h2>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -174,11 +175,11 @@ export default function ReferencesPage() {
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5">
-          <h2 className="text-lg font-bold text-slate-900">🖨️ إزاي تطبعي المرجع</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Icon name="pdf" className="h-5 w-5 text-amber-600" /> إزاي تطبعي المرجع</h2>
           <ol className="mt-2 space-y-1 text-sm leading-relaxed text-slate-700">
-            <li>1. افتحي المرجع «افتحي المرجع» — بيتفتح في تاب جديد على الموبايل أو الكمبيوتر.</li>
-            <li>2. من المتصفح: طباعة ← مقاس A4 ← «ملاءمة الصفحة» أو Fit to page، مع تشغيل طباعة الخلفية لو ظهرت خانة Background graphics.</li>
-            <li>3. الجداول عريضة، فلو الطباعة ضغطت الكلام جرّبي «Landscape» (أفقي) للجداول الكبيرة.</li>
+            <li>١. افتحي المرجع «افتحي المرجع» — بيتفتح في تاب جديد على الموبايل أو الكمبيوتر.</li>
+            <li>٢. من المتصفح: طباعة ← مقاس A4 ← «ملاءمة الصفحة» أو Fit to page، مع تشغيل طباعة الخلفية لو ظهرت خانة Background graphics.</li>
+            <li>٣. الجداول عريضة، فلو الطباعة ضغطت الكلام جرّبي «Landscape» (أفقي) للجداول الكبيرة.</li>
           </ol>
           <p className="mt-3 text-xs text-slate-500">
             المراجع من إعداد معلمات تنمية ٢٠٢٦ — تُستخدم مجانًا في الفصل ومع الزميلات.

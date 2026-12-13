@@ -99,7 +99,10 @@ function ClassTimer() {
   return (
     <section ref={boxRef} className="rounded-3xl border border-emerald-200 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-slate-900">⏰ بدء الحصة — مؤقت المراحل</h2>
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+          <Icon name="clock" className="h-5 w-5 text-emerald-600" />
+          بدء الحصة — مؤقت المراحل
+        </h2>
         <div className="flex flex-wrap gap-1.5">
           {Object.keys(PRESETS).map((n) => (
             <button key={n} onClick={() => loadPreset(n)} className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-200">
@@ -120,8 +123,9 @@ function ClassTimer() {
             <p className="text-sm font-semibold text-white/70">
               المرحلة {cur + 1} من {phases.length}
             </p>
-            <p className="mt-1 text-2xl font-bold">
-              <Icon name={phases[cur].icon} className="inline h-5 w-5 align-[-3px]" /> {phases[cur].name}
+            <p className="mt-1 flex items-center justify-center gap-2 text-2xl font-bold">
+              <Icon name={phases[cur].icon} className="h-7 w-7 shrink-0" />
+              <span>{phases[cur].name}</span>
             </p>
             <p className="mt-2 font-mono text-7xl font-black tabular-nums md:text-8xl" dir="ltr">
               {mm}:{ss}
@@ -135,12 +139,35 @@ function ClassTimer() {
 
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <button onClick={() => { if (done) reset(); setRunning((r) => !r); }} className="rounded-2xl bg-emerald-600 px-6 py-3 text-base font-bold text-white hover:bg-emerald-700">
-          {running ? "⏸ إيقاف مؤقت" : done ? "↺ من جديد" : "▶ ابدئي"}
+          {running ? (
+            <span className="inline-flex items-center gap-2">
+              <Icon name="pause" className="h-5 w-5" />
+              إيقاف مؤقت
+            </span>
+          ) : done ? (
+            <span className="inline-flex items-center gap-2">
+              <Icon name="reset" className="h-5 w-5" />
+              من جديد
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-2">
+              <Icon name="play" className="h-5 w-5" />
+              ابدئي
+            </span>
+          )}
         </button>
         <button onClick={() => cur < phases.length - 1 && jump(cur + 1)} disabled={cur >= phases.length - 1} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
-          ⏭ المرحلة التالية
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name="next" className="h-4 w-4" />
+            المرحلة التالية
+          </span>
         </button>
-        <button onClick={() => reset()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">↺ إعادة</button>
+        <button onClick={() => reset()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name="reset" className="h-4 w-4" />
+            إعادة
+          </span>
+        </button>
         <button onClick={() => boxRef.current?.requestFullscreen?.()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Icon name="expand" className="h-4 w-4" /></button>
       </div>
 
@@ -306,7 +333,7 @@ function TasksBoard({ loggedIn, initial }: { loggedIn: boolean; initial: Teacher
                     <input type="checkbox" checked={t.done} onChange={() => t.id > 0 && toggle(t)} className="h-5 w-5 accent-indigo-600" />
                     <span className={`flex-1 text-sm ${t.done ? "text-slate-400 line-through" : "text-slate-800"}`}>{t.title}</span>
                     {t.dueDate && <span className={`text-[11px] font-semibold ${late ? "text-rose-600" : "text-slate-400"}`} dir="ltr">{t.dueDate}</span>}
-                    {t.id > 0 && <button onClick={() => remove(t)} className="text-xs text-slate-400 hover:text-rose-600" title="حذف">✕</button>}
+                    {t.id > 0 && <button onClick={() => remove(t)} className="text-slate-400 hover:text-rose-600" title="حذف"><Icon name="close" className="h-3.5 w-3.5" /></button>}
                   </li>
                 );
               })}

@@ -7,6 +7,7 @@ import { appRegistry } from "@/db/schema";
 import { and, asc, eq } from "drizzle-orm";
 import { ensureAppsSeeded } from "@/lib/apps";
 import { PublicApps } from "@/components/PublicApps";
+import { Icon } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ export default async function HomePage() {
     <main className="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-600 text-xl text-white shadow-lg shadow-indigo-200">✨</span>
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200"><Icon name="sparkles" className="h-6 w-6" /></span>
           <div>
             <p className="font-display text-lg leading-tight text-slate-900">معلمات مبدعات</p>
             <p className="text-xs text-slate-500">مبادرة بالذكاء الاصطناعي · التعليم المجتمعي</p>
@@ -52,7 +53,7 @@ export default async function HomePage() {
       </header>
 
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-10 text-center">
-        <p className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-1.5 text-sm font-bold text-teal-700">🇪🇬 منصة معلمات مصر - تنمية 2026</p>
+        <p className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-1.5 text-sm font-bold text-teal-700"><Icon name="sprout" className="h-4 w-4" /> منصة معلمات مصر - تنمية ٢٠٢٦</p>
         <h1 className="font-display mx-auto mt-3 max-w-3xl text-5xl leading-[1.35] text-slate-900 md:text-6xl">
           مبادرة <span className="mark-hl">معلمات مبدعات</span> بالذكاء الاصطناعي
         </h1>
@@ -76,29 +77,29 @@ export default async function HomePage() {
         </div>
         <p className="mt-4 text-xs text-slate-500">التصفح متاح للجميع بدون تسجيل — التسجيل مطلوب فقط للإضافة والتعليق.</p>
         <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-          🔒 <b>خصوصية الأطفال أولًا:</b> لا نجمع بيانات شخصية للأطفال، ولا نعرض أو نلمّح إلى الظروف الأسرية أو الاجتماعية أو الاقتصادية لأي طفل.
+          <span className="inline-flex items-center gap-1.5 align-middle"><Icon name="lock" className="h-4 w-4" /><b>خصوصية الأطفال أولًا:</b></span> لا نجمع بيانات شخصية للأطفال، ولا نعرض أو نلمّح إلى الظروف الأسرية أو الاجتماعية أو الاقتصادية لأي طفل.
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-12">
         <div className="grid gap-4 md:grid-cols-3">
           <Link href="/dashboard/assistant" className="rounded-3xl bg-gradient-to-l from-indigo-600 to-violet-600 p-6 text-white shadow-xl transition hover:-translate-y-1">
-            <p className="text-3xl">✨</p>
+            <p className="text-indigo-600"><Icon name="sparkles" className="mx-auto h-9 w-9" /></p>
             <h3 className="mt-3 text-lg font-bold">مساعد المعلمة الذكي</h3>
             <p className="mt-1 text-sm text-white/90">تحضير دروس وأوراق عمل وألعاب وخطط علاجية — متاح للجميع دون تسجيل.</p>
-            <span className="mt-4 inline-block text-sm font-bold">ابدئي الاستخدام ←</span>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold">ابدئي الاستخدام<Icon name="next" className="h-3.5 w-3.5" /></span>
           </Link>
           <Link href="/dashboard/guide" className="rounded-3xl border border-rose-200 bg-rose-50 p-6 transition hover:-translate-y-1 hover:shadow-lg">
-            <p className="text-3xl">🌱</p>
+            <p className="text-emerald-600"><Icon name="sprout" className="mx-auto h-9 w-9" /></p>
             <h3 className="mt-3 text-lg font-bold text-slate-900">من الحرف إلى الإبداع</h3>
             <p className="mt-1 text-sm text-slate-600">مكتبة عملية للتأسيس العلاجي، وإدارة الفصل متعدد المستويات، والاستراتيجيات.</p>
-            <span className="mt-4 inline-block text-sm font-bold text-rose-700">اكتشفي الأدلة ←</span>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-rose-700">اكتشفي الأدلة<Icon name="next" className="h-3.5 w-3.5" /></span>
           </Link>
           <Link href="/dashboard/forms" className="rounded-3xl border border-violet-200 bg-violet-50 p-6 transition hover:-translate-y-1 hover:shadow-lg">
-            <p className="text-3xl">📨</p>
+            <p className="text-violet-600"><Icon name="mail" className="mx-auto h-9 w-9" /></p>
             <h3 className="mt-3 text-lg font-bold text-slate-900">الاستمارات</h3>
             <p className="mt-1 text-sm text-slate-600">استمارة المعلمة المبدعة، الجمعيات، رأي الطالب وولي الأمر، وملاحظات المنصة.</p>
-            <span className="mt-4 inline-block text-sm font-bold text-violet-700">أرسلي مشاركتك ←</span>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-violet-700">أرسلي مشاركتك<Icon name="next" className="h-3.5 w-3.5" /></span>
           </Link>
         </div>
       </section>
@@ -109,13 +110,13 @@ export default async function HomePage() {
           className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-indigo-200 bg-indigo-50 p-6 transition hover:-translate-y-1 hover:shadow-lg"
         >
           <div className="flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-3xl">💬</span>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-indigo-600"><Icon name="message" className="h-7 w-7" /></span>
             <div>
               <h3 className="text-lg font-bold text-slate-900">رأيك يهمنا</h3>
               <p className="mt-1 text-sm text-slate-600">اكتبي رأيك أو اقتراحك في المنصة — بدون تسجيل، وبدون اسم أو بريد أو رقم.</p>
             </div>
           </div>
-          <span className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">اكتبي رأيك ←</span>
+          <span className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">اكتبي رأيك<Icon name="next" className="h-3.5 w-3.5" /></span>
         </Link>
       </section>
 
@@ -130,8 +131,16 @@ export default async function HomePage() {
             <p className="font-bold text-indigo-700">متابعة الفصل (بدون أسماء)</p>
             <p className="text-sm text-slate-600">تسجيل أعداد الواجب والاختبار والدعم الإضافي لكل صف، بدون أي أسماء.</p>
           </a>
+          <Link href="/wasael" className="rounded-2xl border border-teal-200 bg-teal-50 p-4 hover:bg-teal-100">
+            <p className="font-bold text-teal-800">معمل الوسائل الحسية</p>
+            <p className="text-sm text-slate-600">٤٥ وسيلة حسابية جاهزة للعرض والطباعة.</p>
+          </Link>
+          <Link href="/apps" className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 hover:bg-indigo-100">
+            <p className="font-bold text-indigo-800">تطبيقات المعلمات</p>
+            <p className="text-sm text-slate-600">تطبيقات إدارة الصف واللغة العربية والألعاب والتخطيط.</p>
+          </Link>
           <a href="/posters" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 hover:bg-amber-100 md:col-span-2">
-            <p className="font-bold text-amber-700">بوسترات سلسلة الصف (6 بوسترات جاهزة للطباعة)</p>
+            <p className="font-bold text-amber-700">بوسترات سلسلة الصف (٦ بوسترات جاهزة للطباعة)</p>
             <p className="text-sm text-slate-600">إدارة الحصة وفوضى الحصة: ترتيب الفصل، روتين الانتقال، تجميع الكراسات، وسبورة واحدة لثلاثة مستويات.</p>
           </a>
           <a href="/references" className="rounded-2xl border border-teal-200 bg-teal-50 p-4 hover:bg-teal-100 md:col-span-2">
@@ -139,7 +148,7 @@ export default async function HomePage() {
             <p className="text-sm text-slate-600">توزيع منهج اللغة العربية للصفوف الأول والثاني والثالث، وتحضير لغة عربية، وتحضير تربية دينية، وتحضير رياضيات لصفوف متعددة المستويات — تفتح على الموبايل وتتطبع على A4.</p>
           </a>
           <a href="/games" className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 hover:bg-indigo-100">
-            <p className="font-bold text-indigo-700">ألعاب فصلنا على Mable (5 ألعاب)</p>
+            <p className="font-bold text-indigo-700">ألعاب فصلنا على Mable (٥ ألعاب)</p>
             <p className="text-sm text-slate-600">مقاطع الكلمات، غابة الحروف، جدول الضرب، مكونات الأعداد، وحروف الجر — تفتح من الموبايل بدون تحميل.</p>
           </a>
           <a href="/tools/experiences.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
@@ -185,7 +194,7 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-6 pb-12">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">🟢 مجتمع معلمات التعليم المجتمعي على واتساب</h3>
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Icon name="megaphone" className="h-5 w-5 text-emerald-600" /> مجتمع معلمات التعليم المجتمعي على واتساب</h3>
               <p className="mt-1 text-sm text-slate-600">مئات المعلمات يجمعهن حب التعلم والتعاون وتبادل الخبرات.</p>
             </div>
             <div className="flex gap-2">
@@ -198,14 +207,14 @@ export default async function HomePage() {
 
       {apps.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 pb-12">
-          <h2 className="text-center text-2xl font-bold text-slate-900">🧩 التطبيقات والموارد</h2>
+          <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-bold text-slate-900"><Icon name="puzzle" className="h-6 w-6 text-indigo-600" /> التطبيقات والموارد</h2>
           <p className="mb-5 mt-1 text-center text-sm text-slate-500">الحالة تُحدّث بعد الاختبار الفعلي (فتح + تنقل + حفظ + إعادة فتح + طباعة + مشاركة).</p>
           <PublicApps items={apps} compact />
         </section>
       )}
 
       <section className="mx-auto max-w-6xl px-6 pb-20">
-        <h2 className="mb-6 text-center text-2xl font-bold text-slate-900">📂 أقسام المنصة</h2>
+        <h2 className="mb-6 flex items-center justify-center gap-2 text-center text-2xl font-bold text-slate-900"><Icon name="folder" className="h-6 w-6 text-teal-600" /> أقسام المنصة</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SECTIONS.map((s) => {
             const c = colorClasses[s.color];
@@ -215,10 +224,10 @@ export default async function HomePage() {
                 href={`/dashboard/${s.slug}`}
                 className={`group rounded-3xl border ${c.border} bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg`}
               >
-                <span className={`grid h-12 w-12 place-items-center rounded-2xl ${c.soft} text-2xl`}>{s.icon}</span>
+                <span className={`grid h-12 w-12 place-items-center rounded-2xl ${c.soft} text-2xl`}><Icon name={s.icon} className="h-6 w-6" /></span>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">{s.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.description}</p>
-                <span className={`mt-4 inline-block text-sm font-semibold ${c.text}`}>استعراض القسم ←</span>
+                <span className={`mt-4 inline-flex items-center gap-1 text-sm font-semibold ${c.text}`}>استعراض القسم<Icon name="next" className="h-3.5 w-3.5" /></span>
               </Link>
             );
           })}

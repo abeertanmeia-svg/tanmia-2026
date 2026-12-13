@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { detectLinkProvider, validateExternalUrl, type LinkCheckResult } from "@/lib/links";
+import { Icon } from "./Icons";
 
 const STYLES: Record<string, string> = {
   valid: "bg-emerald-50 text-emerald-800 border-emerald-200",
@@ -9,7 +10,7 @@ const STYLES: Record<string, string> = {
   error: "bg-rose-50 text-rose-800 border-rose-200",
   checking: "bg-slate-50 text-slate-600 border-slate-200",
 };
-const ICONS: Record<string, string> = { valid: "✅", warning: "⚠️", error: "⛔", checking: "⏳" };
+const ICONS: Record<string, string> = { valid: "check", warning: "alert", error: "close", checking: "clock" };
 
 /**
  * External-link input with an instant format check, an automatic server-side
@@ -74,22 +75,25 @@ export function UrlCheckerInput({
           disabled={result.status === "checking" || !url.trim()}
           className="flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-100 px-3 text-xs font-bold text-slate-800 transition hover:bg-slate-200 disabled:opacity-50"
         >
-          {result.status === "checking" ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-600" /> : "🔎"}
+          {result.status === "checking" ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-600" /> : <Icon name="search" className="h-4 w-4" />}
           فحص الرابط
         </button>
       </div>
       {provider && (
         <span className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${provider.badgeColor}`}>
-          {provider.icon} {provider.label}
+          <Icon name={provider.icon} className="h-3.5 w-3.5" /> {provider.label}
         </span>
       )}
       {result.status !== "idle" && (
         <div className={`flex items-start gap-2 rounded-xl border p-2.5 text-xs font-medium ${STYLES[result.status]}`}>
-          <span className="shrink-0">{ICONS[result.status]}</span>
+          <Icon name={ICONS[result.status]} className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="flex-1 leading-relaxed">{result.message}</span>
           {result.fixedUrl && result.fixedUrl !== url.trim() && (
             <button type="button" onClick={() => onChange(result.fixedUrl!)} className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-amber-800 shadow-sm hover:bg-amber-100">
-              🔧 إصلاح تلقائي
+              <span className="inline-flex items-center gap-1">
+                <Icon name="reset" className="h-3.5 w-3.5" />
+                إصلاح تلقائي
+              </span>
             </button>
           )}
         </div>
