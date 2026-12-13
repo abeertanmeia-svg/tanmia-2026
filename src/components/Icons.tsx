@@ -1,7 +1,7 @@
 type IconName =
   | "sparkles" | "search" | "home" | "puzzle" | "film" | "letters" | "backpack"
   | "star" | "user" | "folder" | "brain" | "sprout" | "toolbox" | "key"
-  | "mail" | "shield" | "book" | "plus" | "handshake" | "lock" | "megaphone" | "menu" | "expand";
+  | "mail" | "shield" | "book" | "plus" | "handshake" | "lock" | "megaphone" | "menu" | "expand" | "one" | "two" | "three" | "clock";
 
 const PATHS: Record<IconName, string> = {
   sparkles: "M12 3l1.8 4.6L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3zM18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z",
@@ -27,6 +27,10 @@ const PATHS: Record<IconName, string> = {
   megaphone: "M4 10v4a1 1 0 001 1h2l3 4h2v-4h1l6 3V5l-6 3H5a1 1 0 00-1 1z",
   menu: "M4 7h16v2H4V7zm0 5h16v2H4v-2zm0 5h16v2H4v-2z",
   expand: "M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z",
+  one: "M11 4h2v16h-2V6.8L8.6 8.2 7.6 6.4 11 4z",
+  two: "M7 7a4 4 0 018 0c0 1.6-.9 2.7-2.2 3.8L9 14h6v2H6v-1.8l5-4.1c1-.8 1.6-1.4 1.6-2.4A2 2 0 009 7.6L7 7z",
+  three: "M8 7a3.6 3.6 0 016.6 1.9c0 1.2-.6 2-1.7 2.6 1.3.5 2.1 1.5 2.1 2.9A3.9 3.9 0 018 17.6L7.4 15.7A2.6 2.6 0 0012 13.4c0-1-.7-1.6-1.9-1.6H9v-1.7h1c1 0 1.6-.5 1.6-1.4A1.9 1.9 0 009 7.6L8 7z",
+  clock: "M12 3a9 9 0 100 18 9 9 0 000-18zm0 2a7 7 0 110 14 7 7 0 010-14zm-1 3h2v4.6l3.2 1.9-1 1.7L11 13.6V8z",
 };
 
 export function Icon({ name, className = "h-5 w-5" }: { name: IconName | string; className?: string }) {

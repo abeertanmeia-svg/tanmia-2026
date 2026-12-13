@@ -12,9 +12,9 @@ const PRESETS: Record<string, Phase[]> = {
   "حصة 45 دقيقة": [
     { name: "تمهيد ولقاء صباحي", minutes: 5, icon: "user" },
     { name: "شرح مباشر", minutes: 10, icon: "user" },
-    { name: "محطة 1", minutes: 7, icon: "1️⃣" },
-    { name: "محطة 2", minutes: 7, icon: "2️⃣" },
-    { name: "محطة 3", minutes: 7, icon: "3️⃣" },
+    { name: "محطة 1", minutes: 7, icon: "one" },
+    { name: "محطة 2", minutes: 7, icon: "two" },
+    { name: "محطة 3", minutes: 7, icon: "three" },
     { name: "تقويم وختام", minutes: 5, icon: "star" },
   ],
   "حصة علاجية 30 دقيقة": [
@@ -23,7 +23,7 @@ const PRESETS: Record<string, Phase[]> = {
     { name: "تدريب في مجموعات", minutes: 10, icon: "user" },
     { name: "قراءة وتقويم", minutes: 5, icon: "book" },
   ],
-  "قراءة موقوتة": [{ name: "قراءة موقوتة", minutes: 1, icon: "⏱️" }],
+  "قراءة موقوتة": [{ name: "قراءة موقوتة", minutes: 1, icon: "clock" }],
 };
 
 function beep(freq = 880, dur = 0.25) {
@@ -121,7 +121,7 @@ function ClassTimer() {
               المرحلة {cur + 1} من {phases.length}
             </p>
             <p className="mt-1 text-2xl font-bold">
-              {phases[cur].icon} {phases[cur].name}
+              <Icon name={phases[cur].icon} className="inline h-5 w-5 align-[-3px]" /> {phases[cur].name}
             </p>
             <p className="mt-2 font-mono text-7xl font-black tabular-nums md:text-8xl" dir="ltr">
               {mm}:{ss}
