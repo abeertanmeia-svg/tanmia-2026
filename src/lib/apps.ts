@@ -18,7 +18,7 @@ const SEED: Seed[] = [
   { g: "hosting", name: "موقع Wix", ref: "tanmeia2008.wixsite.com", url: "https://tanmeia2008.wixsite.com/-site", purpose: "موقع تعريفي", next: "حصر الصفحات والروابط الحيّة", pub: true },
   { g: "hosting", name: "محرر Wix", ref: "editor.wix.com", purpose: "إدارة الموقع", next: "التحقق من ملكية الحساب قبل أي تعديل" },
   { g: "hosting", name: "Floot", ref: "floot.com", url: "https://tanmia2026tanmia2026.floot.app/", purpose: "مشروعات Tanmia / حروفنا نور / Feedback Hub", next: "تسجيل الدخول وحصر المشروعات", pub: true },
-  { g: "hosting", name: "Mable — قطار المقاطع", ref: "mable.gg/g/apk8b6", url: "https://mable.gg/g/apk8b6", purpose: "محتوى تعليمي", next: "اختبار التشغيل", pub: true },
+  { g: "hosting", name: "Mable — قطار المقاطع", ref: "mable.gg/g/apk8b6", url: "https://mable.gg/g/apk8b6", purpose: "لعبة قراءة: تقسيم الكلمة إلى مقاطع صوتية", next: "اختبار كامل: لعب حتى آخر الجولة وإعادة الفتح", pub: true },
   { g: "hosting", name: "Supabase Dashboard", ref: "dashboard", purpose: "إدارة قواعد البيانات", next: "حصر المشاريع والجداول دون تعديل" },
   { g: "hosting", name: "مشروع Supabase", ref: "cezzfgyorrnmjpjxefen", purpose: "قاعدة بيانات", next: "التحقق من الجداول والصلاحيات (قراءة فقط)" },
   { g: "local", name: "استوديو ملتقى الأنشطة / مصنع الأفكار", ref: "activity-platform-prototype.html", purpose: "استوديو الأنشطة", next: "فتحه محليًا وتوثيق الوظائف", pub: true },
