@@ -1,6 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "@/components/Icons";
+
+const EMOJI_ICON: Record<string, string> = {
+  "📝": "book", "📖": "book", "🎯": "star", "🏫": "home", "💡": "sparkles", "📋": "folder",
+  "🤝": "handshake", "🎨": "sparkles", "🎲": "puzzle", "🌟": "star", "🎓": "book", "🤖": "brain",
+  "🔄": "sparkles", "📊": "folder", "📚": "book", "📄": "book", "🎬": "film", "🖼️": "sparkles",
+  "🖼": "sparkles", "🕹️": "puzzle", "🕹": "puzzle", "🔗": "handshake", "🔎": "search",
+};
+const iconFor = (e: string) => EMOJI_ICON[e] ?? "book";
+
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ResourceDTO } from "@/lib/resources";
 import type { SectionConfig } from "@/lib/sections";
@@ -352,7 +362,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
       <div className={`rounded-3xl border ${c.border} ${c.soft} p-6`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-3xl shadow-sm">{section.icon}</span>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white shadow-sm"><Icon name={iconFor(section.icon)} className="h-7 w-7 text-emerald-700" /></span>
             <div>
               <h1 className="text-2xl font-extrabold text-slate-900">{section.name}</h1>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">{section.description}</p>
@@ -436,7 +446,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
                 on ? "border-slate-800 bg-slate-800 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
-              <span>{t.icon}</span> {t.label}
+              <Icon name={iconFor(t.icon)} className="h-4 w-4" /> {t.label}
               <span className={`rounded-full px-1.5 text-[11px] ${on ? "bg-white/20" : "bg-slate-100 text-slate-500"}`}>{n}</span>
             </button>
           );
@@ -608,7 +618,7 @@ function EmptyState({
 }) {
   return (
     <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white px-6 py-16 text-center">
-      <span className="text-5xl">{filtered ? "🔎" : section.icon}</span>
+      <Icon name={filtered ? "search" : iconFor(section.icon)} className="h-12 w-12 text-emerald-700" />
       <h3 className="mt-4 text-lg font-bold text-slate-900">{filtered ? "لا توجد نتائج مطابقة" : `لا يوجد ${section.itemLabel} بعد`}</h3>
       <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500">
         {filtered ? "جرّبي تعديل كلمات البحث أو إزالة الفلاتر." : `كوني أول من يضيف ${section.itemLabel} في هذا القسم ويشاركه مع زميلاتها.`}
