@@ -1,7 +1,7 @@
 type IconName =
   | "sparkles" | "search" | "home" | "puzzle" | "film" | "letters" | "backpack"
   | "star" | "user" | "folder" | "brain" | "sprout" | "toolbox" | "key"
-  | "mail" | "shield" | "book" | "plus" | "handshake" | "lock" | "megaphone" | "menu";
+  | "mail" | "shield" | "book" | "plus" | "handshake" | "lock" | "megaphone" | "menu" | "expand";
 
 const PATHS: Record<IconName, string> = {
   sparkles: "M12 3l1.8 4.6L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.9L12 3zM18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z",
@@ -26,6 +26,7 @@ const PATHS: Record<IconName, string> = {
   lock: "M12 3a4 4 0 014 4v2h1a1 1 0 011 1v9a1 1 0 01-1 1H7a1 1 0 01-1-1v-9a1 1 0 011-1h1V7a4 4 0 014-4zm0 2a2 2 0 00-2 2v2h4V7a2 2 0 00-2-2zm0 8a1.5 1.5 0 011 2.6V18h-2v-2.4A1.5 1.5 0 0112 13z",
   megaphone: "M4 10v4a1 1 0 001 1h2l3 4h2v-4h1l6 3V5l-6 3H5a1 1 0 00-1 1z",
   menu: "M4 7h16v2H4V7zm0 5h16v2H4v-2zm0 5h16v2H4v-2z",
+  expand: "M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z",
 };
 
 export function Icon({ name, className = "h-5 w-5" }: { name: IconName | string; className?: string }) {

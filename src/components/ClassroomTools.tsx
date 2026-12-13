@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { TeacherTask } from "@/db/schema";
 import { useToast } from "./Toast";
@@ -9,18 +10,18 @@ import { ReadingCheck } from "./ReadingCheck";
 type Phase = { name: string; minutes: number; icon: string };
 const PRESETS: Record<string, Phase[]> = {
   "حصة 45 دقيقة": [
-    { name: "تمهيد ولقاء صباحي", minutes: 5, icon: "👋" },
-    { name: "شرح مباشر", minutes: 10, icon: "🧑‍🏫" },
+    { name: "تمهيد ولقاء صباحي", minutes: 5, icon: "user" },
+    { name: "شرح مباشر", minutes: 10, icon: "user" },
     { name: "محطة 1", minutes: 7, icon: "1️⃣" },
     { name: "محطة 2", minutes: 7, icon: "2️⃣" },
     { name: "محطة 3", minutes: 7, icon: "3️⃣" },
-    { name: "تقويم وختام", minutes: 5, icon: "✅" },
+    { name: "تقويم وختام", minutes: 5, icon: "star" },
   ],
   "حصة علاجية 30 دقيقة": [
-    { name: "لعبة وعي صوتي", minutes: 5, icon: "👂" },
-    { name: "تعليم الحرف بالحواس", minutes: 10, icon: "✋" },
-    { name: "تدريب في مجموعات", minutes: 10, icon: "👭" },
-    { name: "قراءة وتقويم", minutes: 5, icon: "📖" },
+    { name: "لعبة وعي صوتي", minutes: 5, icon: "book" },
+    { name: "تعليم الحرف بالحواس", minutes: 10, icon: "plus" },
+    { name: "تدريب في مجموعات", minutes: 10, icon: "user" },
+    { name: "قراءة وتقويم", minutes: 5, icon: "book" },
   ],
   "قراءة موقوتة": [{ name: "قراءة موقوتة", minutes: 1, icon: "⏱️" }],
 };
@@ -111,7 +112,7 @@ function ClassTimer() {
       <div className={`mt-4 rounded-3xl p-6 text-center transition ${done ? "bg-emerald-600" : urgent ? "bg-rose-600" : "bg-slate-900"} text-white`}>
         {done ? (
           <>
-            <p className="text-5xl">🎉</p>
+            
             <p className="mt-2 text-2xl font-extrabold">انتهت الحصة! أحسنتنّ</p>
           </>
         ) : (
@@ -140,14 +141,14 @@ function ClassTimer() {
           ⏭ المرحلة التالية
         </button>
         <button onClick={() => reset()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">↺ إعادة</button>
-        <button onClick={() => boxRef.current?.requestFullscreen?.()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">⛶ ملء الشاشة</button>
+        <button onClick={() => boxRef.current?.requestFullscreen?.()} className="rounded-2xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Icon name="expand" className="h-4 w-4" /></button>
       </div>
 
       <ol className="mt-4 grid gap-2 sm:grid-cols-2">
         {phases.map((p, i) => (
           <li key={i} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${i === cur ? "border-emerald-400 bg-emerald-50" : i < cur ? "border-slate-100 text-slate-400" : "border-slate-200"}`}>
             <button onClick={() => jump(i)} className="flex flex-1 items-center gap-2 text-right">
-              <span>{i < cur ? "✔️" : p.icon}</span>
+              <span>{i < cur ? <Icon name="star" className="h-4 w-4" /> : <Icon name={p.icon} className="h-4 w-4" />}</span>
               <span className="font-semibold">{p.name}</span>
             </button>
             <input
@@ -203,13 +204,13 @@ function RandomPicker() {
 
   return (
     <section className="rounded-3xl border border-amber-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold text-slate-900">🎯 الاختيار العشوائي</h2>
+      <h2 className="text-lg font-bold text-slate-900">الاختيار العشوائي</h2>
       <p className="text-xs text-slate-500">اكتبي الأسماء (اسم في كل سطر) — تُحفظ على جهازك فقط ولا تُرفع للمنصة.</p>
       <div className={`mt-3 grid min-h-[120px] place-items-center rounded-2xl bg-amber-50 p-4 text-center ${spinning ? "animate-pulse" : ""}`}>
         <p className="text-4xl font-black text-amber-700">{picked ?? "؟"}</p>
       </div>
       <button onClick={pick} disabled={!pool.length || spinning} className="mt-3 w-full rounded-2xl bg-amber-500 px-5 py-3 text-base font-bold text-white hover:bg-amber-600 disabled:opacity-50">
-        {pool.length ? "🎲 اختاري متعلمة" : list.length ? "تم اختيار الجميع" : "أضيفي الأسماء أولاً"}
+        {pool.length ? "اختاري متعلمة" : list.length ? "تم اختيار الجميع" : "أضيفي الأسماء أولاً"}
       </button>
       <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
         <label className="flex items-center gap-1.5">
@@ -279,7 +280,7 @@ function TasksBoard({ loggedIn, initial }: { loggedIn: boolean; initial: Teacher
   return (
     <section className="rounded-3xl border border-indigo-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900">✅ مهامي</h2>
+        <h2 className="text-lg font-bold text-slate-900">مهامي</h2>
         {loggedIn && open.length > 0 && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700">{open.length} مهمة متبقية</span>}
       </div>
       {!loggedIn ? (
@@ -295,7 +296,7 @@ function TasksBoard({ loggedIn, initial }: { loggedIn: boolean; initial: Teacher
             <button className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">إضافة</button>
           </form>
           {items.length === 0 ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">لا توجد مهام بعد — أضيفي أول مهمة 📝</p>
+            <p className="mt-4 rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">لا توجد مهام بعد — أضيفي أول مهمة</p>
           ) : (
             <ul className="mt-4 space-y-2">
               {[...open, ...finished].map((t) => {
@@ -321,7 +322,7 @@ export function ClassroomTools({ loggedIn, initialTasks }: { loggedIn: boolean; 
   return (
     <div className="animate-fade-up space-y-6">
       <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
-        <h1 className="text-2xl font-extrabold text-slate-900">🧰 أدوات الحصة</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900">أدوات الحصة</h1>
         <p className="mt-1 text-sm text-slate-600">مؤقت الحصة المدمجة والمجموعات الدوارة، الفحص السريع للقرائية، اختيار عشوائي عادل للمشاركة، وقائمة مهامك اليومية.</p>
       </div>
       <ClassTimer />

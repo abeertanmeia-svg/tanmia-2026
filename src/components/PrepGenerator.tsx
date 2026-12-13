@@ -304,7 +304,7 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
           disabled={!ready || busy}
           className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 text-base font-extrabold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700 disabled:opacity-40 disabled:shadow-none"
         >
-          {busy ? "جارٍ إعداد التحضير…" : "✨ إعداد التحضير"}
+          {busy ? "جارٍ إعداد التحضير…" : "إعداد التحضير"}
         </button>
         {!ready && <p className="text-center text-xs text-slate-500">اكتبي عنوان الدرس، واختاري المادة وصفًا واحدًا على الأقل.</p>}
         <p className="text-center text-[11px] leading-relaxed text-slate-400">
@@ -331,7 +331,7 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
               onClick={() => window.print()}
               className="min-h-[48px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
             >
-              🖨️ طباعة / حفظ PDF
+              طباعة / حفظ PDF
             </button>
             <button
               type="button"
@@ -339,14 +339,14 @@ export function PrepGenerator({ loggedIn, aiEnabled }: { loggedIn: boolean; aiEn
               disabled={saving || savedId !== null}
               className="min-h-[48px] rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
             >
-              {saving ? "جارٍ الحفظ…" : savedId ? "محفوظ في المكتبة ✓" : "💾 احفظي في المكتبة"}
+              {saving ? "جارٍ الحفظ…" : savedId ? "محفوظ في المكتبة ✓" : "احفظي في المكتبة"}
             </button>
             <button
               type="button"
               onClick={copy}
               className="min-h-[48px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
             >
-              📋 نسخ التحضير
+              نسخ التحضير
             </button>
             <button
               type="button"
