@@ -33,6 +33,13 @@ export default async function AppsPage() {
         <h1 className="text-2xl font-extrabold text-slate-900">🧩 التطبيقات والموارد</h1>
         <p className="mt-1 text-sm text-slate-600">تطبيقات المبادرة وروابطها. الحالة تُحدّث بعد الاختبار الفعلي (فتح + تنقل + حفظ + إعادة فتح + طباعة + مشاركة).</p>
       </div>
+      <div className="grid gap-3 md:grid-cols-2">
+        <a href="/apps/tawasol-arabic.html" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 transition hover:border-teal-400">
+          <p className="font-bold text-slate-900">منصة تواصل التفاعلية — اللغة العربية</p>
+          <p className="text-xs text-slate-600">٢٨ حرفًا وأقسام كاملة و١٠١ صفحة للتحضير والتدريس، تفتح بدون تسجيل.</p>
+          <span className="mt-2 inline-block rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-bold text-white">افتحي التطبيق ↗</span>
+        </a>
+      </div>
       <PublicApps items={items} />
     </div>
   );
