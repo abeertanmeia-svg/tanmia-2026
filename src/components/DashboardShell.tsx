@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { SECTIONS, colorClasses } from "@/lib/sections";
@@ -32,7 +33,7 @@ export function DashboardShell({
   const nav = (
     <nav className="flex h-full flex-col">
       <Link href="/dashboard" className="flex items-center gap-3 px-5 py-5" onClick={() => setOpen(false)}>
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-lg text-white">✨</span>
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white"><Icon name="sparkles" className="h-5 w-5" /></span>
         <div>
           <p className="font-display text-lg leading-tight text-slate-900">معلمات مبدعات</p>
           <p className="text-[11px] text-slate-500">بالذكاء الاصطناعي</p>
@@ -42,17 +43,17 @@ export function DashboardShell({
       <form action="/dashboard/search" className="px-3 pb-3" onSubmit={() => setOpen(false)}>
         <input
           name="q"
-          placeholder="🔍 ابحثي في كل الأقسام..."
+          placeholder="ابحثي في كل الأقسام..."
           className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-indigo-400 focus:bg-white"
         />
       </form>
 
       <div className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
-        <NavLink href="/dashboard" active={pathname === "/dashboard"} onClick={() => setOpen(false)} icon="🏠" label="الرئيسية" />
-        <NavLink href="/dashboard/assistant" active={pathname.startsWith("/dashboard/assistant")} onClick={() => setOpen(false)} icon="✨" label="مساعد المعلمة الذكي" highlight />
-        <NavLink href="/dashboard/preparation/prep" active={pathname.startsWith("/dashboard/preparation/prep")} onClick={() => setOpen(false)} icon="🧩" label="مولّد التحضير متعدد الصفوف" />
-        <NavLink href="/dashboard/videos" active={pathname.startsWith("/dashboard/videos")} onClick={() => setOpen(false)} icon="🎬" label="فصلنا — دروس بالفيديو" />
-        <NavLink href="/dashboard/kalimati" active={pathname.startsWith("/dashboard/kalimati")} onClick={() => setOpen(false)} icon="🔤" label="كلماتي — تدريبات عربية" />
+        <NavLink href="/dashboard" active={pathname === "/dashboard"} onClick={() => setOpen(false)} icon="home" label="الرئيسية" />
+        <NavLink href="/dashboard/assistant" active={pathname.startsWith("/dashboard/assistant")} onClick={() => setOpen(false)} icon="sparkles" label="مساعد المعلمة الذكي" highlight />
+        <NavLink href="/dashboard/preparation/prep" active={pathname.startsWith("/dashboard/preparation/prep")} onClick={() => setOpen(false)} icon="puzzle" label="مولّد التحضير متعدد الصفوف" />
+        <NavLink href="/dashboard/videos" active={pathname.startsWith("/dashboard/videos")} onClick={() => setOpen(false)} icon="film" label="فصلنا — دروس بالفيديو" />
+        <NavLink href="/dashboard/kalimati" active={pathname.startsWith("/dashboard/kalimati")} onClick={() => setOpen(false)} icon="letters" label="كلماتي — تدريبات عربية" />
         <a
           href="/iqra-app.html"
           target="_blank"
@@ -60,20 +61,20 @@ export function DashboardShell({
           onClick={() => setOpen(false)}
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
         >
-          <span className="text-base">🎒</span>
+          <Icon name="backpack" className="h-[18px] w-[18px]" />
           <span className="flex-1">أقرأ وأكتب — نسخة الطالب</span>
           <span className="text-[11px] text-slate-400">↗</span>
         </a>
-        <NavLink href="/dashboard/saved" active={pathname.startsWith("/dashboard/saved")} onClick={() => setOpen(false)} icon="⭐" label="محفوظاتي" />
-        <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="👤" label="حسابي ومشاركاتي" />
-        <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "🗂️" : "🧩"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />
-        <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="🧠" label="بنك البرومبتات" />
-        <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="🌱" label="دليل من الحرف إلى الإبداع" />
-        <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="🧰" label="أدوات الحصة" />
-        <NavLink href="/dashboard/admin/control" active={pathname.startsWith("/dashboard/admin/control")} onClick={() => setOpen(false)} icon="🗝️" label="كنترول الامتحانات" />
-        <NavLink href="/dashboard/forms" active={pathname.startsWith("/dashboard/forms")} onClick={() => setOpen(false)} icon="📨" label="الاستمارات" />
+        <NavLink href="/dashboard/saved" active={pathname.startsWith("/dashboard/saved")} onClick={() => setOpen(false)} icon="star" label="محفوظاتي" />
+        <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="user" label="حسابي ومشاركاتي" />
+        <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "folder" : "puzzle"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />
+        <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="brain" label="بنك البرومبتات" />
+        <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="sprout" label="دليل من الحرف إلى الإبداع" />
+        <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="toolbox" label="أدوات الحصة" />
+        <NavLink href="/dashboard/admin/control" active={pathname.startsWith("/dashboard/admin/control")} onClick={() => setOpen(false)} icon="key" label="كنترول الامتحانات" />
+        <NavLink href="/dashboard/forms" active={pathname.startsWith("/dashboard/forms")} onClick={() => setOpen(false)} icon="mail" label="الاستمارات" />
         {user?.role === "admin" && (
-          <NavLink href="/dashboard/manage" active={pathname.startsWith("/dashboard/manage")} onClick={() => setOpen(false)} icon="🛡️" label="لوحة الإدارة" badge={pending} />
+          <NavLink href="/dashboard/manage" active={pathname.startsWith("/dashboard/manage")} onClick={() => setOpen(false)} icon="shield" label="لوحة الإدارة" badge={pending} />
         )}
         <p className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-wide text-slate-400">الأقسام</p>
         {SECTIONS.map((s) => {
@@ -151,10 +152,10 @@ export function DashboardShell({
             className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700"
             aria-label="فتح القائمة"
           >
-            ☰
+            <Icon name="menu" className="h-5 w-5" />
           </button>
           <p className="flex-1 text-sm font-bold text-slate-900">معلمات مبدعات بالذكاء الاصطناعي</p>
-          <Link href="/dashboard/search" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700" aria-label="بحث">🔍</Link>
+          <Link href="/dashboard/search" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700" aria-label="بحث"><Icon name="search" className="h-5 w-5" /></Link>
           {!user && (
             <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">
               دخول
@@ -169,9 +170,7 @@ export function DashboardShell({
             className="grid h-7 w-7 place-items-center rounded-lg text-xs text-slate-300 transition hover:bg-slate-100 hover:text-slate-500"
             aria-label="لوحة الإدارة"
             title="لوحة الإدارة"
-          >
-            🔒
-          </Link>
+          ><Icon name="lock" className="h-4 w-4" /></Link>
         </footer>
       </div>
 
@@ -211,7 +210,7 @@ function NavLink({
             : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
       }`}
     >
-      <span className="text-base">{icon}</span>
+      <Icon name={icon} className="h-[18px] w-[18px] shrink-0" />
       <span className="flex-1">{label}</span>
       {badge !== undefined && badge > 0 && (
         <span className={`rounded-full px-2 py-0.5 text-[11px] ${active ? "bg-white text-indigo-700" : "bg-slate-100 text-slate-500"}`}>
@@ -225,11 +224,11 @@ function NavLink({
 
 function BottomNav({ pathname, loggedIn }: { pathname: string; loggedIn: boolean }) {
   const items = [
-    { href: "/dashboard", label: "الرئيسية", icon: "🏠", active: pathname === "/dashboard" },
-    { href: "/dashboard/sections", label: "الأقسام", icon: "📚", active: pathname.startsWith("/dashboard/sections") || /^\/dashboard\/(preparation|literacy|multilevel|classroom|strategies|admin\b|aids|games|inspiration)/.test(pathname) },
-    { href: "/dashboard/new", label: "إضافة", icon: "➕", active: false, fab: true },
-    { href: "/dashboard/exchange", label: "المنتدى", icon: "🤝", active: pathname.startsWith("/dashboard/exchange") },
-    { href: loggedIn ? "/dashboard/profile" : "/login?next=%2Fdashboard%2Fprofile", label: loggedIn ? "حسابي" : "دخول", icon: "👤", active: pathname.startsWith("/dashboard/profile") },
+    { href: "/dashboard", label: "الرئيسية", icon: "home", active: pathname === "/dashboard" },
+    { href: "/dashboard/sections", label: "الأقسام", icon: "book", active: pathname.startsWith("/dashboard/sections") || /^\/dashboard\/(preparation|literacy|multilevel|classroom|strategies|admin\b|aids|games|inspiration)/.test(pathname) },
+    { href: "/dashboard/new", label: "إضافة", icon: "plus", active: false, fab: true },
+    { href: "/dashboard/exchange", label: "المنتدى", icon: "handshake", active: pathname.startsWith("/dashboard/exchange") },
+    { href: loggedIn ? "/dashboard/profile" : "/login?next=%2Fdashboard%2Fprofile", label: loggedIn ? "حسابي" : "دخول", icon: "user", active: pathname.startsWith("/dashboard/profile") },
   ];
   return (
     <nav className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
