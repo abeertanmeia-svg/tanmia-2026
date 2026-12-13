@@ -130,6 +130,18 @@ export default async function HomePage() {
             <p className="font-bold text-indigo-700">متابعة الفصل (بدون أسماء)</p>
             <p className="text-sm text-slate-600">تسجيل أعداد الواجب والاختبار والدعم الإضافي لكل صف، بدون أي أسماء.</p>
           </a>
+          <a href="/posters" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 hover:bg-amber-100 md:col-span-2">
+            <p className="font-bold text-amber-700">بوسترات سلسلة الصف (6 بوسترات جاهزة للطباعة)</p>
+            <p className="text-sm text-slate-600">إدارة الحصة وفوضى الحصة: ترتيب الفصل، روتين الانتقال، تجميع الكراسات، وسبورة واحدة لثلاثة مستويات.</p>
+          </a>
+          <a href="/references" className="rounded-2xl border border-teal-200 bg-teal-50 p-4 hover:bg-teal-100 md:col-span-2">
+            <p className="font-bold text-teal-700">مراجع للمعلمات (تحضير وتوزيع المنهج)</p>
+            <p className="text-sm text-slate-600">توزيع منهج اللغة العربية للصفوف الأول والثاني والثالث، وتحضير لغة عربية، وتحضير تربية دينية، وتحضير رياضيات لصفوف متعددة المستويات — تفتح على الموبايل وتتطبع على A4.</p>
+          </a>
+          <a href="/games" className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 hover:bg-indigo-100">
+            <p className="font-bold text-indigo-700">ألعاب فصلنا على Mable (5 ألعاب)</p>
+            <p className="text-sm text-slate-600">مقاطع الكلمات، غابة الحروف، جدول الضرب، مكونات الأعداد، وحروف الجر — تفتح من الموبايل بدون تحميل.</p>
+          </a>
           <a href="/tools/experiences.html" className="rounded-2xl border border-indigo-100 bg-white p-4 hover:bg-indigo-50">
             <p className="font-bold text-indigo-700">تجارب المعلمات مع الذكاء الاصطناعي</p>
             <p className="text-sm text-slate-600">اقرئي تجارب زميلاتك وشاركي تجربتك.</p>
