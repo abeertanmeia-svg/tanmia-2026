@@ -1,3 +1,4 @@
+import { getCurrentUser } from "@/lib/auth";
 import { buildUserPrompt, getTask, offlineTemplate, SYSTEM_PROMPT, type AssistantInput } from "@/lib/assistant";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,10 @@ async function callOpenAI(key: string, user: string): Promise<string> {
 }
 
 export async function POST(req: Request) {
+  const sessionUser = await getCurrentUser().catch(() => null);
+  if (!sessionUser) {
+    return Response.json({ error: "سجّلي الدخول أولًا لاستخدام الأداة." }, { status: 401 });
+  }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (limited(ip)) return Response.json({ error: "طلبات كثيرة خلال دقيقة واحدة، انتظري قليلاً ثم حاولي مجدداً." }, { status: 429 });
 

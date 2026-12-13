@@ -1,6 +1,7 @@
 import pg from "pg";
 import { readFileSync } from "fs";
-const c = new pg.Client({ connectionString: process.env.DATABASE_URL || "postgresql://postgres:postgres@127.0.0.1:5432/app_db" });
+if (!process.env.DATABASE_URL) { console.error("DATABASE_URL is required"); process.exit(1); }
+const c = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await c.connect();
 const html = readFileSync(new URL("./rocket-game.html", import.meta.url));
 const title = "🚀 صاروخ جدول الضرب — لعبة تفاعلية تعمل بدون إنترنت";

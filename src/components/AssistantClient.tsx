@@ -157,7 +157,7 @@ export function AssistantClient({ loggedIn, aiEnabled }: { loggedIn: boolean; ai
   return (
     <div className="animate-fade-up space-y-6">
       <div className="overflow-hidden rounded-3xl bg-gradient-to-l from-indigo-600 via-violet-600 to-fuchsia-600 p-6 text-white shadow-xl md:p-8">
-        <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold">✨ مجاني · متاح للجميع دون تسجيل</span>
+        <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold">✨ مجاني · سجّلي الدخول للاستخدام</span>
         <h1 className="mt-3 text-2xl font-extrabold md:text-3xl">مساعد المعلمة الذكي</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/90">
           أفكار عملية وتحضيرات وأنشطة وألعاب وخطط علاجية بخطوات واضحة تناسب فصول التعليم المجتمعي متعددة المستويات — ثم احفظيها في المكتبة بنقرة لتستفيد زميلاتك.

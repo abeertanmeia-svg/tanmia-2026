@@ -75,7 +75,7 @@ export default async function HomePage() {
             </Link>
           )}
         </div>
-        <p className="mt-4 text-xs text-slate-500">التصفح متاح للجميع بدون تسجيل — التسجيل مطلوب فقط للإضافة والتعليق.</p>
+        <p className="mt-4 text-xs text-slate-500">التصفح متاح للجميع بدون تسجيل — سجّلي الدخول لاستخدام أدوات التوليد أو لإضافة المحتوى والتعليق.</p>
         <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
           <span className="inline-flex items-center gap-1.5 align-middle"><Icon name="lock" className="h-4 w-4" /><b>خصوصية الأطفال أولًا:</b></span> لا نجمع بيانات شخصية للأطفال، ولا نعرض أو نلمّح إلى الظروف الأسرية أو الاجتماعية أو الاقتصادية لأي طفل.
         </div>
@@ -86,7 +86,7 @@ export default async function HomePage() {
           <Link href="/dashboard/assistant" className="rounded-3xl bg-gradient-to-l from-indigo-600 to-violet-600 p-6 text-white shadow-xl transition hover:-translate-y-1">
             <p className="text-indigo-600"><Icon name="sparkles" className="mx-auto h-9 w-9" /></p>
             <h3 className="mt-3 text-lg font-bold">مساعد المعلمة الذكي</h3>
-            <p className="mt-1 text-sm text-white/90">تحضير دروس وأوراق عمل وألعاب وخطط علاجية — متاح للجميع دون تسجيل.</p>
+            <p className="mt-1 text-sm text-white/90">تحضير دروس وأوراق عمل وألعاب وخطط علاجية — سجّلي الدخول لتوليد المحتوى.</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold">ابدئي الاستخدام<Icon name="next" className="h-3.5 w-3.5" /></span>
           </Link>
           <Link href="/dashboard/guide" className="rounded-3xl border border-rose-200 bg-rose-50 p-6 transition hover:-translate-y-1 hover:shadow-lg">

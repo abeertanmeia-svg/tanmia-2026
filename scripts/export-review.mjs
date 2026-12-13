@@ -18,7 +18,7 @@ const SECTIONS = [
 const FORMS = [["teacher", "استمارة المعلمة"], ["ngo", "استمارة الجمعية"], ["student", "استمارة الطالب"], ["parent", "استمارة ولي الأمر"], ["feedback", "ملاحظات المنصة"]];
 
 async function login(email) {
-  const r = await fetch(`${BASE}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password: "123456" }) });
+  const r = await fetch(`${BASE}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password: process.env.REVIEW_PASSWORD }) });
   const c = r.headers.get("set-cookie") || "";
   return c.split(";")[0];
 }

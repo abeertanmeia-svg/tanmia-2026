@@ -4,11 +4,6 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { GOVERNORATES } from "@/lib/sections";
 
-const DEMO = [
-  { label: "دخول سريع كمنسقة", email: "mona@teachers.ai", icon: "👩‍💼" },
-  { label: "دخول سريع كمعلمة", email: "sara@teachers.ai", icon: "👩‍🏫" },
-];
-
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/dashboard";
@@ -51,33 +46,6 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <div className="space-y-5">
-      {mode === "login" && process.env.NEXT_PUBLIC_SHOW_DEMO === "1" && (
-        <div className="space-y-2">
-          {DEMO.map((d) => (
-            <button
-              key={d.email}
-              type="button"
-              disabled={loading !== null}
-              onClick={() => send("login", { email: d.email, password: process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "" }, d.email)}
-              className="flex w-full items-center justify-between rounded-2xl border-2 border-indigo-100 bg-indigo-50 px-4 py-3 text-sm font-bold text-indigo-800 transition hover:border-indigo-300 hover:bg-indigo-100 disabled:opacity-60"
-            >
-              <span className="flex items-center gap-2">
-                <span className="text-xl">{d.icon}</span> {d.label}
-              </span>
-              {loading === d.email ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-300 border-t-indigo-700" />
-              ) : (
-                <span>←</span>
-              )}
-            </button>
-          ))}
-          <div className="flex items-center gap-3 py-1 text-xs text-slate-400">
-            <span className="h-px flex-1 bg-slate-200" />
-            أو بحسابك الخاص
-            <span className="h-px flex-1 bg-slate-200" />
-          </div>
-        </div>
-      )}
 
       <form onSubmit={onSubmit} className="space-y-4">
         {mode === "register" && (

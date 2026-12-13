@@ -1,3 +1,4 @@
+import { getCurrentUser } from "@/lib/auth";
 import { aiConfigured, callModel, parseJsonLoose } from "@/lib/ai";
 import {
   buildPrepPrompt,
@@ -19,6 +20,10 @@ const SYSTEM_PROMPT = `أنتِ خبيرة مناهج وطرائق تدريس ف
 - أخرجي JSON صحيحًا فقط بلا أي نص خارجه.`;
 
 export async function POST(req: Request) {
+  const sessionUser = await getCurrentUser().catch(() => null);
+  if (!sessionUser) {
+    return Response.json({ error: "سجّلي الدخول أولًا لاستخدام الأداة." }, { status: 401 });
+  }
   const ip = clientIp(req);
   try {
     const limit = await hitLimit(`prep:${ip}`, 40, 60 * 60 * 1000);
