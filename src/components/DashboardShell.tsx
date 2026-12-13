@@ -241,7 +241,7 @@ function BottomNav({ pathname, loggedIn }: { pathname: string; loggedIn: boolean
               </Link>
             ) : (
               <Link href={it.href} className={`flex w-full flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${it.active ? "text-indigo-700" : "text-slate-500"}`}>
-                <span className={`text-xl ${it.active ? "" : "grayscale"}`}>{it.icon}</span>
+                <Icon name={it.icon} className={`h-6 w-6 ${it.active ? "" : "opacity-60"}`} />
                 {it.label}
               </Link>
             )}
