@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Icon } from "@/components/Icons";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="noopener noreferrer"
           className="block bg-emerald-600 px-4 py-2 text-center text-sm font-bold text-white hover:bg-emerald-700"
         >
-          📢 تابعي قناتنا على واتساب
+          <Icon name="megaphone" className="h-4 w-4" /> تابعي قناتنا على واتساب
         </a>
         {children}
       </body>
