@@ -379,16 +379,16 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
           </div>
           <div className="flex flex-wrap gap-2">
             <button onClick={openQuick} className={`rounded-2xl ${c.bg} px-5 py-2.5 text-sm font-bold text-white shadow-lg transition hover:brightness-110`}>
-              ⬆ إضافة ملف إلى القسم
+              <Icon name="plus" className="inline h-4 w-4 align-[-2px]" /> إضافة ملف إلى القسم
             </button>
             <button onClick={openCreate} className="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">
-              ✍️ مورد مفصّل
+              <Icon name="book" className="inline h-4 w-4 align-[-2px]" /> مورد مفصّل
             </button>
             <a
               href={`/dashboard/assistant?task=${SECTION_TASK[section.slug]}`}
               className="rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-110"
             >
-              ✨ مساعد هذا القسم
+              <Icon name="sparkles" className="inline h-4 w-4 align-[-2px]" /> مساعد هذا القسم
             </a>
           </div>
         </div>
@@ -397,7 +397,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
       {section.slug === "literacy" && (
         <a href="/dashboard/guide" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-white px-5 py-4 shadow-sm transition hover:shadow-md">
           <span className="flex items-center gap-3">
-            <span className="text-2xl">🌱</span>
+            <Icon name="sprout" className="h-6 w-6 text-emerald-700" />
             <span>
               <span className="block font-bold text-slate-900">دليل خطة العلاج المتكاملة: من الحرف إلى الإبداع</span>
               <span className="block text-xs text-slate-500">الدليل المرجعي الكامل للمبادرة — 17 فصلاً قابلة للطباعة</span>
@@ -410,7 +410,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
       {section.slug === "ai" && (
         <a href="/dashboard/prompts" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-fuchsia-200 bg-white px-5 py-4 shadow-sm transition hover:shadow-md">
           <span className="flex items-center gap-3">
-            <span className="text-2xl">🧠</span>
+            <Icon name="brain" className="h-6 w-6 text-emerald-700" />
             <span>
               <span className="block font-bold text-slate-900">بنك البرومبتات</span>
               <span className="block text-xs text-slate-500">أوامر جاهزة للنسخ: تحضير، قصص من البيئة الريفية، قرائية، تقييم، تصميم بطاقات</span>
@@ -434,7 +434,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
 
       {/* File-type chips */}
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {[{ key: "" as const, label: "الكل", icon: "📚" }, ...FILE_TYPES].map((t) => {
+        {[{ key: "" as const, label: "الكل", icon: "book" }, ...FILE_TYPES].map((t) => {
           const n = t.key ? counts[t.key] : counts.all;
           const on = fileType === t.key;
           return (
@@ -462,11 +462,11 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
             placeholder="ابحثي بالعنوان أو الوسم أو اسم المعلمة..."
             className={`${input} w-full pr-10`}
           />
-          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="search" className="h-4 w-4" /></span>
         </div>
         {Object.keys(subjectCounts).length > 0 && (
           <select value={subject} onChange={(e) => selectSubject(e.target.value)} className={input} aria-label="المادة الدراسية">
-            <option value="">📘 كل المواد</option>
+            <option value="">كل المواد</option>
             {Object.entries(subjectCounts).map(([sub, n]) => (
               <option key={sub} value={sub}>{sub} ({n})</option>
             ))}
@@ -474,7 +474,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
         )}
         {Object.keys(gradeCounts).length > 0 && (
           <select value={grade} onChange={(e) => selectGrade(e.target.value)} className={input} aria-label="المرحلة">
-            <option value="">🎒 كل الصفوف</option>
+            <option value="">كل الصفوف</option>
             {Object.entries(gradeCounts).map(([g, n]) => (
               <option key={g} value={g}>{g} ({n})</option>
             ))}
