@@ -40,7 +40,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white p-12 text-center">
           <p className="text-4xl">🤔</p>
           <p className="mt-2 font-bold text-slate-900">لا توجد نتائج</p>
-          <p className="mt-1 text-sm text-slate-500">جرّبي كلمة أقصر أو مرادفاً آخر.</p>
+          <p className="mt-1 text-sm text-slate-500">
+            {grade ? "مفيش موارد متسجلة للصف ده لحد دلوقتي — جرّبي كلمة بحث، أو اتصفحي الأقسام من لوحة المنصة." : "جرّبي كلمة أقصر أو مرادفاً آخر."}
+          </p>
+          <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm font-bold">
+            <a href="/dashboard" className="rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">افتحي لوحة المنصة</a>
+            <a href="/" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-slate-700 hover:bg-slate-50">الرئيسية</a>
+          </div>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

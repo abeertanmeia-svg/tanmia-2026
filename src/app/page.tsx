@@ -118,7 +118,6 @@ export default async function HomePage() {
             className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-base font-extrabold text-indigo-700 shadow-md hover:bg-indigo-50"
           >
             {PRIMARY.label}
-            <Icon name="next" className="h-4 w-4" />
           </Link>
           <p className="mt-2 text-xs text-white/80">{PRIMARY.hint}</p>
         </div>
