@@ -118,7 +118,7 @@ export function DashboardShell({
         ) : (
           <div className="rounded-2xl bg-indigo-50 p-3 text-center">
             <p className="text-xs font-semibold text-indigo-800">أنتِ تتصفحين كزائرة</p>
-            <p className="mt-1 text-[11px] text-indigo-600">سجّلي دخولك للإضافة والتعليق</p>
+            <p className="mt-1 text-[11px] text-indigo-600">الإضافة متاحة للمشرفات فقط</p>
             <Link
               href={`/login?next=${encodeURIComponent(pathname)}`}
               onClick={() => setOpen(false)}
