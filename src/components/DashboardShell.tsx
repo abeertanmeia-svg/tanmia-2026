@@ -67,6 +67,7 @@ export function DashboardShell({
           <span className="text-[11px] text-slate-400">↗</span>
         </a>
         <NavLink href="/dashboard/saved" active={pathname.startsWith("/dashboard/saved")} onClick={() => setOpen(false)} icon="star" label="محفوظاتي" />
+        {user && <NavLink href="/dashboard/library" active={pathname.startsWith("/dashboard/library")} onClick={() => setOpen(false)} icon="folder" label="مكتبة الملفات" />}
         <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="user" label="حسابي ومشاركاتي" />
         <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "folder" : "puzzle"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />
         <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="brain" label="بنك البرومبتات" />
