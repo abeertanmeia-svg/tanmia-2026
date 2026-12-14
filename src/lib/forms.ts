@@ -95,59 +95,6 @@ export const FORMS: FormDef[] = [
     ],
   },
   {
-    type: "student",
-    title: "استمارة رأي الطالب",
-    short: "استمارة الطالب",
-    audience: "رأي الطالب في التعلم والمدرسة",
-    icon: "🎒",
-    intro: "رأيك يهمنا! أخبرنا بما تحبه وما تجده صعباً.",
-    sections: [
-      {
-        title: "بيانات الطالب",
-        fields: [
-          { key: "name", label: "اسم الطالب", type: "text", required: true },
-          { key: "grade", label: "الصف الدراسي", type: "select", required: true, options: GRADES },
-          { key: "school", label: "اسم المدرسة", type: "text", required: true },
-        ],
-      },
-      {
-        title: "رأيك يهمنا",
-        fields: [
-          { key: "likes", label: "ما أكثر شيء تحبه في المدرسة أو التعلم؟", type: "textarea", required: true, placeholder: "مثل القراءة أو اللعب أو الأنشطة أو المعلمة..." },
-          { key: "hard", label: "ما الشيء الذي تجد صعوبة فيه وتحتاج مساعدة بشأنه؟", type: "textarea", required: true },
-          { key: "suggestion", label: "ما اقتراحك لتحسين المدرسة أو الأنشطة؟ (اختياري)", type: "textarea" },
-        ],
-      },
-    ],
-  },
-  {
-    type: "parent",
-    title: "استمارة رأي ولي الأمر",
-    short: "استمارة ولي الأمر",
-    audience: "رأي الأسرة واحتياجات الأبناء",
-    icon: "👨‍👩‍👧",
-    intro: "شاركونا رأيكم في الخدمة التعليمية واحتياجات أبنائكم.",
-    sections: [
-      {
-        title: "بيانات ولي الأمر والطالب",
-        fields: [
-          { key: "name", label: "اسم ولي الأمر", type: "text", required: true },
-          { key: "phone", label: "رقم التواصل", type: "tel", required: true },
-          { key: "student", label: "اسم الطالب / الطالبة", type: "text", required: true },
-          { key: "grade", label: "الصف الدراسي", type: "select", required: true, options: GRADES },
-          { key: "school", label: "اسم المدرسة", type: "text", required: true },
-        ],
-      },
-      {
-        title: "رأي ولي الأمر واحتياجات الطالب",
-        fields: [
-          { key: "opinion", label: "ما رأيكم في مستوى الخدمة التعليمية والتواصل مع المدرسة؟", type: "textarea", required: true },
-          { key: "needs", label: "ما الدعم أو الخدمات التي يحتاجها ابنكم/ابنتكم؟ (اختياري)", type: "textarea", placeholder: "مثل دعم القراءة والكتابة أو أنشطة أو متابعة..." },
-        ],
-      },
-    ],
-  },
-  {
     type: "feedback",
     title: "رأيك يهمنا",
     short: "رأيك يهمنا",

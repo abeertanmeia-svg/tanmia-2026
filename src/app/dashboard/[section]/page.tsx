@@ -40,12 +40,6 @@ const SECTION_BANNERS: Record<string, { href: string; icon: string; title: strin
     title: "فصلنا — دروس المنهج بالفيديو",
     text: "قناة فيديوهات الدروس: اختاري الصف والمادة، شاهدي الدرس، وشاركي درسك مع المعلمات.",
   }],
-  admin: [{
-    href: "/dashboard/admin/control",
-    icon: "🗝️",
-    title: "كنترول الامتحانات",
-    text: "نماذج الاختبارات، رصد الدرجات، وكشوف النتائج — خاصة بحسابك ولا تظهر لأحد غيرك.",
-  }],
 };
 
 export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {

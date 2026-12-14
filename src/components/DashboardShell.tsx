@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { SECTIONS, colorClasses } from "@/lib/sections";
+import { toArabicDigits } from "@/lib/digits";
 export type ShellUser = { id: number; name: string; role: "admin" | "teacher"; school: string | null };
 
 export function DashboardShell({
@@ -71,7 +72,6 @@ export function DashboardShell({
         <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="brain" label="بنك البرومبتات" />
         <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="sprout" label="دليل من الحرف إلى الإبداع" />
         <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="toolbox" label="أدوات الحصة" />
-        <NavLink href="/dashboard/admin/control" active={pathname.startsWith("/dashboard/admin/control")} onClick={() => setOpen(false)} icon="key" label="كنترول الامتحانات" />
         <NavLink href="/dashboard/forms" active={pathname.startsWith("/dashboard/forms")} onClick={() => setOpen(false)} icon="mail" label="الاستمارات" />
         {user?.role === "admin" && (
           <NavLink href="/dashboard/manage" active={pathname.startsWith("/dashboard/manage")} onClick={() => setOpen(false)} icon="shield" label="لوحة الإدارة" badge={pending} />
@@ -164,7 +164,7 @@ export function DashboardShell({
         </header>
         <main className="flex-1 px-4 pb-28 pt-6 md:px-8 md:py-8 lg:pb-8">{children}</main>
         <footer className="no-print mb-20 flex items-center justify-between border-t border-slate-200 px-4 py-4 md:px-8 lg:mb-0">
-          <p className="text-xs text-slate-400">منصة معلمات التعليم المجتمعي - مصر © {new Date().getFullYear()}</p>
+          <p className="text-xs text-slate-400">منصة معلمات التعليم المجتمعي - مصر © {toArabicDigits(new Date().getFullYear())}</p>
           <Link
             href={user?.role === "admin" ? "/dashboard/manage" : "/login?next=%2Fdashboard%2Fmanage"}
             className="grid h-7 w-7 place-items-center rounded-lg text-xs text-slate-300 transition hover:bg-slate-100 hover:text-slate-500"

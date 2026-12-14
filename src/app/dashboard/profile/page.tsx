@@ -19,7 +19,6 @@ export default async function ProfilePage() {
         <p className="mt-2 text-sm text-slate-500">سجّلي الدخول لتري مشاركاتك وتتابعي حالة اعتمادها. التصفح والتحميل متاح بدون حساب.</p>
         <div className="mt-5 flex justify-center gap-2">
           <Link href="/login?next=/dashboard/profile" className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white">تسجيل الدخول</Link>
-          <Link href="/register" className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700">حساب جديد</Link>
         </div>
       </div>
     );
