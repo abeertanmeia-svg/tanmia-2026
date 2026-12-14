@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SECTIONS, SCHOOL_SUBJECTS, colorClasses } from "@/lib/sections";
+import { SCHOOL_SUBJECTS, colorClasses } from "@/lib/sections";
 import { getCurrentUser } from "@/lib/auth";
 import { WHATSAPP_CHANNEL_URL, WHATSAPP_GROUP_URL } from "@/lib/forms";
 import { db } from "@/db";
@@ -195,7 +195,6 @@ export default async function HomePage() {
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {DOORS.map((d) => {
             const c = colorClasses[d.color] ?? colorClasses.indigo;
-            const section = SECTIONS.find((s) => `/dashboard/${s.slug}` === d.href);
             return (
               <Link
                 key={d.href}
@@ -205,7 +204,7 @@ export default async function HomePage() {
                 <span className={`grid h-10 w-10 place-items-center rounded-xl bg-white ${c.text}`}>
                   <Icon name={d.icon} className="h-5 w-5" />
                 </span>
-                <span className="text-base font-extrabold text-slate-900">{section?.short ?? d.title}</span>
+                <span className="text-base font-extrabold text-slate-900">{d.title}</span>
                 <span className="text-sm leading-relaxed text-slate-600">{d.desc}</span>
               </Link>
             );
