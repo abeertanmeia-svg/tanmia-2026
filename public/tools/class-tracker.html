@@ -37,7 +37,6 @@ button{padding:11px 14px;background:#1f6f5c;color:#fff;border:0;border-radius:10
       <div><label for="hwDone">أنجزن الواجب</label><input id="hwDone" type="number" min="0"></div>
     </div>
     <div class="row">
-      <div><label for="testAvg">متوسط الاختبار (من 10)</label><input id="testAvg" type="number" min="0" max="10" step="0.5"></div>
       <div><label for="needHelp">يحتجن دعمًا إضافيًا (عدد)</label><input id="needHelp" type="number" min="0"></div>
     </div>
     <button onclick="saveRow()">حفظ تسجيل اليوم</button>
@@ -56,21 +55,21 @@ const load=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
 function saveRow(){
   const row={date:new Date().toLocaleDateString('ar-EG'),cls:document.getElementById('cls').value,
     total:+document.getElementById('total').value||0,hwDone:+document.getElementById('hwDone').value||0,
-    testAvg:document.getElementById('testAvg').value,needHelp:+document.getElementById('needHelp').value||0};
+    needHelp:+document.getElementById('needHelp').value||0};
   if(row.hwDone>row.total){alert('عدد من أنجزن الواجب أكبر من عدد الطالبات');return;}
   const rows=load();rows.push(row);localStorage.setItem(KEY,JSON.stringify(rows));
-  ['total','hwDone','testAvg','needHelp'].forEach(id=>document.getElementById(id).value='');
+  ['total','hwDone','needHelp'].forEach(id=>document.getElementById(id).value='');
   render();
 }
 function render(){
   const rows=load();
   if(!rows.length){document.getElementById('summary').innerHTML='<p class="hint">لا توجد تسجيلات بعد.</p>';return;}
   const by={};
-  rows.forEach(r=>{by[r.cls]=by[r.cls]||{n:0,hw:0,tot:0,tests:[],help:0};const b=by[r.cls];b.n++;b.hw+=r.hwDone;b.tot+=r.total;b.help+=r.needHelp;if(r.testAvg!=='')b.tests.push(+r.testAvg);});
+  rows.forEach(r=>{by[r.cls]=by[r.cls]||{n:0,hw:0,tot:0,tests:[],help:0};const b=by[r.cls];b.n++;b.hw+=r.hwDone;b.tot+=r.total;b.help+=r.needHelp;});
   document.getElementById('summary').innerHTML=Object.entries(by).map(([c,b])=>{
     const pct=b.tot?Math.round(b.hw/b.tot*100):0;
-    const avg=b.tests.length?(b.tests.reduce((a,x)=>a+x,0)/b.tests.length).toFixed(1):'—';
-    return `<div class="stat"><span>الصف ${c}</span><span>الواجب: ${pct}% · متوسط الاختبار: ${avg} · دعم إضافي: ${b.help}</span></div>`;
+    
+    return `<div class="stat"><span>الصف ${c}</span><span>الواجب: ${pct}% · دعم إضافي: ${b.help}</span></div>`;
   }).join('');
 }
 function clearAll(){if(confirm('هل تريدين مسح كل التسجيلات؟')){localStorage.removeItem(KEY);render();}}
