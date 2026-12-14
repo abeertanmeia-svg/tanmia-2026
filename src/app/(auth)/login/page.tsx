@@ -6,7 +6,7 @@ export default function LoginPage() {
   return (
     <>
       <h1 className="text-2xl font-extrabold text-slate-900">مرحباً بك 👋</h1>
-      <p className="mb-6 mt-1 text-sm text-slate-500">سجّلي الدخول بحسابك لإضافة المحتوى والتعليق، أو تصفحي المنصة بدون تسجيل.</p>
+      <p className="mb-6 mt-1 text-sm text-slate-500">دخول المشرفات فقط. التصفح والأدوات متاحة للجميع بدون تسجيل.</p>
       <Suspense>
         <AuthForm />
       </Suspense>

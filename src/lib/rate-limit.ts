@@ -10,7 +10,8 @@ type Row = { count: number; window_start: Date };
  */
 export async function hitLimit(key: string, max: number, windowMs: number) {
   const secs = Math.floor(windowMs / 1000);
-  const res = await db.execute<Row>(sql`
+  try {
+    const res = await db.execute<Row>(sql`
     INSERT INTO auth_attempts AS a (key, count, window_start)
     VALUES (${key}, 1, now())
     ON CONFLICT (key) DO UPDATE SET
@@ -18,13 +19,22 @@ export async function hitLimit(key: string, max: number, windowMs: number) {
       window_start = CASE WHEN a.window_start < now() - make_interval(secs => ${secs}) THEN now() ELSE a.window_start END
     RETURNING count, window_start
   `);
-  const row = res.rows[0];
-  const elapsed = (Date.now() - new Date(row.window_start).getTime()) / 1000;
-  return { limited: row.count > max, retryAfterSec: Math.max(1, Math.ceil(secs - elapsed)) };
+    const row = res.rows[0];
+    if (!row) return { limited: false, retryAfterSec: 0 };
+    const elapsed = (Date.now() - new Date(row.window_start).getTime()) / 1000;
+    return { limited: row.count > max, retryAfterSec: Math.max(1, Math.ceil(secs - elapsed)) };
+  } catch {
+    // فشل الحد نفسه (الجدول غير موجود أو قاعدة البيانات متعطلة) لا يجب أن يمنع الدخول.
+    return { limited: false, retryAfterSec: 0 };
+  }
 }
 
 export async function clearLimit(key: string) {
-  await db.execute(sql`DELETE FROM auth_attempts WHERE key = ${key}`);
+  try {
+    await db.execute(sql`DELETE FROM auth_attempts WHERE key = ${key}`);
+  } catch {
+    // نفس المنطق: تعذّر التصفير لا يوقف تسجيل الدخول الناجح.
+  }
 }
 
 /**
