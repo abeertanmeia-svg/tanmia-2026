@@ -10,8 +10,12 @@ export function aiConfigured() {
 }
 
 async function callGeminiModel(key: string, model: string, system: string, user: string, json: boolean): Promise<string> {
+  // مهلة لكل محاولة: من غيرها ممكن الطلب يعلّق لحد ما الدالة تتقطع في السيرفر.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Number(process.env.AI_TIMEOUT_MS || 20000));
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
     method: "POST",
+    signal: controller.signal,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
@@ -23,6 +27,7 @@ async function callGeminiModel(key: string, model: string, system: string, user:
       },
     }),
   });
+  clearTimeout(timer);
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
@@ -34,7 +39,7 @@ async function callGeminiModel(key: string, model: string, system: string, user:
  * نماذج جوجل بتتقفل أو تترفض مؤقتًا (404 للتقاعد، 503 لضغط الطلبات).
  * فبنجرّب سلسلة نماذج بالترتيب: المحدد في البيئة (أو الافتراضي) ثم البدائل.
  */
-const GEMINI_FALLBACKS = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-2.5-flash-lite"];
+const GEMINI_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
 
 async function callGemini(key: string, system: string, user: string, json: boolean): Promise<string> {
   const preferred = process.env.GEMINI_MODEL || "gemini-2.5-flash";
