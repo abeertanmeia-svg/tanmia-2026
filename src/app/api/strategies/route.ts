@@ -57,7 +57,9 @@ export async function POST(req: Request) {
       games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : fallback.games,
     };
     return Response.json(result);
-  } catch {
+  } catch (err) {
+    // نسجّل السبب في سجلات السيرفر (بدون أي مفتاح) حتى يمكن تشخيص فشل التوليد.
+    console.error("strategies: model call failed", err instanceof Error ? err.message.slice(0, 300) : "unknown");
     const fallback = offlineStrategy(input);
     return Response.json({
       ...fallback,
