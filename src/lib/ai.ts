@@ -9,8 +9,7 @@ export function aiConfigured() {
   return Boolean(process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY);
 }
 
-async function callGemini(key: string, system: string, user: string, json: boolean): Promise<string> {
-  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+async function callGeminiModel(key: string, model: string, system: string, user: string, json: boolean): Promise<string> {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -29,6 +28,29 @@ async function callGemini(key: string, system: string, user: string, json: boole
   const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
   if (!text) throw new Error("Empty Gemini response");
   return text;
+}
+
+/**
+ * نماذج جوجل بتتقفل أو تترفض مؤقتًا (404 للتقاعد، 503 لضغط الطلبات).
+ * فبنجرّب سلسلة نماذج بالترتيب: المحدد في البيئة (أو الافتراضي) ثم البدائل.
+ */
+const GEMINI_FALLBACKS = ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-2.5-flash-lite"];
+
+async function callGemini(key: string, system: string, user: string, json: boolean): Promise<string> {
+  const preferred = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const chain = [preferred, ...GEMINI_FALLBACKS.filter((m) => m !== preferred)];
+  let lastError: unknown = null;
+  for (const model of chain) {
+    try {
+      return await callGeminiModel(key, model, system, user, json);
+    } catch (err) {
+      lastError = err;
+      const message = err instanceof Error ? err.message : "";
+      // 401/403 تعني مشكلة في المفتاح نفسه، فمفيش فايدة من تجربة نموذج تاني.
+      if (message.startsWith("Gemini 401") || message.startsWith("Gemini 403")) break;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("Gemini failed");
 }
 
 async function callOpenAI(key: string, system: string, user: string, json: boolean): Promise<string> {
