@@ -41,6 +41,7 @@ const STEPS = [
 ];
 
 const QUICK = [
+  { href: "/dashboard/strategies", icon: "brain", title: "استراتيجيات الدرس", desc: "خطة وورقة عمل وأنشطة وألعاب" },
   { href: "/tools/prep-form.html", icon: "clipboard", title: "نموذج تحضير فارغ", desc: "صفحتان A4 للطباعة" },
   { href: "/posters", icon: "image", title: "بوسترات الفصل", desc: "١٠ بوسترات جاهزة" },
   { href: "/tools/clock-lesson.html", icon: "clock", title: "تعلّم الساعة", desc: "درس تفاعلي للصف الثالث" },
@@ -52,6 +53,7 @@ const READY: { href: string; title: string; desc: string; color: string; span?: 
   { href: "/apps", title: "تطبيقات المعلمات", desc: "تطبيقات إدارة الصف واللغة العربية والألعاب والتخطيط.", color: "indigo" },
   { href: "/wasael", title: "معمل الوسائل الحسية", desc: "٤٥ وسيلة حسابية جاهزة للعرض والطباعة.", color: "teal" },
   { href: "/games", title: "ألعاب فصلنا على Mable (٥ ألعاب)", desc: "مقاطع الكلمات، غابة الحروف، جدول الضرب، مكونات الأعداد، وحروف الجر — تفتح من الموبايل بدون تحميل.", color: "indigo" },
+  { href: "/dashboard/books", title: "كتب الوزارة (٦٨ كتابًا للصفوف ١–٦)", desc: "كتب الطالب الرسمية للترم الأول ٢٠٢٦/٢٠٢٧ بروابط مباشرة من مكتبة الوزارة.", color: "teal" },
   { href: "/references", title: "مراجع للمعلمات (تحضير وتوزيع المنهج)", desc: "توزيع منهج اللغة العربية للصفوف الأول والثاني والثالث، وتحضير لغة عربية، وتحضير تربية دينية، وتحضير رياضيات لصفوف متعددة المستويات — تفتح على الموبايل وتتطبع على A4.", color: "teal" },
   { href: "/files/week1-prep.txt", title: "تحضير الأسبوع الأول (أول - ثاني - ثالث)", desc: "نموذج تحضير متعدد المستويات كامل.", color: "slate" },
   { href: "/files/multigrade-arabic-prep.docx", title: "تحضير لغة عربية متعدد المستويات (Word)", desc: "ملف قابل للتعديل للصفوف الأول والثاني والثالث.", color: "slate" },

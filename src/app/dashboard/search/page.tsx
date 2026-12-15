@@ -10,11 +10,25 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const grade = (sp.grade ?? "").trim();
   const subject = (sp.subject ?? "").trim().slice(0, 60);
   const user = await getCurrentUser();
+  const viewer = user ? { id: user.id, role: user.role } : null;
   const term = [q, subject].filter(Boolean).join(" ");
   const active = !!(term || grade);
-  const results = active
-    ? await listResources({ q: term || undefined, gradeGroup: grade || undefined, limit: 60 }, user ? { id: user.id, role: user.role } : null)
+
+  let results = active
+    ? await listResources({ q: term || undefined, gradeGroup: grade || undefined, limit: 60 }, viewer)
     : [];
+  let fallback = false;
+
+  // التصنيف بالصفوف لسه مش مكتمل: لو الفلتر طلّع صفر، نرجّع نتائج الكلمة بس
+  // بدل ما نعرض شاشة فاضية، مع سطر يوضّح ده للمعلمة.
+  if (active && results.length === 0 && (grade || subject) && term) {
+    const keywordOnly = await listResources({ q: term, limit: 60 }, viewer);
+    if (keywordOnly.length > 0) {
+      results = keywordOnly;
+      fallback = true;
+    }
+  }
+
   const label = [grade, subject, q].filter(Boolean).join(" · ");
   return (
     <div className="animate-fade-up space-y-5">
@@ -31,6 +45,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <button className="rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white">🔍 بحث</button>
       </form>
       {active && <p className="text-sm text-slate-500">{results.length} نتيجة لـ «{label}»</p>}
+      {fallback && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
+          التصنيف بالصفوف لسه مش مكتمل — دي نتائج البحث بالكلمة.
+        </p>
+      )}
       {!active ? (
         <div className="rounded-3xl border-2 border-dashed border-slate-200 bg-white p-12 text-center text-slate-500">
           <p className="text-4xl">🔍</p>
@@ -41,7 +60,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <p className="text-4xl">🤔</p>
           <p className="mt-2 font-bold text-slate-900">لا توجد نتائج</p>
           <p className="mt-1 text-sm text-slate-500">
-            {grade ? "مفيش موارد متسجلة للصف ده لحد دلوقتي — جرّبي كلمة بحث، أو اتصفحي الأقسام من لوحة المنصة." : "جرّبي كلمة أقصر أو مرادفاً آخر."}
+            {grade
+              ? "مفيش موارد متسجلة للصف ده لحد دلوقتي، ومفيش نتائج بالكلمة كمان — جرّبي كلمة تانية، أو اتصفحي الأقسام من لوحة المنصة."
+              : "جرّبي كلمة أقصر أو مرادفاً آخر."}
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm font-bold">
             <a href="/dashboard" className="rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">افتحي لوحة المنصة</a>

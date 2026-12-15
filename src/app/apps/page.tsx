@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
-import { APP_GROUPS, FEATURED_APP, APPS_COUNT } from "@/lib/apps-catalog";
+import { APPS_COUNT, FEATURED_APP, visibleGroups } from "@/lib/apps-catalog";
 
 export const metadata: Metadata = {
   title: "تطبيقات المعلمات — أدوات الصف والمناهج",
   description:
-    "واحد وعشرون تطبيقًا من إعداد معلمات تنمية ٢٠٢٦ في مكان واحد: إدارة الصف، اللغة العربية، الألعاب والتفاعل، التوزيع والخطط، والتوثيق والتواصل.",
+    "تطبيقات من إعداد معلمات تنمية ٢٠٢٦ في مكان واحد: إدارة الصف، اللغة العربية، الألعاب والتفاعل، التوزيع والخطط، والتوثيق والتواصل.",
 };
 
 const ACCENT: Record<string, { head: string; chip: string; ring: string; button: string; text: string }> = {
@@ -23,6 +23,7 @@ function toAr(n: number): string {
 }
 
 export default function AppsPage() {
+  const groups = visibleGroups();
   return (
     <main className="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
@@ -47,7 +48,7 @@ export default function AppsPage() {
           </p>
           <h1 className="mt-2 text-3xl font-extrabold leading-tight">تطبيقات المعلمات</h1>
           <p className="mt-3 text-sm leading-relaxed text-white/90">
-            واحد وعشرون تطبيقًا من إعداد معلمات تنمية ٢٠٢٦، كلها في مكان واحد: أدوات إدارة الصف، دروس اللغة العربية،
+تطبيقات من إعداد معلمات تنمية ٢٠٢٦، كلها في مكان واحد: أدوات إدارة الصف، دروس اللغة العربية،
             ألعاب التفاعل، التوزيع والخطط، والتوثيق والتواصل. كل تطبيق يفتح في تاب جديد بدون تحميل وبدون تسجيل.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
@@ -77,7 +78,13 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {APP_GROUPS.map((group) => {
+      <section className="mx-auto max-w-6xl px-5 pb-6">
+        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
+          نسخ منصة الصف اتشالت من العرض لحد ما نعمل نسخة واحدة نضيفة من غير بيانات تلاميذ.
+        </p>
+      </section>
+
+      {groups.map((group) => {
         const a = ACCENT[group.accent];
         return (
           <section key={group.key} className="mx-auto max-w-6xl px-5 pb-8">

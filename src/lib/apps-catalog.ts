@@ -7,6 +7,11 @@ export type AppItem = {
   title: string;
   desc: string;
   icon: string;
+  /**
+   * سبب سحب التطبيق من العرض. الملف نفسه يبقى في public/apps كأرشيف،
+   * لكن لا يظهر في قائمة /apps. القاعدة: ممنوع أي بيانات تلاميذ.
+   */
+  withdrawn?: string;
 };
 
 export type AppGroup = {
@@ -38,6 +43,7 @@ export const APP_GROUPS: AppGroup[] = [
         title: "منصة التعلم الحديث",
         desc: "منصة الصف الكاملة: التابس، صندوق الحروف، كروت المواد، ومتابعة نقاطي.",
         icon: "school",
+        withdrawn: "بيجمع بيانات تلاميذ: اسم التلميذ، متوسطات الدرجات، وتصدير حضور CSV.",
       },
       {
         slug: "smart-teacher",
@@ -164,6 +170,7 @@ export const APP_GROUPS: AppGroup[] = [
         title: "منصة مدارس المجتمع",
         desc: "منصة تجمع شغل مدارس التعليم المجتمعي في مكان واحد.",
         icon: "school",
+        withdrawn: "بيجمع بيانات تلاميذ: أسماء ودرجات مع تصدير CSV.",
       },
       {
         slug: "mit-elakrad-doc",
@@ -176,21 +183,36 @@ export const APP_GROUPS: AppGroup[] = [
         title: "منصة تواصل الأساسية",
         desc: "منصة تواصل للمنهج المصري من الصف الأول إلى الثالث: قسم للمعلمة وقسم للتلميذ وخريطة الدروس.",
         icon: "book",
+        withdrawn: "بيجمع بيانات تلاميذ: إعداد اختبار باسم التلميذ وتصدير results.csv.",
       },
       {
         slug: "tawasol-kubra",
         title: "منصة تواصل الكبرى",
         desc: "منصة تواصل بين المعلمات: أخبار، مهام، ومتابعة.",
         icon: "message",
+        withdrawn: "بيجمع بيانات تلاميذ: لوحة مدرسة فيها درجات وحضور وتصدير.",
       },
       {
         slug: "tawasol-mit-elakrad",
         title: "منصة تواصل — المدرسة",
         desc: "منصة التواصل الخاصة بالمدرسة: رسائل ومتابعة يومية.",
         icon: "message",
+        withdrawn: "بيجمع بيانات تلاميذ: اختبارات بتحفظ النتائج وتصدّر CSV.",
       },
     ],
   },
 ];
 
-export const APPS_COUNT = APP_GROUPS.reduce((n, g) => n + g.apps.length, 0) + 1;
+export const APPS_COUNT =
+  APP_GROUPS.reduce((n, g) => n + g.apps.filter((a) => !a.withdrawn).length, 0) + 1;
+
+/** مجموعات العرض: بدون التطبيقات المسحوبة، وبدون مجموعة تبقى فاضية. */
+export function visibleGroups(): AppGroup[] {
+  return APP_GROUPS.map((g) => ({ ...g, apps: g.apps.filter((a) => !a.withdrawn) })).filter((g) => g.apps.length > 0);
+}
+
+/** عدد التطبيقات المسحوبة من العرض (ملفاتها تبقى في المستودع كأرشيف). */
+export const WITHDRAWN_COUNT = APP_GROUPS.reduce(
+  (n, g) => n + g.apps.filter((a) => a.withdrawn).length,
+  0,
+);

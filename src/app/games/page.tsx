@@ -159,6 +159,7 @@ export default function GamesPage() {
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
           <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900"><Icon name="star" className="h-5 w-5 text-indigo-600" /> ملاحظات للمعلمة</h2>
+            <p className="mt-2 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-800">للمعلمة — تتفتح من جهاز المعلمة، مش حساب للتلميذ.</p>
           <ul className="mt-2 space-y-1 text-sm leading-relaxed text-slate-700">
             <li>• الألعاب على منصة Mable، يعني بتفتح على رابط خارجي في تاب جديد — مفيش تحميل ولا حساب.</li>
             <li>• الأفضل تجربي اللعبة على جهازك قبل الحصة، وتتأكدي إن الصوت شغّال لو هتستخدميها مع البنات.</li>
