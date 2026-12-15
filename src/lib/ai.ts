@@ -39,7 +39,7 @@ async function callGeminiModel(key: string, model: string, system: string, user:
  * نماذج جوجل بتتقفل أو تترفض مؤقتًا (404 للتقاعد، 503 لضغط الطلبات).
  * فبنجرّب سلسلة نماذج بالترتيب: المحدد في البيئة (أو الافتراضي) ثم البدائل.
  */
-const GEMINI_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const GEMINI_FALLBACKS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite"];
 
 async function callGemini(key: string, system: string, user: string, json: boolean): Promise<string> {
   const preferred = process.env.GEMINI_MODEL || "gemini-2.5-flash";
