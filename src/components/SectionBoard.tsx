@@ -30,6 +30,7 @@ type Props = {
   typeCounts: Record<"all" | FileTypeKey, number>;
   subjectCounts: Record<string, number>;
   gradeCounts: Record<string, number>;
+  levelCounts: Record<string, number>;
   currentUser: { id: number; name: string; role: "admin" | "teacher" } | null;
 };
 
@@ -63,7 +64,7 @@ async function uploadAttachments(resourceId: number, values: ResourceFormValues)
   return errors;
 }
 
-export function SectionBoard({ section, initialItems, initialHasMore, totalCount, typeCounts, subjectCounts, gradeCounts, currentUser }: Props) {
+export function SectionBoard({ section, initialItems, initialHasMore, totalCount, typeCounts, subjectCounts, gradeCounts, levelCounts, currentUser }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const toast = useToast();
@@ -465,7 +466,7 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
           <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="search" className="h-4 w-4" /></span>
         </div>
         {Object.keys(subjectCounts).length > 0 && (
-          <select value={subject} onChange={(e) => selectSubject(e.target.value)} className={input} aria-label="المادة الدراسية">
+          <select value={subject} onChange={(e) => selectSubject(e.target.value)} className={`${input} shrink-0`} aria-label="المادة الدراسية">
             <option value="">كل المواد</option>
             {Object.entries(subjectCounts).map(([sub, n]) => (
               <option key={sub} value={sub}>{sub} ({n})</option>
@@ -473,21 +474,25 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
           </select>
         )}
         {Object.keys(gradeCounts).length > 0 && (
-          <select value={grade} onChange={(e) => selectGrade(e.target.value)} className={input} aria-label="المرحلة">
+          <select value={grade} onChange={(e) => selectGrade(e.target.value)} className={`${input} shrink-0`} aria-label="المرحلة">
             <option value="">كل الصفوف</option>
             {Object.entries(gradeCounts).map(([g, n]) => (
               <option key={g} value={g}>{g} ({n})</option>
             ))}
           </select>
         )}
-        <select value={level} onChange={(e) => setLevel(e.target.value)} className={input}>
-          <option value="">كل {section.levelLabel}</option>
-          {section.levelOptions.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
+        {Object.keys(levelCounts).length > 0 && (
+          <select value={level} onChange={(e) => setLevel(e.target.value)} className={`${input} shrink-0`} aria-label={section.levelLabel}>
+            <option value="">كل {section.levelLabel}</option>
+            {Object.entries(levelCounts)
+              .sort((a, b) => b[1] - a[1])
+              .map(([lv, n]) => (
+                <option key={lv} value={lv}>
+                  {lv} ({n})
+                </option>
+              ))}
+          </select>
+        )}
         {currentUser && (
         <button
           onClick={() => setOnlyMine((v) => !v)}
@@ -498,8 +503,8 @@ export function SectionBoard({ section, initialItems, initialHasMore, totalCount
           مساهماتي فقط
         </button>
         )}
-        <button onClick={refetch} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-600 hover:bg-slate-50" title="تحديث">
-          ↻
+        <button onClick={refetch} className="shrink-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50" title="تحديث القائمة">
+          تحديث
         </button>
       </div>
 

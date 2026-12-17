@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth";
-import { countResources, gradeCounts, listResources, PAGE_SIZE, subjectCounts, typeCounts } from "@/lib/resources";
+import { countResources, gradeCounts, levelCounts, listResources, PAGE_SIZE, subjectCounts, typeCounts } from "@/lib/resources";
 import { getSection } from "@/lib/sections";
 import { SectionBoard } from "@/components/SectionBoard";
 import { MualimatHub } from "@/components/MualimatHub";
@@ -59,12 +59,13 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   if (!section) notFound();
   const user = await getCurrentUser();
   const viewer = user ? { id: user.id, role: user.role } : null;
-  const [rows, total, counts, subjects, grades] = await Promise.all([
+  const [rows, total, counts, subjects, grades, levels] = await Promise.all([
     listResources({ section: section.slug, limit: PAGE_SIZE + 1 }, viewer),
     countResources({ section: section.slug }, viewer),
     typeCounts(section.slug, viewer),
     subjectCounts(section.slug, viewer),
     gradeCounts(section.slug, viewer),
+    levelCounts(section.slug, viewer),
   ]);
   const items = rows.slice(0, PAGE_SIZE);
   const board = (
@@ -77,6 +78,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
         typeCounts={counts}
         subjectCounts={subjects}
         gradeCounts={grades}
+        levelCounts={levels}
         currentUser={user ? { id: user.id, name: user.name, role: user.role } : null}
       />
     </Suspense>

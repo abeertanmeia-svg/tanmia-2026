@@ -43,14 +43,6 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
     bytes: 113014,
   },
   {
-    group: "تقارير",
-    title: "مقترح تطوير منصة تنمية ٢٠٢٦",
-    description: "تقرير تطوير المنصة: ما تم، وما يحتاج قرارًا، وخطوات التنفيذ المقترحة.",
-    kind: "pdf",
-    file: "platform-development-proposal-2026.pdf",
-    bytes: 245393,
-  },
-  {
     group: "أدوات",
     title: "أداة الشهادات والمراجعات (نسخة محفوظة)",
     description:
@@ -70,7 +62,7 @@ export const LIBRARY_ITEMS: LibraryItem[] = [
   },
 ];
 
-export const LIBRARY_GROUPS = ["فيديوهات الحروف", "تحضير", "تقارير", "أدوات", "ملفات تطوير"];
+export const LIBRARY_GROUPS = ["فيديوهات الحروف", "تحضير", "أدوات", "ملفات تطوير"];
 
 const KIND_LABEL: Record<LibraryKind, string> = {
   video: "فيديو",

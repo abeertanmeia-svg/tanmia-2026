@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import { getResource, listAttachments, listComments, listResources } from "@/lib/resources";
+import { getResource, listAttachments, listComments, listResources, type ResourceDTO } from "@/lib/resources";
+import { filterBuiltinResources, getBuiltinResource } from "@/lib/builtin-resources";
 import { colorClasses, getSection } from "@/lib/sections";
 import { formatDate } from "@/lib/format";
 import { Markdown } from "@/components/Markdown";
@@ -12,6 +13,7 @@ import { AttachmentsPanel } from "@/components/AttachmentsPanel";
 import { WhatsAppShare } from "@/components/WhatsAppShare";
 import { PrintButton } from "@/components/PrintButton";
 import { BookmarkButton } from "@/components/BookmarkButton";
+import { Icon } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,12 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
   const id = Number(rawId);
   if (!section || !Number.isInteger(id)) notFound();
   const user = await getCurrentUser();
+  const builtin = id < 0 ? getBuiltinResource(id) : null;
+  if (builtin) {
+    if (builtin.section !== section.slug) notFound();
+    const related = filterBuiltinResources({ section: section.slug }).filter((r) => r.id !== builtin.id).slice(0, 3);
+    return <BuiltinResourcePage item={builtin} sectionSlug={section.slug} related={related} />;
+  }
   const item = await getResource(id, user?.id);
   if (!item || item.section !== section.slug) notFound();
   const canSee = item.status === "approved" || user?.role === "admin" || user?.id === item.authorId;
@@ -51,7 +59,7 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
         <div className={`${c.soft} border-b ${c.border} px-6 py-6 md:px-8`}>
           <div className="flex flex-wrap items-center gap-2">
             <span className={`inline-flex items-center gap-1 rounded-full bg-white ${c.text} px-3 py-1 text-xs font-bold`}>
-              {section.icon} {section.name}
+              <Icon name={section.icon} className="h-3.5 w-3.5" /> {section.name}
             </span>
             {item.subject && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-teal-700">📘 {item.subject}</span>}
             {item.gradeGroup && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-700">🎒 {item.gradeGroup}</span>}
@@ -119,6 +127,69 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
           <div className="grid gap-4 md:grid-cols-3">
             {related.map((r) => (
               <ResourceCard key={r.id} item={r} loggedIn={!!user} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+
+/** صفحة مورد مبني في الكود (كتب الوزارة، الوسائل، البوسترات...): عرض وفتح الرابط فقط. */
+function BuiltinResourcePage({ item, sectionSlug, related }: { item: ResourceDTO; sectionSlug: string; related: ResourceDTO[] }) {
+  const section = getSection(sectionSlug)!;
+  const c = colorClasses[section.color];
+  const url = item.files[0]?.url ?? "";
+  const isExternal = /^https?:\/\//.test(url) && !url.includes("tanmia-2026.vercel.app");
+
+  return (
+    <div className="animate-fade-up mx-auto max-w-4xl space-y-6">
+      <nav className="no-print flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/dashboard" className="hover:text-indigo-600">الرئيسية</Link>
+        <span>/</span>
+        <Link href={`/dashboard/${section.slug}`} className="hover:text-indigo-600">{section.short}</Link>
+        <span>/</span>
+        <span className="truncate text-slate-700">{item.title}</span>
+      </nav>
+
+      <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div className={`${c.soft} border-b ${c.border} px-6 py-6 md:px-8`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`inline-flex items-center gap-1 rounded-full bg-white ${c.text} px-3 py-1 text-xs font-bold`}>
+              <Icon name={section.icon} className="h-3.5 w-3.5" /> {section.name}
+            </span>
+            {item.subject && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-teal-700">📘 {item.subject}</span>}
+            {item.gradeGroup && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-700">🎒 {item.gradeGroup}</span>}
+            {item.level && <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">{item.level}</span>}
+          </div>
+          <h1 className="mt-4 text-2xl font-extrabold leading-snug text-slate-900 md:text-3xl">{item.title}</h1>
+          {item.summary && <p className="mt-3 text-base leading-relaxed text-slate-600">{item.summary}</p>}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <a
+              href={url}
+              target="_blank"
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-200 hover:bg-indigo-700"
+            >
+              ↗ افتحي المورد
+            </a>
+            <PrintButton />
+            <WhatsAppShare text={`${section.icon} ${item.title}\n${item.summary}`} path={`/dashboard/${section.slug}/${item.id}`} label="مشاركة" className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700" />
+          </div>
+          <p className="mt-4 text-xs text-slate-500">
+            {item.authorName}
+            {item.tags.length > 0 && ` · ${item.tags.slice(0, 4).map((t) => `#${t}`).join(" ")}`}
+          </p>
+        </div>
+      </article>
+
+      {related.length > 0 && (
+        <section className="no-print">
+          <h2 className="mb-4 text-lg font-bold text-slate-900">المزيد من {section.short}</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {related.map((r) => (
+              <ResourceCard key={r.id} item={r} loggedIn={false} />
             ))}
           </div>
         </section>

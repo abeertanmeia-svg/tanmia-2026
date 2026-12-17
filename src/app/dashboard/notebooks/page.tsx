@@ -30,7 +30,7 @@ export default function NotebooksPage() {
       <header className="rounded-2xl bg-gradient-to-l from-emerald-700 to-teal-600 p-5 text-white">
         <h1 className="text-2xl font-bold">📓 الدفاتر</h1>
         <p className="mt-1 text-sm opacity-90">
-          دفاتر Gemini التي أعدّتها عبير لخدمة معلمات التعليم المجتمعي.
+          دفاتر Gemini التي أعدّتها معلمات تنمية ٢٠٢٦ لخدمة معلمات التعليم المجتمعي.
         </p>
       </header>
 

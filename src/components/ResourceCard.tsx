@@ -53,8 +53,25 @@ export function ResourceCard({
         </div>
       </div>
       {!item.coverImageId && item.files[0] && (() => {
-        const t = FILE_TYPES.find((x) => x.key === attachmentType(item.files[0]));
+        // العناصر المدمجة بتتعرّف من امتداد الرابط، عشان شارة النوع تطابق الملف الفعلي (PDF مش رابط).
+        const f0 = item.files[0];
+        const ext0 = (f0.url ?? "").split("?")[0].toLowerCase();
+        const key0 = item.id < 0
+          ? /[.]pdf$/.test(ext0) ? "pdf"
+            : /[.](jpe?g|png|webp)$/.test(ext0) ? "image"
+            : /[.]html?$/.test(ext0) ? "html"
+            : /youtu[.]?be/.test(ext0) ? "video" : "link"
+          : attachmentType(f0);
+        const t = FILE_TYPES.find((x) => x.key === key0);
         if (!t) return null;
+        if (key0 === "image" && f0.url) {
+          return (
+            <Link href={`/dashboard/${item.section}/${item.id}`} className="mt-3 block overflow-hidden rounded-2xl bg-slate-100">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={f0.url} alt={item.title} className="aspect-[16/9] w-full object-cover object-top transition group-hover:scale-105" loading="lazy" />
+            </Link>
+          );
+        }
         return (
           <Link href={`/dashboard/${item.section}/${item.id}`} className={`mt-3 grid aspect-[16/7] place-items-center rounded-2xl ${t.tile}`}>
             <span className="text-center">
@@ -83,21 +100,29 @@ export function ResourceCard({
           ))}
         </div>
       )}
-      {item.files[0] && item.id > 0 && (() => {
+      {item.files[0] && (() => {
         const f = item.files[0];
-        const t = FILE_TYPES.find((x) => x.key === attachmentType(f));
-        const openHref = f.kind === "link" ? (f.url ?? "#") : `/api/files/${f.id}`;
+        const builtin = item.id < 0;
+        const ext = (f.url ?? "").split("?")[0].toLowerCase();
+        const key = builtin
+          ? /\.pdf$/.test(ext) ? "pdf"
+            : /\.(jpe?g|png|webp)$/.test(ext) ? "image"
+            : /\.html?$/.test(ext) ? "html"
+            : /youtu\.?be/.test(ext) ? "video" : "link"
+          : attachmentType(f);
+        const t = FILE_TYPES.find((x) => x.key === key);
+        const openHref = builtin ? (f.url ?? "#") : `/api/files/${f.id}`;
         return (
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {f.kind === "link" ? (
+            {!builtin && f.kind === "link" ? (
               <SmartExternalLink url={f.url ?? ""} href={`/api/files/${f.id}`} />
             ) : (
               t && <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${t.tile}`}>{t.label}</span>
             )}
-            {f.kind === "file" && <span className="text-[11px] text-slate-400">{f.size < 1048576 ? `${Math.max(1, Math.round(f.size / 1024))} ك.ب` : `${(f.size / 1048576).toFixed(1)} م.ب`}</span>}
+            {f.kind === "file" && f.size > 0 && <span className="text-[11px] text-slate-400">{f.size < 1048576 ? `${Math.max(1, Math.round(f.size / 1024))} ك.ب` : `${(f.size / 1048576).toFixed(1)} م.ب`}</span>}
             <span className="flex-1" />
-            <a href={f.kind === "link" ? `/api/files/${f.id}` : openHref} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">↗ فتح</a>
-            {f.kind === "file" && (
+            <a href={openHref} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">↗ فتح</a>
+            {!builtin && f.kind === "file" && (
               <a href={`/api/files/${f.id}?download=1`} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">⬇ تحميل</a>
             )}
           </div>

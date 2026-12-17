@@ -59,7 +59,7 @@ export const SECTIONS: SectionConfig[] = [
     icon: "school",
     color: "emerald",
     levelLabel: "المحور",
-    levelOptions: ["الانضباط", "التحفيز", "تنظيم البيئة الصفية", "التواصل مع المتعلمات"],
+    levelOptions: ["الانضباط", "التحفيز", "تنظيم البيئة الصفية", "التواصل مع المتعلمات", "طالبة", "صف", "معلمة"],
     itemLabel: "أسلوب",
   },
   {

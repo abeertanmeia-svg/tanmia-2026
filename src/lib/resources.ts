@@ -1,6 +1,16 @@
 import { db } from "@/db";
 import { attachments, bookmarks, comments, resources, users, type Section } from "@/db/schema";
-import { and, count, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
+import {
+  ALL_GRADES,
+  BUILTIN_TOTAL,
+  builtinGradeCounts,
+  builtinLevelCounts,
+  builtinSectionCounts,
+  builtinSubjectCounts,
+  builtinTypeCounts,
+  filterBuiltinResources,
+} from "./builtin-resources";
 import { AI_TOOLS, getSection, GRADE_GROUPS, SCHOOL_SUBJECTS, type BriefAttachment, type FileTypeKey } from "./sections";
 import type { SQL } from "drizzle-orm";
 
@@ -148,52 +158,78 @@ export async function listResources(
   opts: { section?: Section; q?: string; level?: string; limit?: number; offset?: number; status?: "pending" | "approved"; type?: FileTypeKey; authorId?: number; subject?: string; gradeGroup?: string },
   viewer: Viewer = null,
 ) {
-  const conditions = [];
-  if (opts.gradeGroup) conditions.push(eq(resources.gradeGroup, opts.gradeGroup));
-  if (opts.subject) conditions.push(eq(resources.subject, opts.subject));
-  if (opts.authorId) conditions.push(eq(resources.authorId, opts.authorId));
-  if (opts.type) {
-    conditions.push(sql`exists (select 1 from ${attachments} where ${attachments.resourceId} = ${resources.id} and ${TYPE_CONDITIONS[opts.type]})`);
+  const limit = opts.limit ?? PAGE_SIZE;
+  const offset = opts.offset ?? 0;
+
+  // الموارد المبنية في الكود بتيجي الأول، وموارد القاعدة بعدها.
+  const builtin = filterBuiltinResources(opts);
+  const out: ResourceDTO[] = [];
+  if (offset < builtin.length) out.push(...builtin.slice(offset, offset + limit));
+
+  const dbOffset = Math.max(0, offset - builtin.length);
+  const need = limit - out.length;
+  if (need > 0) {
+    const conditions = [];
+    // فلتر الصف بيشمل «جميع الصفوف» عشان مايفضّلش فاضي.
+    if (opts.gradeGroup) conditions.push(inArray(resources.gradeGroup, [opts.gradeGroup, ALL_GRADES]));
+    if (opts.subject) conditions.push(eq(resources.subject, opts.subject));
+    if (opts.authorId) conditions.push(eq(resources.authorId, opts.authorId));
+    if (opts.type) {
+      conditions.push(sql`exists (select 1 from ${attachments} where ${attachments.resourceId} = ${resources.id} and ${TYPE_CONDITIONS[opts.type]})`);
+    }
+    const vis = visibilityCondition(viewer);
+    if (vis) conditions.push(vis);
+    if (opts.status) conditions.push(eq(resources.status, opts.status));
+    if (opts.section) conditions.push(eq(resources.section, opts.section));
+    if (opts.level) conditions.push(eq(resources.level, opts.level));
+    if (opts.q) {
+      const pattern = `%${opts.q}%`;
+      conditions.push(
+        or(
+          ilike(resources.title, pattern),
+          ilike(resources.summary, pattern),
+          ilike(resources.content, pattern),
+          sql`array_to_string(${resources.tags}, ' ') ilike ${pattern}`,
+        ),
+      );
+    }
+    const query = db
+      .select({ ...resourceSelect, bookmarked: bookmarkedSq(viewer?.id) })
+      .from(resources)
+      .innerJoin(users, eq(users.id, resources.authorId))
+      .where(conditions.length ? and(...conditions) : undefined)
+      .orderBy(desc(resources.featured), desc(resources.createdAt), desc(resources.id))
+      .limit(need)
+      .offset(dbOffset);
+    try {
+      out.push(...(await query).map(toDTO));
+    } catch (err) {
+      // قاعدة البيانات مش متاحة؟ الصفحة تفضل شغالة بالموارد المبنية في الكود.
+      console.error("[resources] تعذّر قراءة موارد القاعدة:", err);
+    }
   }
-  const vis = visibilityCondition(viewer);
-  if (vis) conditions.push(vis);
-  if (opts.status) conditions.push(eq(resources.status, opts.status));
-  if (opts.section) conditions.push(eq(resources.section, opts.section));
-  if (opts.level) conditions.push(eq(resources.level, opts.level));
-  if (opts.q) {
-    const pattern = `%${opts.q}%`;
-    conditions.push(
-      or(
-        ilike(resources.title, pattern),
-        ilike(resources.summary, pattern),
-        ilike(resources.content, pattern),
-        sql`array_to_string(${resources.tags}, ' ') ilike ${pattern}`,
-      ),
-    );
-  }
-  const rows = await db
-    .select({ ...resourceSelect, bookmarked: bookmarkedSq(viewer?.id) })
-    .from(resources)
-    .innerJoin(users, eq(users.id, resources.authorId))
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(desc(resources.featured), desc(resources.createdAt), desc(resources.id))
-    .limit(opts.limit ?? PAGE_SIZE)
-    .offset(opts.offset ?? 0);
-  return rows.map(toDTO);
+  return out;
 }
 
 export async function countResources(opts: { section?: Section; authorId?: number; status?: "pending" | "approved" } = {}, viewer: Viewer = null) {
+  const builtin = filterBuiltinResources(opts).length;
   const conditions = [];
   const vis = visibilityCondition(viewer);
   if (vis) conditions.push(vis);
   if (opts.status) conditions.push(eq(resources.status, opts.status));
   if (opts.section) conditions.push(eq(resources.section, opts.section));
   if (opts.authorId) conditions.push(eq(resources.authorId, opts.authorId));
-  const [row] = await db
+  const query = db
     .select({ value: count() })
     .from(resources)
     .where(conditions.length ? and(...conditions) : undefined);
-  return row.value;
+  try {
+    const [row] = await query;
+    return row.value + builtin;
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ موارد القاعدة:", err);
+    return builtin;
+  }
 }
 
 export async function listAttachments(resourceId: number): Promise<AttachmentDTO[]> {
@@ -243,12 +279,20 @@ export async function listComments(resourceId: number): Promise<CommentDTO[]> {
 }
 
 export async function sectionCounts(viewer: Viewer = null): Promise<Record<string, number>> {
-  const rows = await db
+  const query = db
     .select({ section: resources.section, value: count() })
     .from(resources)
     .where(visibilityCondition(viewer))
     .groupBy(resources.section);
-  return Object.fromEntries(rows.map((r) => [r.section, r.value]));
+  let rows: { section: Section; value: number }[] = [];
+  try {
+    rows = await query;
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ الأقسام:", err);
+  }
+  const out: Record<string, number> = { ...builtinSectionCounts() };
+  for (const r of rows) out[r.section] = (out[r.section] ?? 0) + r.value;
+  return out;
 }
 
 export async function dashboardStats() {
@@ -258,13 +302,13 @@ export async function dashboardStats() {
     db.select({ value: count() }).from(users),
     db.select({ value: count() }).from(attachments),
   ]);
-  return { resources: r.value, comments: c.value, users: u.value, attachments: a.value };
+  return { resources: r.value + BUILTIN_TOTAL, comments: c.value, users: u.value, attachments: a.value };
 }
 
 export async function typeCounts(section: Section, viewer: Viewer = null): Promise<Record<"all" | FileTypeKey, number>> {
   const c = (k: FileTypeKey) => sql<number>`count(distinct ${resources.id}) filter (where ${TYPE_CONDITIONS[k]})::int`;
   const vis = visibilityCondition(viewer);
-  const [row] = await db
+  const query = db
     .select({
       all: sql<number>`count(distinct ${resources.id})::int`,
       pdf: c("pdf"), word: c("word"), ppt: c("ppt"), video: c("video"), image: c("image"), html: c("html"), link: c("link"),
@@ -272,7 +316,23 @@ export async function typeCounts(section: Section, viewer: Viewer = null): Promi
     .from(resources)
     .leftJoin(attachments, eq(attachments.resourceId, resources.id))
     .where(vis ? and(eq(resources.section, section), vis) : eq(resources.section, section));
-  return row;
+  const builtin = builtinTypeCounts(section);
+  try {
+    const [row] = await query;
+    return {
+      all: row.all + builtin.all,
+      pdf: row.pdf + builtin.pdf,
+      word: row.word + builtin.word,
+      ppt: row.ppt + builtin.ppt,
+      video: row.video + builtin.video,
+      image: row.image + builtin.image,
+      html: row.html + builtin.html,
+      link: row.link + builtin.link,
+    };
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ أنواع الملفات:", err);
+    return builtin;
+  }
 }
 
 export async function pendingCount() {
@@ -321,22 +381,56 @@ export function validateResourceInput(body: unknown, fixedSection?: Section): { 
 
 export async function subjectCounts(section: Section, viewer: Viewer = null): Promise<Record<string, number>> {
   const vis = visibilityCondition(viewer);
-  const rows = await db
+  const query = db
     .select({ subject: resources.subject, value: count() })
     .from(resources)
     .where(vis ? and(eq(resources.section, section), vis) : eq(resources.section, section))
     .groupBy(resources.subject);
-  return Object.fromEntries(rows.filter((r) => r.subject).map((r) => [r.subject, r.value]));
+  let rows: { subject: string; value: number }[] = [];
+  try {
+    rows = await query;
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ المواد:", err);
+  }
+  const out: Record<string, number> = { ...builtinSubjectCounts(section) };
+  for (const r of rows) if (r.subject) out[r.subject] = (out[r.subject] ?? 0) + r.value;
+  return out;
+}
+
+export async function levelCounts(section: Section, viewer: Viewer = null): Promise<Record<string, number>> {
+  const vis = visibilityCondition(viewer);
+  const query = db
+    .select({ l: resources.level, value: count() })
+    .from(resources)
+    .where(vis ? and(eq(resources.section, section), vis) : eq(resources.section, section))
+    .groupBy(resources.level);
+  let rows: { l: string; value: number }[] = [];
+  try {
+    rows = await query;
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ المحاور:", err);
+  }
+  const out: Record<string, number> = { ...builtinLevelCounts(section) };
+  for (const r of rows) if (r.l) out[r.l] = (out[r.l] ?? 0) + r.value;
+  return out;
 }
 
 export async function gradeCounts(section: Section, viewer: Viewer = null): Promise<Record<string, number>> {
   const vis = visibilityCondition(viewer);
-  const rows = await db
+  const query = db
     .select({ g: resources.gradeGroup, value: count() })
     .from(resources)
     .where(vis ? and(eq(resources.section, section), vis) : eq(resources.section, section))
     .groupBy(resources.gradeGroup);
-  return Object.fromEntries(rows.filter((r) => r.g).map((r) => [r.g, r.value]));
+  let rows: { g: string; value: number }[] = [];
+  try {
+    rows = await query;
+  } catch (err) {
+    console.error("[resources] تعذّر عدّ الصفوف:", err);
+  }
+  const out: Record<string, number> = { ...builtinGradeCounts(section) };
+  for (const r of rows) if (r.g) out[r.g] = (out[r.g] ?? 0) + r.value;
+  return out;
 }
 
 /** Resources the user saved, newest bookmark first (respects visibility). */
