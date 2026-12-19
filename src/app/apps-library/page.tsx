@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
-import { LIBRARY_EXTERNAL, LIBRARY_GROUPS, LIBRARY_PAUSED, LIBRARY_TOTAL } from "@/lib/apps-library";
+import { LIBRARY_EXTERNAL, LIBRARY_GROUPS, LIBRARY_NOT_READY, LIBRARY_PAUSED, LIBRARY_TOTAL } from "@/lib/apps-library";
 
 export const metadata: Metadata = {
   title: "مكتبة التطبيقات — كل تطبيق في كارت",
@@ -10,6 +10,13 @@ export const metadata: Metadata = {
 };
 
 const BTN = "bg-indigo-600 hover:bg-indigo-700";
+
+/** الكارت اللي مش جاهز: إما بيجمع بيانات تلاميذ (قيد المراجعة) أو فيه سبب تاني (مش جاهزة). */
+function holdOf(app: { paused?: string; notReady?: string }): { badge: string; note: string } | null {
+  if (app.paused) return { badge: "قيد المراجعة", note: "بيقدر يجمع أسماء أو درجات، فبنراجعه قبل ما يتفتح." };
+  if (app.notReady) return { badge: "مش جاهزة", note: app.notReady };
+  return null;
+}
 
 const AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 function ar(n: number): string {
@@ -52,6 +59,7 @@ export default function AppsLibraryPage() {
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_TOTAL)} تطبيق في {ar(LIBRARY_GROUPS.length)} مجموعات</span>
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_EXTERNAL)} بره المنصة</span>
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_PAUSED)} قيد المراجعة</span>
+            <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_NOT_READY)} مش جاهزة</span>
           </div>
         </div>
 
@@ -85,8 +93,10 @@ export default function AppsLibraryPage() {
             </div>
 
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.apps.map((app) => (
-                <li key={app.href + app.title} className={`flex flex-col rounded-3xl border bg-white p-5 shadow-sm transition ${a.ring} ${app.paused ? "opacity-90" : "hover:-translate-y-0.5 hover:shadow-md"}`}>
+              {group.apps.map((app) => {
+                const hold = holdOf(app);
+                return (
+                <li key={app.href + app.title} className={`flex flex-col rounded-3xl border bg-white p-5 shadow-sm transition ${a.ring} ${hold ? "opacity-90" : "hover:-translate-y-0.5 hover:shadow-md"}`}>
                   <div className="flex items-start justify-between gap-2">
                     <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${a.tile}`}>
                       <Icon name={app.icon} className="h-5 w-5" />
@@ -94,23 +104,23 @@ export default function AppsLibraryPage() {
                     <div className="flex flex-wrap justify-end gap-1.5">
                       {app.external && <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${a.chip}`}>بره المنصة</span>}
                       {app.duplicateOf && <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-slate-600">نسخة من {app.duplicateOf}</span>}
-                      {app.paused && <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700">قيد المراجعة</span>}
+                      {hold && <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700">{hold.badge}</span>}
                     </div>
                   </div>
 
                   <h3 className="mt-3 text-base font-bold leading-snug text-slate-900">{app.title}</h3>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{app.desc}</p>
 
-                  {app.paused && (
+                  {hold && (
                     <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-800">
-                      بيقدر يجمع أسماء أو درجات، فبنراجعه قبل ما يتفتح.
+                      {hold.note}
                     </p>
                   )}
 
                   <div className="mt-4">
-                    {app.paused ? (
+                    {hold ? (
                       <span className="block w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-center text-sm font-bold text-slate-400">
-                        قيد المراجعة
+                        {hold.badge}
                       </span>
                     ) : app.external ? (
                       <a href={app.href} target="_blank" rel="noreferrer noopener" className={`flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition ${BTN}`}>
@@ -124,7 +134,8 @@ export default function AppsLibraryPage() {
                     )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </section>
         );

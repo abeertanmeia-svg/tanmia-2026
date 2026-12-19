@@ -16,6 +16,8 @@ export type LibraryApp = {
   external?: boolean;
   /** موقوف مؤقتًا: بيجمع أسماء تلاميذ/درجات — مستني قرار عبير */
   paused?: string;
+  /** مش جاهزة للعرض: السبب في سطر واحد — الكارت بيفضل ظاهر بس مش بيتفتح */
+  notReady?: string;
   /** نسخة من تطبيق تاني — الفرق في سطر */
   duplicateOf?: string;
 };
@@ -37,12 +39,12 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
     icon: "clipboard",
     accent: "indigo",
     apps: [
-      { href: "/dashboard/preparation/prep", title: "مولّد التحضير متعدد الصفوف", desc: "درس واحد لصفوف مختلفة: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.", icon: "clipboard" },
+      { href: "/dashboard/preparation/prep", title: "مولّد التحضير متعدد الصفوف", desc: "درس واحد لصفوف مختلفة: أهداف لكل صف، أنشطة موزّعة بالوقت، وتقويم.", icon: "clipboard", notReady: "بتطلب تسجيل دخول دلوقتي، والوعد إنها تفتح من غير حساب." },
       { href: "/apps/lesson-plan.html", title: "خطّة درس متكاملة", desc: "قالب خطة درس للصفوف ١–٣: تحليل المحتوى والمفاهيم والأنشطة.", icon: "pen" },
       { href: "/apps/distribution-curriculum.html", title: "توزيع المنهج", desc: "توزيع المنهج على الحصص مع خطة الحصة ومتعدد المستويات.", icon: "calendar" },
       { href: "/apps/distribution-activities.html", title: "توزيع الأنشطة", desc: "توزيع الأنشطة الصفية على الأسابيع جاهز للطباعة.", icon: "sheet" },
       { href: "/dashboard/prompts", title: "بنك البرومبتات", desc: "أوامر جاهزة للنسخ: تحضير، قصص، قرائية، تقييم، وتصميم بطاقات.", icon: "sparkles" },
-      { href: "/dashboard/assistant", title: "المساعد الذكي", desc: "مساعد يجاوب على أسئلة التحضير والأنشطة داخل المنصة.", icon: "brain" },
+      { href: "/dashboard/assistant", title: "المساعد الذكي", desc: "مساعد يجاوب على أسئلة التحضير والأنشطة داخل المنصة.", icon: "brain", notReady: "بيطلب تسجيل دخول دلوقتي، والوعد إنه يشتغل من غير حساب." },
     ],
   },
   {
@@ -128,7 +130,7 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
       { href: "/apps/review-system.html", title: "نظام مراجعة الملفات", desc: "مراجعة ملفات المعلمات واعتمادها تربويًا خطوة بخطوة.", icon: "check" },
       { href: "/apps/mit-elakrad-doc.html", title: "منصة التوثيق", desc: "توثيق أنشطة الصف وأعمال التلميذات بصورة منظمة.", icon: "folder" },
       { href: "/dashboard/videos", title: "فصلنا — دروس بالفيديو", desc: "دروس المنهج بالفيديو بالصف والمادة، مع إضافة درس برابط.", icon: "video" },
-      { href: "/dashboard/forms", title: "الاستمارات والكنترول", desc: "استمارات جاهزة للطباعة وكنترول الدرجات.", icon: "sheet" },
+      { href: "/dashboard/forms", title: "استمارات المشاركة", desc: "استمارات ترسلها المعلمة لفريق المبادرة: بياناتها وتجربتها واحتياجاتها.", icon: "sheet" },
       { href: "/dashboard/books", title: "كتب الوزارة", desc: "كتب الطالب للصفوف ١–٦ بروابط مباشرة من مكتبة الوزارة.", icon: "book" },
       { href: "/apps/community-schools.html", title: "منصة مدارس المجتمع", desc: "منصة تجمع شغل مدارس التعليم المجتمعي في مكان واحد.", icon: "school", paused: "بيجمع أسماء تلاميذ ودرجات مع تصدير CSV" },
     ],
@@ -140,9 +142,9 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
     icon: "external",
     accent: "rose",
     apps: [
-      { href: "https://tanmeia2008.wixsite.com/-site", title: "موقع معلمات مبدعات", desc: "الموقع التعريفي للمبادرة على Wix.", icon: "external", external: true },
-      { href: "https://tanmia2026tanmia2026.floot.app/", title: "Floot — Tanmia 2026", desc: "مساحة المشروعات على Floot: Tanmia وحروفنا نور.", icon: "external", external: true },
-      { href: "https://moallem-plus-phi.vercel.app/", title: "معلم بلس", desc: "تحضير وإدارة صف، بدون تسجيل.", icon: "external", external: true },
+      { href: "https://tanmeia2008.wixsite.com/-site", title: "موقع معلمات مبدعات", desc: "الموقع التعريفي للمبادرة على Wix.", icon: "external", external: true, notReady: "الصفحة فيها رقم تواصل شخصي، فمش بنعرضها قبل ما يتشال." },
+      { href: "https://tanmia2026tanmia2026.floot.app/", title: "Floot — Tanmia 2026", desc: "مساحة المشروعات على Floot: Tanmia وحروفنا نور.", icon: "external", external: true, notReady: "الصفحة فيها رقم تواصل شخصي، فمش بنعرضها قبل ما يتشال." },
+      { href: "https://moallem-plus-phi.vercel.app/", title: "معلم بلس", desc: "تحضير وإدارة صف، بدون تسجيل.", icon: "external", external: true, notReady: "الصفحة فيها رقم تواصل شخصي، فمش بنعرضها قبل ما يتشال." },
       { href: "https://fox-fjcd6h.my.canva.site", title: "الأميرة والطريق المفقود", desc: "لعبة جدول الضرب على Canva.", icon: "external", external: true },
       { href: "/apps/tawasol-arabic.html", title: "منصة تواصل — التحضير والتدريس", desc: "منصة تواصل بتحضير الحصة وتدريسها تفاعليًا للصفوف ١–٣.", icon: "book", paused: "بيجمع أسماء تلاميذ", duplicateOf: "منصة تواصل — الأساسية" },
       { href: "/apps/tawasol-platform.html", title: "منصة تواصل — الأساسية", desc: "قسم للمعلمة وقسم للتلميذة وخريطة الدروس.", icon: "book", paused: "بيجمع أسماء تلاميذ ويصدّر results.csv", duplicateOf: "منصة تواصل — التحضير والتدريس" },
@@ -155,3 +157,4 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
 export const LIBRARY_TOTAL = LIBRARY_GROUPS.reduce((n, g) => n + g.apps.length, 0);
 export const LIBRARY_EXTERNAL = LIBRARY_GROUPS.reduce((n, g) => n + g.apps.filter((a) => a.external).length, 0);
 export const LIBRARY_PAUSED = LIBRARY_GROUPS.reduce((n, g) => n + g.apps.filter((a) => a.paused).length, 0);
+export const LIBRARY_NOT_READY = LIBRARY_GROUPS.reduce((n, g) => n + g.apps.filter((a) => !a.paused && a.notReady).length, 0);
