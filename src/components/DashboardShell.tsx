@@ -70,6 +70,7 @@ export function DashboardShell({
         {user && <NavLink href="/dashboard/library" active={pathname.startsWith("/dashboard/library")} onClick={() => setOpen(false)} icon="folder" label="مكتبة الملفات" />}
         <NavLink href="/dashboard/profile" active={pathname.startsWith("/dashboard/profile")} onClick={() => setOpen(false)} icon="user" label="حسابي ومشاركاتي" />
         <NavLink href="/dashboard/apps" active={pathname.startsWith("/dashboard/apps")} onClick={() => setOpen(false)} icon={user?.role === "admin" ? "folder" : "puzzle"} label={user?.role === "admin" ? "سجل متابعة التطبيقات" : "التطبيقات والموارد"} />
+        <NavLink href="/apps-library" active={pathname.startsWith("/apps-library")} onClick={() => setOpen(false)} icon="gamepad" label="مكتبة التطبيقات" />
         <NavLink href="/dashboard/prompts" active={pathname.startsWith("/dashboard/prompts")} onClick={() => setOpen(false)} icon="brain" label="بنك البرومبتات" />
         <NavLink href="/dashboard/guide" active={pathname.startsWith("/dashboard/guide")} onClick={() => setOpen(false)} icon="sprout" label="دليل من الحرف إلى الإبداع" />
         <NavLink href="/dashboard/tools" active={pathname.startsWith("/dashboard/tools")} onClick={() => setOpen(false)} icon="toolbox" label="أدوات الحصة" />
