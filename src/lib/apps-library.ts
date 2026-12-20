@@ -55,7 +55,7 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
     accent: "emerald",
     apps: [
       { href: "/apps/classroom-bag.html", title: "الحقيبة التعليمية الكاملة للإدارة الصفية", desc: "إدارة وقت الحصة، إشارات صوتية، وتوزيع الصفوف متعددة المستويات.", icon: "backpack" },
-      { href: "/apps/smart-teacher.html", title: "منصة المعلم الذكي", desc: "لوحة تحضير وتنظيم تجمع أدوات الحصة في مكان واحد.", icon: "brain" },
+      { href: "/apps/smart-teacher.html", title: "مخطط منصة المعلم الذكي", desc: "خريطة المنصة: أربع طبقات وأربع مسارات — مش أداة تشغيل.", icon: "brain" },
       { href: "/apps/mit-elakrad-home.html", title: "منصة مدرسة", desc: "واجهة صف متكاملة ببداية سريعة للحصة ومتابعة التلاميذ.", icon: "home" },
       { href: "/apps/mit-elakrad-day.html", title: "منصة مدرسة — يوم جميل وازرع نبتة", desc: "نشاط صفّي مصوّر بخطوات مرقّمة لزراعة نبتة ومتابعتها.", icon: "sprout" },
       { href: "/dashboard/tools", title: "أدوات الحصة", desc: "مؤقت المحطات، فحص القرائية السريع، وأدوات تنظيم الحصة.", icon: "clock" },
@@ -101,7 +101,7 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
     accent: "indigo",
     apps: [
       { href: "https://mable.gg/g/apk8b6", title: "قطار المقاطع", desc: "تقسيم الكلمة العربية إلى مقاطع صوتية وجمع النجوم.", icon: "gamepad", external: true },
-      { href: "https://mable.gg/g/3gmcx0", title: "غابة الحروف", desc: "المشي في الغابة وجمع أجزاء الكلمة بالترتيب.", icon: "gamepad", external: true },
+      { href: "https://mable.gg/g/3gmcx0", title: "ملتقى معلمات مبدعات بالذكاء", desc: "لعبة كلمات على Mable — بتفتح بره المنصة.", icon: "gamepad", external: true },
       { href: "https://mable.gg/g/ma1ymj", title: "قطار الرياضيات", desc: "جدول الضرب: عشرة محطات وثلاث اختيارات لكل سؤال.", icon: "gamepad", external: true },
       { href: "https://mable.gg/g/e773hd", title: "مزرعة مكونات الأعداد", desc: "تقسيم عدد من ١ إلى ١٠ بين حظيرتين.", icon: "gamepad", external: true },
       { href: "https://mable.gg/g/pd2k95", title: "رحلة حروف الجر", desc: "جمع حروف الجر في الغابة لتكملة الجمل.", icon: "gamepad", external: true },
