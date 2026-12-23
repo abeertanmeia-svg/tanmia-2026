@@ -60,7 +60,7 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
       { href: "/apps/mit-elakrad-day.html", title: "منصة مدرسة — يوم جميل وازرع نبتة", desc: "نشاط صفّي مصوّر بخطوات مرقّمة لزراعة نبتة ومتابعتها.", icon: "sprout" },
       { href: "/dashboard/tools", title: "أدوات الحصة", desc: "مؤقت المحطات، فحص القرائية السريع، وأدوات تنظيم الحصة.", icon: "clock" },
       { href: "/dashboard/notebooks", title: "دفاتر المتابعة", desc: "دفاتر أسبوعية لمتابعة القراءة والواجبات لكل تلميذة.", icon: "folder" },
-      { href: "/apps/al-hadith-platform.html", title: "منصة التعلم الحديث", desc: "منصة صف كاملة بالتابس وصندوق الحروف وكروت المواد.", icon: "school", paused: "بيجمع أسماء تلاميذ ودرجات ويصدّر حضور CSV" },
+      { href: "/apps/al-hadith-platform.html", title: "منصة التعلم الحديث", desc: "منصة صف كاملة بالتابس وصندوق الحروف وكروت المواد.", icon: "school" },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
       { href: "/dashboard/videos", title: "فصلنا — دروس بالفيديو", desc: "دروس المنهج بالفيديو بالصف والمادة، مع إضافة درس برابط.", icon: "video" },
       { href: "/dashboard/forms", title: "استمارات المشاركة", desc: "استمارات ترسلها المعلمة لفريق المبادرة: بياناتها وتجربتها واحتياجاتها.", icon: "sheet" },
       { href: "/dashboard/books", title: "كتب الوزارة", desc: "كتب الطالب للصفوف ١–٦ بروابط مباشرة من مكتبة الوزارة.", icon: "book" },
-      { href: "/apps/community-schools.html", title: "منصة مدارس المجتمع", desc: "منصة تجمع شغل مدارس التعليم المجتمعي في مكان واحد.", icon: "school", paused: "بيجمع أسماء تلاميذ ودرجات مع تصدير CSV" },
+      { href: "/apps/community-schools.html", title: "منصة مدارس المجتمع", desc: "منصة تجمع شغل مدارس التعليم المجتمعي في مكان واحد.", icon: "school" },
     ],
   },
   {
@@ -146,10 +146,10 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
       { href: "https://tanmia2026tanmia2026.floot.app/", title: "Floot — Tanmia 2026", desc: "مساحة المشروعات على Floot: Tanmia وحروفنا نور.", icon: "external", external: true, notReady: "الصفحة فيها رقم تواصل شخصي، فمش بنعرضها قبل ما يتشال." },
       { href: "https://moallem-plus-phi.vercel.app/", title: "معلم بلس", desc: "تحضير وإدارة صف، بدون تسجيل.", icon: "external", external: true, notReady: "الصفحة فيها رقم تواصل شخصي، فمش بنعرضها قبل ما يتشال." },
       { href: "https://fox-fjcd6h.my.canva.site", title: "الأميرة والطريق المفقود", desc: "لعبة جدول الضرب على Canva.", icon: "external", external: true },
-      { href: "/apps/tawasol-arabic.html", title: "منصة تواصل — التحضير والتدريس", desc: "منصة تواصل بتحضير الحصة وتدريسها تفاعليًا للصفوف ١–٣.", icon: "book", paused: "بيجمع أسماء تلاميذ", duplicateOf: "منصة تواصل — الأساسية" },
-      { href: "/apps/tawasol-platform.html", title: "منصة تواصل — الأساسية", desc: "قسم للمعلمة وقسم للتلميذة وخريطة الدروس.", icon: "book", paused: "بيجمع أسماء تلاميذ ويصدّر results.csv", duplicateOf: "منصة تواصل — التحضير والتدريس" },
-      { href: "/apps/tawasol-kubra.html", title: "منصة تواصل — الكبرى", desc: "أخبار ومهام ومتابعة بين المعلمات.", icon: "message", paused: "لوحة مدرسة فيها درجات وحضور وتصدير", duplicateOf: "منصة تواصل — الأساسية" },
-      { href: "/apps/tawasol-mit-elakrad.html", title: "منصة تواصل — المدرسة", desc: "رسائل ومتابعة يومية للمدرسة.", icon: "message", paused: "اختبارات بتحفظ النتائج وتصدّر CSV", duplicateOf: "منصة تواصل — الأساسية" },
+      { href: "/apps/tawasol-arabic.html", title: "منصة تواصل — التحضير والتدريس", desc: "منصة تواصل بتحضير الحصة وتدريسها تفاعليًا للصفوف ١–٣.", icon: "book", duplicateOf: "منصة تواصل — الأساسية" },
+      { href: "/apps/tawasol-platform.html", title: "منصة تواصل — الأساسية", desc: "قسم للمعلمة وقسم للتلميذة وخريطة الدروس.", icon: "book", duplicateOf: "منصة تواصل — التحضير والتدريس" },
+      { href: "/apps/tawasol-kubra.html", title: "منصة تواصل — الكبرى", desc: "أخبار ومهام ومتابعة بين المعلمات.", icon: "message", duplicateOf: "منصة تواصل — الأساسية" },
+      { href: "/apps/tawasol-mit-elakrad.html", title: "منصة تواصل — المدرسة", desc: "رسائل ومتابعة يومية للمدرسة.", icon: "message", duplicateOf: "منصة تواصل — الأساسية" },
     ],
   },
 ];

@@ -58,7 +58,7 @@ export default function AppsLibraryPage() {
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_TOTAL)} تطبيق في {ar(LIBRARY_GROUPS.length)} مجموعات</span>
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_EXTERNAL)} بره المنصة</span>
-            <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_PAUSED)} قيد المراجعة</span>
+            {LIBRARY_PAUSED > 0 && <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_PAUSED)} قيد المراجعة</span>}
             <span className="rounded-full bg-white/15 px-3 py-1.5">{ar(LIBRARY_NOT_READY)} مش جاهزة</span>
           </div>
         </div>
